@@ -770,6 +770,21 @@ body.membermode #membersview{display:block}
 .bkform input,.bkform select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
 .bkr{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bkform .err{margin:8px 0}.bkform .btn{margin-top:6px}
 @media(max-width:560px){.bkd{min-height:46px;padding:4px}.bkd em{display:none}.bkr{grid-template-columns:1fr}}
+
+/* colourful two-column booking layout */
+@media(min-width:900px){#bkwrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:28px;align-items:start}#bkwrap>p{grid-column:1/-1}#bkwrap .bkbar{grid-column:1;grid-row:2}#bkwrap .bkgrid{grid-column:1;grid-row:3}#bkwrap .bkside{grid-column:2;grid-row:2/span 2;margin-top:0}}
+#bkwrap .bkbar{background:linear-gradient(120deg,#0b4a40,#157a68);color:#fff;border-radius:14px;padding:6px 8px}#bkwrap .bkbar b{color:#fff}#bkwrap .bkbar .btn{background:#ffffff26;border:0;color:#fff;box-shadow:none}#bkwrap .bkbar .btn:hover{background:#ffffff40}
+#bkwrap .bkh{color:#fff;background:#157a68;border-radius:8px;padding:4px 0}#bkwrap .bkh:nth-child(n+6){background:#e8734a}
+#bkwrap .bkd{background:color-mix(in srgb,#1fa58f 9%,var(--surface));border-color:color-mix(in srgb,#1fa58f 28%,var(--line))}#bkwrap .bkd:hover{background:color-mix(in srgb,#1fa58f 20%,var(--surface))}
+#bkwrap .bkd.bkw{background:color-mix(in srgb,#e8734a 10%,var(--surface));border-color:color-mix(in srgb,#e8734a 30%,var(--line))}
+#bkwrap .bkd.bkb{background:color-mix(in srgb,#ffb52e 30%,var(--surface));border-color:#ffb52e}
+#bkwrap .bkd.sel{background:#157a68;border-color:#0b4a40;color:#fff}#bkwrap .bkd.sel span{color:#fff}
+#bkwrap .bkd.today{box-shadow:0 0 0 2px #ffb52e}
+#bkwrap .bkside>h3{background:color-mix(in srgb,#8b6fd6 14%,var(--surface));border-left:5px solid #8b6fd6;border-radius:10px;padding:8px 12px;font-size:16px;margin:0 0 8px}
+#bkwrap .bkform{margin-top:12px;padding:12px 14px 14px;border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,#ffb52e 22%,var(--surface)),color-mix(in srgb,#e8734a 12%,var(--surface)));border:1px solid color-mix(in srgb,#e8734a 30%,var(--line))}
+#bkwrap .bkform h3{margin:0 0 8px;font-size:16px;color:#b4491f;display:flex;align-items:center;gap:8px}#bkwrap .bkform h3::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e8734a;color:#fff;font-weight:800;line-height:1}
+#bkwrap .bkform label{font-size:12.5px;margin:6px 0 2px}#bkwrap .bkform input,#bkwrap .bkform select{padding:6px 9px;font-size:14px;border-radius:8px;background:var(--surface)}
+#bkwrap .bkr{gap:8px}#bkwrap .bkform .err{margin:4px 0;font-size:13px}#bkwrap .bkform .btn{margin-top:8px;padding:7px 18px;font-size:14px;background:#157a68;color:#fff}
 /* compact booking calendar */
 #bkwrap .bkbar,#bkwrap .bkgrid{max-width:400px}#bkwrap .bkgrid{gap:3px}#bkwrap .bkh{font-size:11px;padding:2px 0}#bkwrap .bkd{min-height:36px;padding:3px 5px;border-radius:8px;gap:1px}#bkwrap .bkd span{font-size:13px}#bkwrap .bkd em{font-size:9px;padding:0 4px;border-radius:6px}#bkwrap .bkbar{margin-bottom:6px}#bkwrap .bkbar b{font-size:16px}#bkwrap .bkbar .btn{padding:4px 10px;font-size:13px}@media(max-width:560px){#bkwrap .bkd{min-height:34px}}
 .cabox{margin:12px 0 4px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;background:color-mix(in srgb,var(--accent) 7%,transparent)}
@@ -3018,7 +3033,7 @@ var off=(new Date(cy,cm,1).getDay()+6)%7,dim=new Date(cy,cm+1,0).getDate(),today
 var g="";["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(function(d){g+='<div class="bkh">'+d+'</div>'});
 for(var i=0;i<off;i++)g+='<div class="bkx"></div>';
 for(var d=1;d<=dim;d++){var k=cy+"-"+String(cm+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),n=(by[k]||[]).length;
-g+='<button type="button" class="bkd'+(k===sel?" sel":"")+(k===today?" today":"")+'" data-d="'+k+'"><span>'+d+'</span>'+(n?'<em>'+n+' booked</em>':'')+'</button>'}
+g+='<button type="button" class="bkd'+(k===sel?" sel":"")+(k===today?" today":"")+((off+d-1)%7>4?" bkw":"")+(n?" bkb":"")+'" data-d="'+k+'"><span>'+d+'</span>'+(n?'<em>'+n+' booked</em>':'')+'</button>'}
 var day=(by[sel]||[]).slice().sort(function(a,b){return a.t<b.t?-1:1});
 var up=all.filter(function(b){return b.d>=today}).length;
 var h='<p style="color:var(--muted);margin:0 0 12px">'+up+' upcoming assessment'+(up===1?"":"s")+'. Pick a day to see or add bookings.</p>';
