@@ -1394,7 +1394,7 @@ footer .legal{margin-top:12px;padding-top:10px;font-size:12px}
 <script>(function(){var w=document.getElementById("hvid"),v=document.getElementById("hvv"),b=document.getElementById("hplay");if(!w||!v||!b)return;v.controls=false;function go(){var p=v.play();if(p&&p.catch)p.catch(function(){})}b.addEventListener("click",go);v.addEventListener("play",function(){w.classList.add("pl")});v.addEventListener("ended",function(){w.classList.remove("pl");v.currentTime=0});v.addEventListener("contextmenu",function(e){e.preventDefault()});function stop(){if(!v.paused&&(!w.offsetParent||!w.getClientRects().length)){v.pause();v.currentTime=0;w.classList.remove("pl")}}window.addEventListener("hashchange",function(){setTimeout(stop,60)});window.addEventListener("popstate",function(){setTimeout(stop,60)});setInterval(stop,500);})();</script>
 </div></div>
 
-<div class="stats"><div class="wrap grid">
+<div class="stats" hidden style="display:none"><div class="wrap grid">
 <div><b>23</b><span>accredited fleets</span></div>
 <div><b>All</b><span>vehicle types covered</span></div>
 <div><b>2027</b><span>Changing the face of Fleet Management</span></div>
