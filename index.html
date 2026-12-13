@@ -178,6 +178,7 @@ body.fleetmode #fleetview{display:block}
 .fmenu a:hover{color:var(--ink)}
 .fmenu a.on{color:var(--brand);border-bottom-color:var(--brand)}
 #fleetview section{padding-top:36px!important}
+body.fleetmode #fleetview.fvved{display:flex;flex-direction:column}#fleetview.fvved .fh{display:none}#fleetview.fvved section.on{order:1}#fleetview.fvved .fmenu{order:2;margin-top:28px}
 .fg{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 .ckg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px 14px;margin-top:6px}
 #driverview{display:none}
@@ -2239,6 +2240,7 @@ function fr(){var h=location.hash.slice(1),k=null;
 if(h==="fleet")k="ved";else if(h.indexOf("fleet-")===0)k=h.slice(6);else k=h;
 if(["mot","ved","insurance","pmi","brake","gate","torque","loler","tacho","v5","svc","tyre","mileage"].indexOf(k)<0)k=null;
 document.body.classList.toggle("fleetmode",!!k);
+document.getElementById("fleetview").classList.toggle("fvved",k==="ved");
 ["mot","ved","insurance","pmi","brake","gate","torque","loler","tacho","v5","svc","tyre","mileage"].forEach(function(s){document.getElementById(s).classList.toggle("on",s===k)});
 document.querySelectorAll("#fleetview .fmenu a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-f")===k)});
 document.getElementById("nfl").classList.toggle("on",!!k);
@@ -2833,15 +2835,14 @@ function key(m){return"fm_train_"+String(m.email).toLowerCase()}
 function rd(m){try{var o=JSON.parse(localStorage.getItem(key(m))||"{}");return o&&typeof o==="object"?o:{}}catch(e){return{}}}
 function wr(m,o){try{localStorage.setItem(key(m),JSON.stringify(o))}catch(e){}}
 function hold(m,id){var c=CS.filter(function(x){return x[0]===id})[0];if(!c){render(m);return}
-var h='<span class="tslock"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Members only</span>';
-h+='<div class="mh"><div><h1>The Fleetpride Training</h1><p>Your secure training area, signed in as '+esc(m.name||m.email)+'.</p></div><a class="btn o" href="#member-training" style="font-weight:700">← All courses</a></div>';
+var h='';
+h+='<div class="mh" style="justify-content:flex-end"><a class="btn o" href="#member-training" style="font-weight:700">← All courses</a></div>';
 h+='<div class="tshold" style="--c:'+c[5]+'"><div class="tsho"><span class="tsch">'+esc(c[1])+'</span><span class="tsch">'+esc(c[4])+'</span></div><h2>'+esc(c[2])+'</h2><p class="tsd">'+esc(c[3])+'</p>';
 h+='<div class="tssoon"><svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff" opacity=".25"/><circle cx="32" cy="32" r="22" fill="#fff"/><path d="M32 18v15l10 6" stroke="'+c[5]+'" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Training Sessions coming soon</b><span>We are putting the finishing touches to this session. It will appear here as soon as it is ready.</span></div></div></div>';
 h+='<h3 style="margin:26px 0 10px">Other courses</h3><div class="tsmore">'+CS.filter(function(x){return x[0]!==id}).map(function(x){return'<a href="#member-training-'+x[0]+'" style="--c:'+x[5]+'">'+esc(x[2])+'</a>'}).join("")+'</div>';
 $("tscontent").innerHTML=h}
 function render(m){var P=rd(m),done=CS.filter(function(c){return P[c[0]]==="done"}).length,pc=Math.round(done/CS.length*100);
-var h='<span class="tslock"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Members only</span>';
-h+='<div class="mh"><div><h1>The Fleetpride Training</h1><p>Your secure training area, signed in as '+esc(m.name||m.email)+'.</p></div></div>';
+var h='';
 [["eLearning","eLearning courses for drivers"],["Manager course","Courses for transport managers"]].forEach(function(g){
 h+='<h2 style="margin:26px 0 12px">'+g[1]+'</h2><div class="tsgrid">'+CS.filter(function(c){return c[1]===g[0]}).map(function(c){var st=P[c[0]]||"",lb=st==="done"?["Completed","#1e8449"]:st==="going"?["In progress","#b9770e"]:["Not started","#6f6a78"];
 return'<div class="tsc'+(st==="done"?" done":"")+'" style="--c:'+c[5]+'"><h3>'+esc(c[2])+'</h3><p>'+esc(c[3])+'</p><small>'+esc(c[4])+'</small><div class="acts"><a class="btn" href="#member-training-'+c[0]+'">Open course</a><span class="pill" style="color:#6f6a78">Coming soon</span></div></div>'}).join("")+'</div>'});
