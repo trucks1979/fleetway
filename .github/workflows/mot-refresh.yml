@@ -25,10 +25,10 @@ jobs:
           python-version: "3.12"
       - name: Fetch MOT history from DVSA
         env:
-          MOT_CLIENT_ID: ${{ secrets.MOT_CLIENT_ID }}
-          MOT_CLIENT_SECRET: ${{ secrets.MOT_CLIENT_SECRET }}
-          MOT_TOKEN_URL: ${{ secrets.MOT_TOKEN_URL }}
-          MOT_API_KEY: ${{ secrets.MOT_API_KEY }}
+          MOT_CLIENT_ID: ${{ 2f0c4297-4a33-4c94-8da7-06494654a38b }}
+          MOT_CLIENT_SECRET: ${{ Ndm8Q~vBkxzqsj2f01n~3wRQhIoSIqyRHNk3RbNJ }}
+          MOT_TOKEN_URL: ${{ https://login.microsoftonline.com/a455b827-244f-4c97-b5b4-ce5d13b4d00c/oauth2/v2.0/token }}
+          MOT_API_KEY: ${{ ucp2B2JmWw9eXBlDl8lXn5AS8oLN9jx486aA9uG3 }}
         run: python3 scripts/fetch_mot.py
       - name: Save the data if it changed
         run: |
