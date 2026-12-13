@@ -2725,7 +2725,7 @@ h+='<h3 style="margin:26px 0 10px">Other courses</h3><div class="tsmore">'+CS.fi
 $("tscontent").innerHTML=h}
 function render(m){var P=rd(m),done=CS.filter(function(c){return P[c[0]]==="done"}).length,pc=Math.round(done/CS.length*100);
 var h='<span class="tslock"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Members only</span>';
-h+='<div class="mh"><div><h1>The Fleetpride Training</h1><p>Your secure training area, signed in as '+esc(m.name||m.email)+'.</p></div><a class="btn o" href="#members" style="font-weight:700">← Members area</a></div>';
+h+='<div class="mh"><div><h1>The Fleetpride Training</h1><p>Your secure training area, signed in as '+esc(m.name||m.email)+'.</p></div></div>';
 [["eLearning","eLearning courses for drivers"],["Manager course","Courses for transport managers"]].forEach(function(g){
 h+='<h2 style="margin:26px 0 12px">'+g[1]+'</h2><div class="tsgrid">'+CS.filter(function(c){return c[1]===g[0]}).map(function(c){var st=P[c[0]]||"",lb=st==="done"?["Completed","#1e8449"]:st==="going"?["In progress","#b9770e"]:["Not started","#6f6a78"];
 return'<div class="tsc'+(st==="done"?" done":"")+'" style="--c:'+c[5]+'"><h3>'+esc(c[2])+'</h3><p>'+esc(c[3])+'</p><small>'+esc(c[4])+'</small><div class="acts"><a class="btn" href="#member-training-'+c[0]+'">Open course</a><span class="pill" style="color:#6f6a78">Coming soon</span></div></div>'}).join("")+'</div>'});
