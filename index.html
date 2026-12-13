@@ -2381,7 +2381,7 @@ if(f.t==="number"){if(f.opt&&n.value===""){v[f.k]="";return}var x=parseFloat(n.v
 if(bad){er.textContent=bad;return}
 er.textContent="";mk(r,d,v,$(fid("n")).value.trim());save();render();
 el.querySelector("form").reset();$(fid("d")).value=off(0)};
-if(c.id==="eyes"||c.id==="health")window[c.id==="eyes"?"fmEyesReload":"fmHealthReload"]=function(){try{L=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){L=[]}if(!Array.isArray(L))L=[];render()};
+window["fmRl_"+c.id]=window[c.id==="eyes"?"fmEyesReload":c.id==="health"?"fmHealthReload":"fmRl_"+c.id]=function(){try{L=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){L=[]}if(!Array.isArray(L))L=[];render()};
 el.onclick=function(e){var x=e.target.getAttribute("data-x"),a=e.target.getAttribute("data-a");
 if(x){L=L.filter(function(r){return r.i!==x});save();render()}
 else if(a==="demo"){c.sample.forEach(function(s){mk(norm(s[0]),off(s[1]),s[2],s[3])});save();render()}
@@ -2952,7 +2952,7 @@ var L=[];try{L=JSON.parse(localStorage.getItem("fm_eyes")||"[]")}catch(x){}if(!A
 try{localStorage.setItem("fm_eyes",JSON.stringify(L))}catch(x){er.textContent="Could not save in this browser";return}
 if(window.fmEyesReload)window.fmEyesReload();
 d.querySelector("form").reset();$("oe-d").value=iso(new Date());clr();
-ok.textContent=(pass?"Saved: ":"Saved as a fail: ")+nm+(pass?" passed. See the log below.":" did not pass. Do not let them drive until reviewed. See the log below.");ok.hidden=false;if(window.fmEyeAfter)window.fmEyeAfter(ok,rec)};
+ok.textContent=(pass?"Saved: ":"Saved as a fail: ")+nm+(pass?" passed. See the log below.":" did not pass. Do not let them drive until reviewed. See the log below.");ok.hidden=false;if(window.fmRecAfter)window.fmRecAfter("eyes",ok,rec)};
 })();
 
 (function(){
@@ -2960,7 +2960,7 @@ var w=document.querySelector("#health .wrap");if(!w)return;
 var cards=w.querySelectorAll(".card");if(!cards.length)return;
 var Q=["Do you have a condition that could affect your ability to drive safely, such as epilepsy or blackouts, a heart condition, a stroke, diabetes treated with insulin, or a neurological condition?","Do you have a sleep disorder or find yourself excessively sleepy while driving?","Do you have a mental health condition that affects your concentration, judgement or ability to drive?","Do you take any medication that can cause drowsiness or affect your driving?","Has a doctor, optician or the DVLA told you to stop driving, or restricted your driving?","Has your health changed in any way since your last declaration?"];
 var d=document.createElement("div");d.className="card oef";d.style.marginTop="18px";
-d.innerHTML='<h3 style="margin-top:0">Online driver health declaration</h3><p class="lead" style="margin:0 0 14px">The driver answers each question and signs. Answer Yes to anything that could affect safe driving and give brief details only. The declaration is saved to the log below.</p>'+
+d.innerHTML='<h3 style="margin-top:0">Online driver health declaration</h3><p class="lead" style="margin:0 0 14px">The driver answers each question and signs. Answer Yes to anything that could affect safe driving and give brief details only. Every completed declaration is saved to the log below automatically, where you can view, download or archive it.</p>'+
 '<form novalidate><div class="fg">'+
 '<div><label for="oh-n">Driver name</label><input id="oh-n" maxlength="40" autocomplete="off"></div>'+
 '<div><label for="oh-d">Date of declaration</label><input id="oh-d" type="date"></div>'+
@@ -3004,7 +3004,7 @@ var L=[];try{L=JSON.parse(localStorage.getItem("fm_health")||"[]")}catch(x){}if(
 try{localStorage.setItem("fm_health",JSON.stringify(L))}catch(x){er.textContent="Could not save in this browser";return}
 if(window.fmHealthReload)window.fmHealthReload();
 d.querySelector("form").reset();$("oh-d").value=iso(new Date());clr();
-ok.textContent="Saved: "+nm+" - "+dec.toLowerCase()+". See the log below."+(dec==="Not currently fit"?" Do not let them drive until reviewed.":"");ok.hidden=false};
+ok.textContent="Saved: "+nm+" - "+dec.toLowerCase()+". See the log below."+(dec==="Not currently fit"?" Do not let them drive until reviewed.":"");ok.hidden=false;if(window.fmRecAfter)window.fmRecAfter("health",ok,rec)};
 })();
 
 (function(){
@@ -3315,40 +3315,39 @@ if(window.fmEyesReload)window.fmEyesReload();
 })();
 </script>
 <style>
-/* eyesight record actions */
-#eyes .rac{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
-#eyes .rac button.pri{border-color:var(--brand);color:var(--brand);font-weight:700}
-#eyes .ea{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-#eyes .ea button{background:var(--surface);border:1.5px solid var(--brand);color:var(--brand);border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
-#eyes .ea button:hover{background:var(--brand);color:var(--onbrand)}
-#eyarch .trow{--c:#8a9a95}
-#eyarch .empty{color:var(--muted);margin:0}
-#eyview{position:fixed;inset:0;z-index:10000;background:rgba(10,20,18,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
-#eyview.on{display:flex}
-#eyview .eyd{background:var(--surface);color:var(--fg,inherit);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);width:100%;max-width:640px;margin:24px 0;overflow:hidden}
-#eyview .eyh{display:flex;align-items:center;gap:12px;padding:16px 20px;background:var(--brand);color:var(--onbrand,#fff)}
-#eyview .eyh b{font-size:20px}
-#eyview .eyh small{display:block;font-size:11px;letter-spacing:.12em;opacity:.85}
-#eyview .eyx{margin-left:auto;background:rgba(255,255,255,.18);border:0;color:inherit;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer;line-height:1}
-#eyview .eyb{padding:20px}
-#eyview .eyb h3{margin:0 0 4px;font-size:21px}
-#eyview .eyb .sub{color:var(--muted);margin:0 0 14px;font-size:14px}
-#eyview .res{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:800;font-size:14px;color:#fff;background:#1e8449}
-#eyview .res.fail{background:#c0392b}
-#eyview dl{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:0;margin:14px 0 0;border-top:1px solid var(--line)}
-#eyview dt,#eyview dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
-#eyview dt{color:var(--muted);font-weight:600;font-size:14px}
-#eyview .sg{margin-top:16px}
-#eyview .sg span{display:block;color:var(--muted);font-weight:600;font-size:14px;margin-bottom:6px}
-#eyview .sg img{display:block;max-width:100%;height:auto;width:260px;border:1px solid var(--line);border-radius:10px;background:#fff}
-#eyview .eyf{padding:0 20px 20px}
-@media(max-width:520px){#eyview dl{grid-template-columns:1fr}#eyview dt{border-bottom:0;padding-bottom:0}}
+/* driver record actions: view, download, archive */
+.xrac{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
+.trow .xrac button.pri{border-color:var(--brand);color:var(--brand);font-weight:700}
+.xea{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.xea button{background:var(--surface);border:1.5px solid var(--brand);color:var(--brand);border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.xea button:hover{background:var(--brand);color:var(--onbrand)}
+.xarch .trow{--c:#8a9a95}
+.xnote{text-align:left;margin:0 0 12px;color:var(--muted);font-size:14px}
+.xview{position:fixed;inset:0;z-index:10000;background:rgba(10,20,18,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.xview.on{display:flex}
+.xview .xd{background:var(--surface);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);width:100%;max-width:640px;margin:24px 0;overflow:hidden}
+.xview .xh{display:flex;align-items:center;gap:12px;padding:16px 20px;background:var(--brand);color:var(--onbrand,#fff)}
+.xview .xh b{font-size:20px}
+.xview .xh small{display:block;font-size:11px;letter-spacing:.12em;opacity:.85}
+.xview .xx{margin-left:auto;background:rgba(255,255,255,.18);border:0;color:inherit;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer;line-height:1}
+.xview .xb{padding:20px}
+.xview .xb h3{margin:0 0 4px;font-size:21px}
+.xview .xb .sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+.xview .res{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:800;font-size:14px;color:#fff;background:#1e8449}
+.xview .res.warn{background:#d98a0b}
+.xview .res.bad{background:#c0392b}
+.xview dl{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:0;margin:14px 0 0;border-top:1px solid var(--line)}
+.xview dt,.xview dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
+.xview dt{color:var(--muted);font-weight:600;font-size:14px}
+.xview .sg{margin-top:16px}
+.xview .sg span{display:block;color:var(--muted);font-weight:600;font-size:14px;margin-bottom:6px}
+.xview .sg img{display:block;max-width:100%;height:auto;width:260px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.xview .xf{padding:0 20px 20px}
+@media(max-width:520px){.xview dl{grid-template-columns:1fr}.xview dt{border-bottom:0;padding-bottom:0}}
 </style>
 <script>
-/* Driver eye sight checks: view, download (PDF), archive */
+/* Driver records: view, download (PDF) and archive for eyes, health, licence and induction */
 (function(){
-var sec=document.getElementById("eyes");if(!sec)return;
-var KEY="fm_eyes",AK="fm_eyes_archive",dl=null;
 function rd(k){try{var a=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function wr(k,a){try{localStorage.setItem(k,JSON.stringify(a));return true}catch(e){return false}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
@@ -3357,44 +3356,55 @@ function fmt(d){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||"");return m?(+m[3])+" 
 function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function addm(d,n){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||"");if(!m)return null;var t=new Date(+m[1],+m[2]-1,+m[3]);t.setMonth(t.getMonth()+n);return t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2)}
 function dleft(s){var t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(s+"T00:00:00")-t)/864e5)}
-function info(x){var v=x.v||{},fail=v.res==="Fail",o={name:x.r||"",date:x.d||"",type:v.type||"Eye sight check",lens:v.lens||"",res:fail?"Fail":"Pass",iv:v.iv||"",by:v.ex||"",sig:/^data:image\/png;base64,/.test(v.sig||"")?v.sig:"",eyes:"",plate:"",va:"",notes:[],online:false,next:"",left:null};
-String(x.n||"").split(" · ").forEach(function(p){p=p.trim();if(!p)return;if(/^Right\s/.test(p)&&/Both/.test(p))o.eyes=p;else if(/^Plate\s/.test(p))o.plate=p.slice(6);else if(/^VA\s/.test(p))o.va=p.slice(3);else if(p==="Signed online")o.online=true;else o.notes.push(p)});
-if(!fail&&o.iv){o.next=addm(o.date,parseInt(o.iv)||12);if(o.next)o.left=dleft(o.next)}
-o.ref=String(x.i||"").replace(/[^a-z0-9]/gi,"").slice(-8).toUpperCase();return o}
-function rows(o){var r=[["Driver",o.name],["Date of check",fmt(o.date)],["Type of check",o.type]];
-if(o.lens)r.push(["Corrective lenses",o.lens]);
-if(o.eyes){o.eyes.split(/,\s*/).forEach(function(e){var m=/^(Right|Left|Both)\s+(\w+)/.exec(e);if(m)r.push([m[1]==="Both"?"Both eyes":m[1]+" eye",m[2]])})}
-if(o.plate)r.push(["Test plate",o.plate]);if(o.va)r.push(["Visual acuity",o.va]);
-if(o.iv)r.push(["Recheck interval",o.iv]);
-if(o.res==="Fail")r.push(["Next step","Do not drive until the check is passed or reviewed"]);
-else if(o.next)r.push(["Next check due",fmt(o.next)+" ("+(o.left<0?Math.abs(o.left)+" days overdue":o.left+" days left")+")"]);
-if(o.by)r.push(["Checked by",o.by]);
-if(o.notes.length)r.push(["Notes",o.notes.join(". ")]);
-if(o.online)r.push(["Declaration","Driver confirmed their eyesight meets the standard and agreed to wear glasses or lenses when driving. Signed online."]);
-return r}
-function find(id){var a=rd(KEY).concat(rd(AK).map(function(z){return z.rec}));for(var i=0;i<a.length;i++)if(a[i]&&a[i].i===id)return a[i];return null}
+function nextTxt(d,iv){var nd=addm(d,parseInt(iv)||12);if(!nd)return"";var n=dleft(nd);return fmt(nd)+" ("+(n<0?Math.abs(n)+" days overdue":n+" days left")+")"}
+function parts(x){var o={online:false,other:[],eyes:"",plate:"",va:""};String(x.n||"").split(" · ").forEach(function(p){p=p.trim();if(!p)return;if(/^Right\s/.test(p)&&/Both/.test(p))o.eyes=p;else if(/^Plate\s/.test(p))o.plate=p.slice(6);else if(/^VA\s/.test(p))o.va=p.slice(3);else if(p==="Signed online")o.online=true;else o.other.push(p)});return o}
+var DECL={eyes:"Driver confirmed their eyesight meets the standard and agreed to wear glasses or lenses when driving. Signed online.",health:"Driver completed the fitness to drive declaration online and signed it. Signed online."};
+var TOOLS={
+eyes:{title:"Driver Eye Sight Check",file:"eyesight-check",build:function(x){var v=x.v||{},f=v.res==="Fail",p=parts(x),r=[["Driver",x.r],["Date of check",fmt(x.d)],["Type of check",v.type||"Eye sight check"]];
+if(v.lens)r.push(["Corrective lenses",v.lens]);
+if(p.eyes)p.eyes.split(/,\s*/).forEach(function(e){var m=/^(Right|Left|Both)\s+(\w+)/.exec(e);if(m)r.push([m[1]==="Both"?"Both eyes":m[1]+" eye",m[2]])});
+if(p.plate)r.push(["Test plate",p.plate]);if(p.va)r.push(["Visual acuity",p.va]);if(v.iv)r.push(["Recheck interval",v.iv]);
+if(f)r.push(["Next step","Do not drive until the check is passed or reviewed"]);else if(v.iv)r.push(["Next check due",nextTxt(x.d,v.iv)]);
+if(v.ex)r.push(["Checked by",v.ex]);if(p.other.length)r.push(["Notes",p.other.join(". ")]);if(p.online)r.push(["Declaration",DECL.eyes]);
+return{head:(v.type||"Eye sight check"),badge:{t:f?"FAIL":"PASS",k:f?"bad":"ok"},rows:r,sig:v.sig}}},
+health:{title:"Driver Health Declaration",file:"health-declaration",build:function(x){var v=x.v||{},p=parts(x),d=v.dec||"Declaration",nf=d==="Not currently fit",cd=d==="Fit to drive with conditions",r=[["Driver",x.r],["Date of declaration",fmt(x.d)],["Declaration",d]];
+if(v.cond)r.push(["Conditions or notes",v.cond]);if(v.dv)r.push(["DVLA notified",v.dv]);if(v.iv)r.push(["Declaration interval",v.iv]);
+if(nf)r.push(["Next step","Do not let the driver drive until reviewed"]);else if(v.iv)r.push(["Next declaration due",nextTxt(x.d,v.iv)]);
+if(p.other.length)r.push(["Notes",p.other.join(". ")]);if(p.online)r.push(["Declaration made",DECL.health]);
+var bad=nf||v.dv==="No, action needed";return{head:d,badge:{t:nf?"NOT FIT":cd?"CONDITIONS":bad?"ACTION":"FIT TO DRIVE",k:bad?"bad":cd?"warn":"ok"},rows:r,sig:v.sig}}},
+licence:{title:"Driving Licence Check",file:"licence-check",build:function(x){var v=x.v||{},p=parts(x),pt=+v.pts||0,k="ok",t="CLEAR",r=[["Driver",x.r],["Date of check",fmt(x.d)],["Licence category",v.cat||""],["Penalty points",String(pt)]];
+function up(l,d){if(!d)return;var n=dleft(d);r.push([l,fmt(d)+(n<0?" (expired)":n<=60?" (expires in "+n+" days)":"")]);if(n<0){k="bad";t="ACTION"}else if(n<=60&&k==="ok"){k="warn";t="REVIEW"}}
+up("Licence expiry",v.exp);up("Driver CPC expiry",v.cpc);
+if(pt>=9){k="bad";t="ACTION"}else if(pt>=6&&k==="ok"){k="warn";t="REVIEW"}
+if(v.chk)r.push(["How checked",v.chk]);if(v.iv){r.push(["Recheck interval",v.iv]);r.push(["Next check due",nextTxt(x.d,v.iv)])}
+if(p.other.length)r.push(["Notes",p.other.join(". ")]);
+return{head:(v.cat||"Licence")+" · "+pt+" points",badge:{t:t,k:k},rows:r}}},
+induction:{title:"Driver Induction",file:"induction",build:function(x){var v=x.v||{},p=parts(x),N=[["i1","Company policies and handbook"],["i2","Vehicle walk-round and defect reporting"],["i3","Drivers' hours and tachograph rules"],["i4","Emergency and incident procedures"],["i5","Safe loading and load security"]],c=0,r=[["Driver",x.r],["Date of induction",fmt(x.d)],["Type of induction",v.tp||""]];
+if(v.tr)r.push(["Trainer",v.tr]);N.forEach(function(q){var y=!!v[q[0]];if(y)c++;r.push([q[1],y?"Covered":"Not covered"])});
+if(p.other.length)r.push(["Notes",p.other.join(". ")]);
+return{head:(v.tp||"Induction"),badge:{t:c===5?"COMPLETE":c===0?"NOT STARTED":"INCOMPLETE",k:c===5?"ok":c===0?"bad":"warn"},rows:r}}}};
 /* PDF */
 function enc(s){var o="";s=String(s);for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);if(c===0x2019||c===0x2018)c=39;else if(c===0x2013||c===0x2014)c=45;if(c>255||c<32)c=c<32?32:63;var ch=String.fromCharCode(c);o+=(ch==="("||ch===")"||ch==="\\")?"\\"+ch:ch}return o}
 function wrap(t,n){var w=String(t).split(/\s+/),l=[],c="";w.forEach(function(x){if((c+" "+x).trim().length>n&&c){l.push(c);c=x}else c=(c+" "+x).trim()});if(c)l.push(c);return l.length?l:[""]}
-function jpg(src){return new Promise(function(ok){if(!src)return ok(null);var im=new Image();im.onload=function(){try{var c=document.createElement("canvas");c.width=im.width;c.height=im.height;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);var b=atob(c.toDataURL("image/jpeg",.92).split(",")[1]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);ok({u:u,w:c.width,h:c.height})}catch(e){ok(null)}};im.onerror=function(){ok(null)};im.src=src})}
-function pdf(x){var o=info(x);return jpg(o.sig).then(function(img){
+function jpg(src){return new Promise(function(ok){if(!/^data:image\/png;base64,/.test(src||""))return ok(null);var im=new Image();im.onload=function(){try{var c=document.createElement("canvas");c.width=im.width;c.height=im.height;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);var b=atob(c.toDataURL("image/jpeg",.92).split(",")[1]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);ok({u:u,w:c.width,h:c.height})}catch(e){ok(null)}};im.onerror=function(){ok(null)};im.src=src})}
+var BG={ok:"0.118 0.518 0.286",warn:"0.851 0.541 0.043",bad:"0.753 0.224 0.169"};
+function ref(x){return String(x.i||"").replace(/[^a-z0-9]/gi,"").slice(-8).toUpperCase()}
+function pdf(id,x){var T0=TOOLS[id],o=T0.build(x);return jpg(o.sig).then(function(img){
 var H=842,Y=function(t){return(H-t).toFixed(1)},c=[];
 function T(txt,px,py,sz,bold,col){c.push("BT /"+(bold?"F2":"F1")+" "+sz+" Tf "+(col||"0.1 0.14 0.13")+" rg "+px+" "+Y(py)+" Td ("+enc(txt)+") Tj ET")}
 c.push("0.122 0.541 0.439 rg 0 "+Y(78)+" 595 78 re f");
 c.push("1 1 1 RG 2.6 w 1 J 1 j 50 "+Y(42)+" m 56 "+Y(48)+" l 66 "+Y(34)+" l S");
 T("Fleetpride",78,46,22,1,"1 1 1");T("EXCELLENCE SCHEME",79,60,7.5,0,"0.85 0.95 0.92");
-T("Driver Eye Sight Check",50,125,22,1);
-T("Completed record  -  reference "+(o.ref||"-"),50,143,10,0,"0.4 0.45 0.43");
-var pass=o.res==="Pass";c.push((pass?"0.118 0.518 0.286":"0.753 0.224 0.169")+" rg 475 "+Y(150)+" 70 30 re f");
-T(pass?"PASS":"FAIL",pass?494:497,136,12,1,"1 1 1");
+T(T0.title,50,125,22,1);T("Completed record  -  reference "+(ref(x)||"-"),50,143,10,0,"0.4 0.45 0.43");
+var tw=o.badge.t.length*8.2,bw=Math.round(tw+28),bx=545-bw;c.push(BG[o.badge.k]+" rg "+bx+" "+Y(150)+" "+bw+" 30 re f");T(o.badge.t,(bx+(bw-tw)/2).toFixed(1),136,12,1,"1 1 1");
 var y=175;
-rows(o).forEach(function(r){var L=wrap(r[1],60);c.push("0.85 0.88 0.87 RG 0.6 w 50 "+Y(y+L.length*14+6)+" m 545 "+Y(y+L.length*14+6)+" l S");
-T(r[0],50,y+10,10,1,"0.4 0.45 0.43");L.forEach(function(l,i){T(l,200,y+10+i*14,11,0)});y+=L.length*14+14});
-var parts=[],pos=0,off=[];
-function add(u){parts.push(u);pos+=u.length}
+o.rows.forEach(function(r){var L=wrap(r[1],44);c.push("0.85 0.88 0.87 RG 0.6 w 50 "+Y(y+L.length*14+6)+" m 545 "+Y(y+L.length*14+6)+" l S");
+T(r[0],50,y+10,10,1,"0.4 0.45 0.43");L.forEach(function(l,i){T(l,270,y+10+i*14,11,0)});y+=L.length*14+14});
+var pr=[],pos=0,off=[];
+function add(u){pr.push(u);pos+=u.length}
 function S(s){var u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;add(u)}
-if(img){y+=14;T("Driver signature",50,y+6,10,1,"0.4 0.45 0.43");var w=200,h=Math.round(w*img.h/img.w);c.push("0.8 0.83 0.82 RG 0.8 w 50 "+Y(y+14+h)+" "+w+" "+h+" re S");c.push("q "+w+" 0 0 "+h+" 50 "+Y(y+14+h)+" cm /Im1 Do Q");y+=h+24}
-T("Saved in the Fleetpride Driver Eye Sight Checks log. Generated "+fmt(today())+".",50,805,8,0,"0.4 0.45 0.43");
+if(img){y+=14;T("Driver signature",50,y+6,10,1,"0.4 0.45 0.43");var w=200,h=Math.round(w*img.h/img.w);c.push("0.8 0.83 0.82 RG 0.8 w 50 "+Y(y+14+h)+" "+w+" "+h+" re S");c.push("q "+w+" 0 0 "+h+" 50 "+Y(y+14+h)+" cm /Im1 Do Q")}
+T("Saved in the Fleetpride "+T0.title.replace("Driver ","Driver ")+"s log. Generated "+fmt(today())+".",50,805,8,0,"0.4 0.45 0.43");
 var cs=c.join("\n"),n=img?7:6;
 S("%PDF-1.4\n");
 function obj(k,body){off[k]=pos;S(k+" 0 obj\n"+body+"\nendobj\n")}
@@ -3405,46 +3415,49 @@ obj(5,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEnc
 if(img){off[7]=pos;S("7 0 obj\n<< /Type /XObject /Subtype /Image /Width "+img.w+" /Height "+img.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+img.u.length+" >>\nstream\n");add(img.u);S("\nendstream\nendobj\n")}
 var xr=pos;S("xref\n0 "+(n+1)+"\n0000000000 65535 f \n");for(var k=1;k<=n;k++)S(("0000000000"+off[k]).slice(-10)+" 00000 n \n");
 S("trailer\n<< /Size "+(n+1)+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF\n");
-return new Blob(parts,{type:"application/pdf"})})}
-window.fmEyePdf=pdf;
-function fname(x){var o=info(x);return"Fleetpride-eyesight-check-"+(o.name||"driver").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+(o.date||today())+".pdf"}
-function save(x,say){return pdf(x).then(function(b){var f=fname(x);
+return new Blob(pr,{type:"application/pdf"})})}
+window.fmRecPdf=pdf;
+var dl=null;
+if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)dl=d}).catch(function(){});
+function fname(id,x){return"Fleetpride-"+TOOLS[id].file+"-"+String(x.r||"driver").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+(x.d||today())+".pdf"}
+function save(id,x,say){return pdf(id,x).then(function(b){var f=fname(id,x);
 if(dl)return dl.save({filename:f,data:b}).then(function(){say("Downloaded "+f)}).catch(function(e){if(e&&e.code==="declined"){say("");return}say("Could not save the file.")});
 try{var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=f;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);say("Downloaded "+f)}catch(e){say("Downloads are not available in this view.")}})}
-if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)dl=d}).catch(function(){});
-/* viewer */
-var ov=document.createElement("div");ov.id="eyview";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Driver eye sight check");sec.appendChild(ov);
+var AFTER={};
+Object.keys(TOOLS).forEach(function(id){
+var sec=document.getElementById(id);if(!sec)return;var KEY="fm_"+id,AK=KEY+"_archive",T0=TOOLS[id],wrapEl=sec.querySelector(".wrap");if(!wrapEl)return;
+function find(i){var a=rd(KEY).concat(rd(AK).map(function(z){return z.rec}));for(var k=0;k<a.length;k++)if(a[k]&&a[k].i===i)return a[k];return null}
+var ov=document.createElement("div");ov.className="xview";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label",T0.title);sec.appendChild(ov);
 var cur=null,last=null;
 function close(){ov.classList.remove("on");ov.innerHTML="";cur=null;if(last&&last.focus)try{last.focus()}catch(e){}}
-function view(id){var x=find(id);if(!x)return;cur=id;var o=info(x);
-ov.innerHTML='<div class="eyd"><div class="eyh"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#fff" fill-opacity=".22"/><path d="M9 17.5l5.5 5.5L25 11.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Fleetpride</b><small>EXCELLENCE SCHEME</small></div><button type="button" class="eyx" data-a="x" aria-label="Close">&times;</button></div>'+
-'<div class="eyb"><h3>Driver Eye Sight Check</h3><p class="sub">Completed record'+(o.ref?" &middot; ref "+esc(o.ref):"")+'</p><span class="res'+(o.res==="Fail"?" fail":"")+'">'+o.res.toUpperCase()+'</span>'+
-'<dl>'+rows(o).map(function(r){return"<dt>"+esc(r[0])+"</dt><dd>"+esc(r[1])+"</dd>"}).join("")+'</dl>'+
-(o.sig?'<div class="sg"><span>Driver signature</span><img alt="Driver signature" src="'+o.sig+'"></div>':"")+'</div>'+
-'<div class="eyf"><div class="ea"><button type="button" data-a="dl">Download PDF</button><button type="button" data-a="x">Close</button></div><p class="tst" role="status" style="margin:10px 0 0;color:var(--muted);font-size:14px"></p></div></div>';
-ov.classList.add("on");var b=ov.querySelector(".eyx");if(b)b.focus()}
+function view(i){var x=find(i);if(!x)return;cur=i;var o=T0.build(x),sg=/^data:image\/png;base64,/.test(o.sig||"")?o.sig:"";
+ov.innerHTML='<div class="xd"><div class="xh"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#fff" fill-opacity=".22"/><path d="M9 17.5l5.5 5.5L25 11.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Fleetpride</b><small>EXCELLENCE SCHEME</small></div><button type="button" class="xx" data-a="x" aria-label="Close">&times;</button></div>'+
+'<div class="xb"><h3>'+esc(T0.title)+'</h3><p class="sub">Completed record'+(ref(x)?" &middot; ref "+esc(ref(x)):"")+'</p><span class="res '+o.badge.k+'">'+esc(o.badge.t)+'</span>'+
+'<dl>'+o.rows.map(function(r){return"<dt>"+esc(r[0])+"</dt><dd>"+esc(r[1])+"</dd>"}).join("")+'</dl>'+
+(sg?'<div class="sg"><span>Driver signature</span><img alt="Driver signature" src="'+sg+'"></div>':"")+'</div>'+
+'<div class="xf"><div class="xea"><button type="button" data-a="dl">Download PDF</button><button type="button" data-a="x">Close</button></div><p class="xst" role="status" style="margin:10px 0 0;color:var(--muted);font-size:14px"></p></div></div>';
+ov.classList.add("on");var b=ov.querySelector(".xx");if(b)b.focus()}
 ov.addEventListener("click",function(e){if(e.target===ov){close();return}var b=e.target.closest("button[data-a]");if(!b)return;var a=b.getAttribute("data-a");
-if(a==="x")close();else if(a==="dl"&&cur){var x=find(cur),st=ov.querySelector(".tst");if(x)save(x,function(m){if(st)st.textContent=m})}});
+if(a==="x")close();else if(a==="dl"&&cur){var x=find(cur),st=ov.querySelector(".xst");if(x)save(id,x,function(m){if(st)st.textContent=m})}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov.classList.contains("on"))close()});
-/* archive */
+var ac=document.createElement("div");ac.className="card xarch";ac.style.marginTop="18px";wrapEl.appendChild(ac);
 function status(){var n=rd(AK).length,st=sec.querySelector(".tools .tst");if(!st)return;st.innerHTML="";if(n){st.appendChild(document.createTextNode(n+" archived record"+(n===1?"":"s")+" "));var b=document.createElement("button");b.type="button";b.className="tl";b.setAttribute("data-a","rs");b.textContent="Restore";st.appendChild(b)}}
-var ac=document.createElement("div");ac.className="card";ac.id="eyarch";ac.style.marginTop="18px";var wrapEl=sec.querySelector(".wrap");if(wrapEl)wrapEl.appendChild(ac);
 function paint(){var a=rd(AK);ac.style.display=a.length?"":"none";if(!a.length){ac.innerHTML="";return}
-ac.innerHTML='<h3 style="margin-top:0">Archived eye sight checks ('+a.length+')</h3><p class="note" style="text-align:left;margin:0 0 10px">Archived checks are kept here and no longer count in the log above. You can still view or download them, or restore them to the log.</p>'+
-a.slice().reverse().map(function(z){var x=z.rec||{},o=info(x);return'<div class="trow"><span class="dname">'+esc(o.name)+'</span><span class="nm">'+esc(o.type)+' &middot; '+esc(o.res)+'<small>Checked '+esc(fmt(o.date))+(o.by?" &middot; "+esc(o.by):"")+' &middot; Archived '+esc(fmt(z.at))+'</small></span><span class="rac" data-id="'+esc(x.i)+'"><button type="button" class="pri" data-a="vw">View</button><button type="button" data-a="dw">Download</button><button type="button" data-a="rt">Restore</button></span></div>'}).join("")}
-function reload(){if(window.fmEyesReload)window.fmEyesReload();enh();paint();status()}
-function arch(id){var a=rd(KEY),i=-1;a.forEach(function(r,k){if(r.i===id)i=k});if(i<0)return;var r=a.splice(i,1)[0],A=rd(AK);A.push({at:today(),rec:r});if(wr(AK,A)&&wr(KEY,a))reload()}
-function rest(id){var A=rd(AK),i=-1;A.forEach(function(z,k){if(z.rec&&z.rec.i===id)i=k});if(i<0)return;var z=A.splice(i,1)[0],a=rd(KEY);if(!a.some(function(r){return r.i===z.rec.i}))a.push(z.rec);if(wr(KEY,a)&&wr(AK,A))reload()}
+ac.innerHTML='<h3 style="margin-top:0">Archived '+esc(T0.title.toLowerCase().replace("driver ","driver "))+'s ('+a.length+')</h3><p class="xnote">Archived records are kept here and no longer count in the log above. You can still view or download them, or restore them to the log.</p>'+
+a.slice().reverse().map(function(z){var x=z.rec||{},o=T0.build(x);return'<div class="trow"><span class="dname">'+esc(x.r)+'</span><span class="nm">'+esc(o.head)+' &middot; '+esc(o.badge.t.charAt(0)+o.badge.t.slice(1).toLowerCase())+'<small>Recorded '+esc(fmt(x.d))+' &middot; Archived '+esc(fmt(z.at))+'</small></span><span class="xrac" data-id="'+esc(x.i)+'"><button type="button" class="pri" data-a="vw">View</button><button type="button" data-a="dw">Download</button><button type="button" data-a="rt">Restore</button></span></div>'}).join("")}
+function reload(){var f=window["fmRl_"+id];if(f)f();enh();paint();status()}
+function arch(i){var a=rd(KEY),k=-1;a.forEach(function(r,n){if(r.i===i)k=n});if(k<0)return;var r=a.splice(k,1)[0],A=rd(AK);A.push({at:today(),rec:r});if(wr(AK,A)&&wr(KEY,a))reload()}
+function rest(i){var A=rd(AK),k=-1;A.forEach(function(z,n){if(z.rec&&z.rec.i===i)k=n});if(k<0)return;var z=A.splice(k,1)[0],a=rd(KEY);if(!a.some(function(r){return r.i===z.rec.i}))a.push(z.rec);if(wr(KEY,a)&&wr(AK,A))reload()}
 function say(m){var st=sec.querySelector(".tools .tst");if(st){st.textContent=m;setTimeout(function(){if(st.textContent===m)status()},4000)}}
-sec.addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b||b.closest(".tools")||b.closest("#eyview"))return;var a=b.getAttribute("data-a"),h=b.closest(".rac"),id=(h&&h.getAttribute("data-id"))||b.getAttribute("data-id");if(!id)return;last=b;
-if(a==="vw")view(id);else if(a==="dw"){var x=find(id);if(x)save(x,say)}else if(a==="ar"){e.stopPropagation();arch(id)}else if(a==="rt")rest(id)},true);
-/* add the buttons to each log row */
-function enh(){sec.querySelectorAll(".list .trow").forEach(function(r){if(r.querySelector(".rac"))return;var rm=r.querySelector("button[data-x]");if(!rm)return;var id=rm.getAttribute("data-x"),s=document.createElement("span");s.className="rac";s.setAttribute("data-id",id);
+sec.addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b||b.closest(".tools")||b.closest(".xview"))return;var a=b.getAttribute("data-a"),h=b.closest(".xrac"),i=h&&h.getAttribute("data-id");if(!i)return;last=b;
+if(a==="vw")view(i);else if(a==="dw"){var x=find(i);if(x)save(id,x,say)}else if(a==="ar"){e.stopPropagation();arch(i)}else if(a==="rt")rest(i)},true);
+function enh(){sec.querySelectorAll(".list .trow").forEach(function(r){if(r.querySelector(".xrac"))return;var rm=r.querySelector("button[data-x]");if(!rm)return;var s=document.createElement("span");s.className="xrac";s.setAttribute("data-id",rm.getAttribute("data-x"));
 s.innerHTML='<button type="button" class="pri" data-a="vw">View</button><button type="button" data-a="dw">Download</button><button type="button" data-a="ar">Archive</button>';rm.parentNode.insertBefore(s,rm);s.appendChild(rm)})}
 var q=false;new MutationObserver(function(){if(q)return;q=true;requestAnimationFrame(function(){q=false;enh()})}).observe(sec,{childList:true,subtree:true});
-/* after a completed online form */
-window.fmEyeAfter=function(box,rec){if(!rec||!box)return;var d=document.createElement("div");d.className="ea";d.setAttribute("data-id",rec.i);d.innerHTML='<button type="button" data-a="vw">View</button><button type="button" data-a="dw">Download PDF</button>';d.className="ea rac";d.style.display="flex";box.appendChild(d)};
-enh();paint();status();
+sec.querySelectorAll(".card").forEach(function(cd){var h=cd.querySelector("h3");if(h&&/^Record a check$/.test(h.textContent.trim())&&!cd.querySelector(".xnote")){var p=document.createElement("p");p.className="xnote";p.textContent="Each completed check is saved to the log below automatically, where you can view, download or archive it.";h.insertAdjacentElement("afterend",p)}});
+AFTER[id]=function(box,rec){if(!rec||!box)return;var d=document.createElement("div");d.className="xea xrac";d.setAttribute("data-id",rec.i);d.style.display="flex";d.innerHTML='<button type="button" data-a="vw">View</button><button type="button" data-a="dw">Download PDF</button>';box.appendChild(d)};
+enh();paint();status()});
+window.fmRecAfter=function(id,box,rec){if(AFTER[id])AFTER[id](box,rec)};
 })();
 </script>
 </body>
