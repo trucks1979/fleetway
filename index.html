@@ -1950,6 +1950,7 @@ try{navigator.clipboard.writeText(code).then(done,fb)}catch(x){fb()}})})()</scri
 <a class="btn" href="#register-interest">Register Your Interest Today</a>
 </div></div></section>
 
+<div id="acview"><div class="wrap" style="max-width:1000px;padding-top:36px;padding-bottom:64px"><a href="#members" class="more" style="margin:0 0 20px">&larr; Back to members area</a><div class="achd"><small>Administrator</small><h1>Member accounts</h1><p>Create new member accounts and see how each member is using the members area.</p></div><div id="accontent"></div></div></div>
 <footer><div class="wrap">
 <div class="grid">
 <div><div class="logo" style="color:#fff"><i>✓</i>Fleetpride</div><p style="max-width:340px">An independent recognition scheme for responsible fleet operators. This is a concept design.</p></div>
@@ -3100,13 +3101,13 @@ function roleOf(x){return ROLES.indexOf(x&&x.role)>=0?x.role:"Manager"}
 function roleOpts(sel){return ROLES.map(function(r){return'<option'+(r===sel?" selected":"")+'>'+r+'</option>'}).join("")}
 window.fmRoleOf=function(email){var r="Manager";acRd().forEach(function(z){if(z.email===String(email||"").toLowerCase())r=roleOf(z)});return r};
 function acNoteHtml(){if(acMsg)return'<div class="acnotice" role="status"><b>'+esc(acMsg)+'</b></div>';if(!acNote)return"";return'<div class="acnotice" role="status"><b>Account created for '+esc(acNote.name)+'</b><dl class="mkv"><dt>Role</dt><dd>'+esc(acNote.role)+'</dd><dt>Email</dt><dd>'+esc(acNote.email)+'</dd><dt>Temporary password</dt><dd><code>'+esc(acNote.pw)+'</code></dd></dl><p>Share these sign-in details with the member. The password is only shown here once and is not stored.</p><button type="button" class="btn o" data-accopy="1" style="padding:6px 14px;font-size:14px">Copy sign-in details</button> <span class="acmsg" aria-live="polite"></span></div>'}
-function acFormHtml(){return'<form class="acnew" id="acf" novalidate'+(acOpen?'':' hidden')+'><h3 style="margin:0 0 4px">New member account</h3><p class="note" style="text-align:left;margin:0 0 12px">Create an account for a member. They sign in with their email address and the temporary password.</p><div class="fg"><div><label for="acn-n">Full name</label><input id="acn-n" maxlength="60" autocomplete="off"></div><div><label for="acn-c">Company</label><input id="acn-c" maxlength="80" autocomplete="off"></div><div><label for="acn-r">Role</label><select id="acn-r">'+roleOpts("Manager")+'</select></div><div><label for="acn-e">Email address</label><input id="acn-e" type="email" maxlength="80" autocomplete="off"></div><div><label for="acn-p">Temporary password</label><input id="acn-p" maxlength="40" autocomplete="off" spellcheck="false"></div></div><div class="err" id="acn-err" role="alert">'+esc(acErr)+'</div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" style="width:auto;padding:11px 22px">Create account</button><button class="btn o" type="button" data-acgen="1" style="padding:11px 22px">Generate password</button><button class="btn o" type="button" data-accancel="1" style="padding:11px 22px">Cancel</button></div></form>'}
+function acFormHtml(){return'<form class="acnew" id="acf" novalidate'+(acOpen?'':' hidden')+'><h3 style="margin:0 0 4px">New member account</h3><p class="note" style="text-align:left;margin:0 0 12px">Create an account for a member. They sign in with their email address and the temporary password.</p><div class="fg"><div><label for="acn-n">Full name</label><input id="acn-n" maxlength="60" autocomplete="off"></div><div><label for="acn-r">Role</label><select id="acn-r">'+roleOpts("Manager")+'</select></div><div><label for="acn-e">Email address</label><input id="acn-e" type="email" maxlength="80" autocomplete="off"></div><div><label for="acn-p">Temporary password</label><input id="acn-p" maxlength="40" autocomplete="off" spellcheck="false"></div></div><div class="err" id="acn-err" role="alert">'+esc(acErr)+'</div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" style="width:auto;padding:11px 22px">Create account</button><button class="btn o" type="button" data-acgen="1" style="padding:11px 22px">Generate password</button><button class="btn o" type="button" data-accancel="1" style="padding:11px 22px">Cancel</button></div></form>'}
 function acGen(){var cs="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789",u=new Uint32Array(11),o="";try{crypto.getRandomValues(u)}catch(e){for(var i=0;i<11;i++)u[i]=Math.floor(Math.random()*4e9)}for(var i=0;i<11;i++)o+=cs.charAt(u[i]%cs.length);return o+"#"+String(u[0]%10)}
 function acHash(p){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(p)).then(function(h){return Array.from(new Uint8Array(h)).map(function(v){return v.toString(16).padStart(2,"0")}).join("")})}
 var acDel="";
 document.addEventListener("submit",function(e){var f=e.target;if(!f||!f.getAttribute||!f.hasAttribute("data-acef"))return;e.preventDefault();var m=getM();if(!m||!m.admin)return;
 var em=f.getAttribute("data-acef"),n=f.n.value.trim(),c=f.c.value.trim(),r=ROLES.indexOf(f.r.value)>=0?f.r.value:"Manager",pw=f.p?f.p.value:"",er=f.querySelector(".err"),msg="";
-if(!n)msg="Enter the member's full name.";else if(!c)msg="Enter the company name.";else if(pw&&pw.length<8)msg="The new password needs at least 8 characters.";
+if(!n)msg="Enter the member's full name.";else if(pw&&pw.length<8)msg="The new password needs at least 8 characters.";
 if(msg){er.textContent=msg;return}
 function done(h){var a=acRd(),old="";a.forEach(function(z){if(z.email===em){var ch=[];if(z.name!==n)ch.push("name");if((z.company||"")!==c)ch.push("company");if(roleOf(z)!==r)ch.push("role to "+r);if(h)ch.push("password");z.name=n;z.company=c;z.role=r;if(h)z.pwh=h;z.log=z.log||[];if(ch.length){z.log.unshift({t:Date.now(),m:"Account amended by an administrator: "+ch.join(", ")});z.log=z.log.slice(0,20)}}});acWr(a);acMsg="Changes saved for "+n+(pw?". New temporary password: "+pw:"");acRefresh();acMsg=""}
 if(pw)acHash(pw).then(done).catch(function(){er.textContent="Could not save the changes in this browser."});else done("")});
@@ -3134,8 +3135,8 @@ else if(b.hasAttribute("data-acdel")){var em=b.getAttribute("data-acdel");if(acD
 acDel="";acWr(acRd().filter(function(z){return z.email!==em}));acRefresh()}});
 document.addEventListener("submit",function(e){if(e.target.id!=="acf")return;e.preventDefault();var m=getM();if(!m||!m.admin)return;
 function v(i){return document.getElementById(i).value.trim()}
-var n=v("acn-n"),c=v("acn-c"),ro=ROLES.indexOf(v("acn-r"))>=0?v("acn-r"):"Manager",em=v("acn-e").toLowerCase(),pw=document.getElementById("acn-p").value,er=document.getElementById("acn-err"),msg="";
-if(!n)msg="Enter the member's full name.";else if(!c)msg="Enter the company name.";else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))msg="Enter a valid email address.";
+var n=v("acn-n"),c="",ro=ROLES.indexOf(v("acn-r"))>=0?v("acn-r"):"Manager",em=v("acn-e").toLowerCase(),pw=document.getElementById("acn-p").value,er=document.getElementById("acn-err"),msg="";
+if(!n)msg="Enter the member's full name.";else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))msg="Enter a valid email address.";
 else if(pw.length<8)msg="The temporary password needs at least 8 characters. Use Generate password for a secure one.";
 else{var ex=false;acRd().forEach(function(z){if(z.email===em)ex=true});["fleet@northwayhaulage.example","transport@pennineparcels.example","ops@cityscapeconstruction.example"].forEach(function(z){if(z===em)ex=true});if(ex)msg="An account with that email address already exists."}
 if(msg){acErr=msg;er.textContent=msg;return}
@@ -3593,12 +3594,15 @@ if(window.fmRl_pdp)window.fmRl_pdp()
 .acmsg{color:var(--muted);font-size:14px}
 #acadm .btn.warn{background:var(--accent);border-color:var(--accent);color:#1b1500}
 </style>
-<div id="acview"><div class="wrap" style="max-width:1000px;padding-top:36px;padding-bottom:64px"><a href="#members" class="more" style="margin:0 0 20px">&larr; Back to members area</a><div class="achd"><small>Administrator</small><h1>Member accounts</h1><p>Create new member accounts and see how each member is using the members area.</p></div><div id="accontent"></div></div></div>
 <style>
 /* member accounts page */
 #acview{display:none}
 body.acmode>:not(.top):not(header.main):not(#acview):not(footer):not(#auth):not(script):not(style){display:none!important}
 body.acmode #acview{display:block}
+body.acmode{display:flex;flex-direction:column;min-height:100vh}
+body.acmode>*{flex:none;min-width:0}
+body.acmode>#acview{width:100%}
+body.acmode>footer{margin-top:auto}
 #acview .achd{background:linear-gradient(120deg,#0b4a40,#157a68);color:#fff;border-radius:24px;padding:30px 34px;margin:0 0 20px;box-shadow:var(--sh)}
 #acview .achd small{display:inline-block;background:#ffffff26;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
 #acview .achd h1{margin:0 0 8px;color:#fff;font-size:clamp(28px,4vw,38px);line-height:1.15}
