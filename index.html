@@ -2172,7 +2172,7 @@ for(i=0;i<3;i++){var d=new Date(exp);d.setFullYear(d.getFullYear()-1-i);hist+="<
 var n=days(iso(exp));cur={r:r,n:mk[0]+" "+mk[1],d:iso(exp)};
 $("mo").innerHTML='<div class="res"><span class="plate">'+esc(r)+'</span> '+pill(n)+'<dl><dt>Vehicle</dt><dd>'+mk[0]+' '+mk[1]+'</dd><dt>Colour</dt><dd>'+col+'</dd><dt>Fuel</dt><dd>'+fuel+'</dd><dt>MOT expiry</dt><dd>'+fmt(exp)+'</dd></dl><b>Test history</b><ul class="hist">'+hist+'</ul><button class="btn" type="button" id="ma">Add to tracker</button></div>';
 $("ma").onclick=function(){add(cur.r,cur.n,cur.d);this.textContent="✓ Added to tracker";this.disabled=true}};
-load();render();
+load();render();window.fmRl_mot=function(){load();render()};
 })();
 (function(){
 var K="fm_ved",L=[],$=function(i){return document.getElementById(i)},cur=null;
@@ -2204,7 +2204,7 @@ cur={r:r,n:mk[0]+" "+mk[1],d:iso(due),s:sorn};
 var o={s:sorn,d:cur.d};
 $("vo").innerHTML='<div class="res"><span class="plate">'+esc(r)+'</span> '+pill(o)+'<dl><dt>Vehicle</dt><dd>'+mk[0]+' '+mk[1]+'</dd><dt>Fuel</dt><dd>'+fuel+'</dd><dt>CO₂</dt><dd>'+co2+' g/km</dd><dt>VED status</dt><dd>'+st(o)[0]+'</dd>'+(sorn?'':'<dt>VED due</dt><dd>'+fmt(due)+'</dd>')+'</dl><p class="vadd" id="va">✓ Added to your monitor</p></div>';add(cur.r,cur.n,cur.d,cur.s);
 };
-load();render();
+load();render();window.fmRl_ved=function(){load();render()};
 })();
 (function(){
 var K="fm_ins",L=[],$=function(i){return document.getElementById(i)};
@@ -2231,7 +2231,7 @@ if(!/^[A-Z0-9]{2,8}$/.test(r)){$("ie").textContent="Enter a valid registration";
 if(!d){$("ie").textContent="Choose the renewal date";return}
 if($("ia").value&&!(a>=0&&a<=1e6)){$("ie").textContent="Enter a valid premium";return}
 $("ie").textContent="";add({r:r,d:d,i:$("ii").value.trim(),p:$("ip").value.trim(),c:$("ic").value,a:isNaN(a)?0:a});$("if").reset()};
-load();render();
+load();render();window.fmRl_insurance=function(){load();render()};
 })();
 (function(){
 var was=false;
@@ -2309,7 +2309,7 @@ function demo(){var base={"LK21 TRN":[142300,5200],"BD70 XFH":[88650,3100],"YX19
 Object.keys(base).forEach(function(r){if(S.v.indexOf(r)<0)S.v.push(r)});
 for(var i=5;i>=0;i--){var k=shift(ym(new Date()),-i);S.m[k]=S.m[k]||{};Object.keys(base).forEach(function(r){var o=base[r][0],mm=Math.round(base[r][1]*(0.85+((i*37+r.length*11)%30)/100));if(i===0&&r==="MH22 VWC")return;var fl=Math.round(mm/(r==="YX19 DAF"?8.2:r==="LK21 TRN"?9.6:r==="BD70 XFH"?24:32)*4.546);S.m[k][r]={o:o,c:o+mm,n:"",fl:fl,co2:Math.round(fl*2.51),ch4:Math.round(fl*.1),n2o:Math.round(fl*.15),pm:Math.round(mm*.02),nox:Math.round(mm*1.8)};base[r][0]=o+mm})}
 S.m[ym(new Date())]["LK21 TRN"].n="Includes a long-distance contract";save()}
-load();render();
+load();render();window.fmRl_mileage=function(){load();render()};window.fmMl={S:function(){return S},cur:function(){return cur}};
 })();
 (function(){
 var K="fm_pmi",L=[],$=function(i){return document.getElementById(i)};
@@ -2336,7 +2336,7 @@ $("pf").onsubmit=function(e){e.preventDefault();var r=norm($("pr").value),l=$("p
 if(!/^[A-Z0-9]{2,8}$/.test(r)){$("pe").textContent="Enter a valid registration";return}
 if(!l){$("pe").textContent="Choose the last inspection date";return}
 $("pe").textContent="";add({r:r,n:$("pn").value.trim(),w:+$("pi").value,l:l,t:$("pt").value.trim(),h:0});$("pf").reset();$("pi").value="6"};
-load();render();
+load();render();window.fmRl_pmi=function(){load();render()};
 })();
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -3513,6 +3513,12 @@ if(window.fmEyesReload)window.fmEyesReload();
 .xview .sg span{display:block;color:var(--muted);font-weight:600;font-size:14px;margin-bottom:6px}
 .xview .sg img{display:block;max-width:100%;height:auto;width:260px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .xview .xf{padding:0 20px 20px}
+#xprint{display:none}
+@media print{html body>*:not(#xprint){display:none!important}html body>#xprint{display:block!important;padding:8mm;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif}
+#xprint .xp-h{background:#1f8a70;color:#fff;padding:12px 16px;border-radius:8px;margin-bottom:18px}#xprint .xp-h b{font-size:22px;margin-right:12px}#xprint .xp-h span{font-size:10px;letter-spacing:.14em}
+#xprint h1{font-size:24px;margin:0 0 4px}#xprint .xp-s{margin:0 0 14px;color:#555}#xprint table{width:100%;border-collapse:collapse}#xprint td{border-bottom:1px solid #ccc;padding:8px 4px;vertical-align:top;font-size:13px}#xprint td:first-child{width:38%;color:#555;font-weight:700}#xprint .xp-f{margin-top:18px;font-size:11px;color:#777}}
+.xrac .xmsg{display:block}
+.mlv .xrac{margin-top:6px}.mlv .xrac button{background:var(--surface);border:1.5px solid var(--brand);color:var(--brand);border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}.mlv .xrac button:hover{background:var(--brand);color:var(--onbrand)}
 @media(max-width:520px){.xview dl{grid-template-columns:1fr}.xview dt{border-bottom:0;padding-bottom:0}}
 </style>
 <script>
@@ -3557,13 +3563,57 @@ pdp:{title:"Personal Development Plan",file:"development-plan",build:function(x)
 if(v.tg)r.push([done?"Completed on":"Target date",fmt(v.tg)+(done?"":" ("+(n<0?Math.abs(n)+" days overdue":n===0?"today":n+" days left")+")")]);
 if(v.rv)r.push(["Line manager or reviewer",v.rv]);if(p.other.length)r.push(["Notes",p.other.join(". ")]);
 var k=done?"ok":(n!==null&&n<0)?"bad":(n!==null&&n<=30)?"warn":"ok",t=done?"COMPLETED":k==="bad"?"OVERDUE":k==="warn"?"DUE SOON":"ON TRACK";
-return{head:v.goal||"Development goal",badge:{t:t,k:k},rows:r}}}};
+return{head:v.goal||"Development goal",badge:{t:t,k:k},rows:r}}}
+,
+mot:{veh:1,title:"MOT Record",file:"mot-record",build:function(x){var n=dleft(x.d);return{head:x.n||"Vehicle",badge:n<0?{t:"EXPIRED",k:"bad"}:n<=30?{t:"DUE SOON",k:"warn"}:{t:"VALID",k:"ok"},rows:[["Registration",x.r],["Vehicle",x.n||"Vehicle"],["MOT expiry date",fmt(x.d)],["Status",n<0?"Expired "+Math.abs(n)+" days ago":n===0?"Expires today":n+" days left"]]}}},
+ved:{veh:1,title:"VED Record",file:"ved-record",build:function(x){var n=dleft(x.d),r=[["Registration",x.r],["Vehicle",x.n||"Vehicle"]];
+if(x.s){r.push(["VED status","SORN (declared off the road)"]);return{head:x.n||"Vehicle",badge:{t:"SORN",k:"warn"},rows:r}}
+r.push(["VED due date",fmt(x.d)]);r.push(["Status",n<0?"Untaxed, expired "+Math.abs(n)+" days ago":n===0?"Due today":n+" days left"]);
+return{head:x.n||"Vehicle",badge:n<0?{t:"UNTAXED",k:"bad"}:n<=30?{t:"DUE SOON",k:"warn"}:{t:"TAXED",k:"ok"},rows:r}}},
+insurance:{veh:1,key:"fm_ins",title:"Insurance Record",file:"insurance-record",build:function(x){var n=dleft(x.d),r=[["Registration",x.r],["Insurer",x.i||"Not set"],["Cover type",x.c||""]];
+if(x.p)r.push(["Policy number",x.p]);r.push(["Renewal date",fmt(x.d)]);if(x.a)r.push(["Annual premium","£"+Number(x.a).toLocaleString("en-GB")]);r.push(["Status",n<0?"Expired "+Math.abs(n)+" days ago":n===0?"Renews today":n+" days to renewal"]);
+return{head:(x.i||"Insurance")+" · "+(x.c||""),badge:n<0?{t:"EXPIRED",k:"bad"}:n<=30?{t:"RENEWAL DUE",k:"warn"}:{t:"INSURED",k:"ok"},rows:r}}},
+pmi:{veh:1,title:"PMI Record",file:"pmi-record",build:function(x){var d=new Date(x.l+"T00:00:00");d.setDate(d.getDate()+(+x.w||6)*7);var nd=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2),n=dleft(nd);
+var r=[["Registration",x.r],["Vehicle",x.n||"Vehicle"],["Inspection interval","Every "+x.w+" weeks"],["Last inspection",fmt(x.l)],["Next inspection due",fmt(nd)+" ("+(n<0?Math.abs(n)+" days overdue":n===0?"today":n+" days left")+")"]];
+if(x.t)r.push(["Inspector or workshop",x.t]);if(x.h)r.push(["Inspections logged",String(x.h)]);
+return{head:x.n||"Vehicle",badge:n<0?{t:"OVERDUE",k:"bad"}:n<=7?{t:"DUE SOON",k:"warn"}:{t:"IN DATE",k:"ok"},rows:r}}},
+brake:{veh:1,title:"Brake Check",file:"brake-check",build:function(x){var v=x.v||{},ok=+v.s>=+v.ms&&+v.p>=+v.mp,r=[["Registration",x.r],["Date of test",fmt(x.d)],["Service brake efficiency",v.s+"% (minimum "+v.ms+"%)"],["Parking brake efficiency",v.p+"% (minimum "+v.mp+"%)"]];
+if(v.w)r.push(["Tester or workshop",v.w]);r.push(["Result",ok?"Pass":"Fail"]);if(x.n)r.push(["Notes",x.n]);return{head:"Brake test",badge:{t:ok?"PASS":"FAIL",k:ok?"ok":"bad"},rows:r}}},
+gate:{veh:1,title:"Gate Check",file:"gate-check",build:function(x){var v=x.v||{},N=[["c1","Lights and indicators working"],["c2","Tyres and wheel nuts OK"],["c3","Load secure"],["c4","Mirrors and windscreen clear"],["c5","No fluid leaks"],["c6","No visible body damage"]],bad=0,r=[["Registration",x.r],["Date",fmt(x.d)],["Movement",v.dir||""]];
+if(v.drv)r.push(["Driver",v.drv]);N.forEach(function(q){var y=!!v[q[0]];if(!y)bad++;r.push([q[1],y?"OK":"Defect"])});if(x.n)r.push(["Notes",x.n]);
+return{head:v.dir||"Gate check",badge:{t:bad?"DEFECT":"PASS",k:bad?"bad":"ok"},rows:r}}},
+torque:{veh:1,title:"Torque Check",file:"torque-check",build:function(x){var v=x.v||{},dv=v.sp>0?Math.abs(v.ms-v.sp)/v.sp*100:999,ok=dv<=+v.tol,r=[["Registration",x.r],["Date of check",fmt(x.d)],["Position",v.pos||""],["Specified torque",v.sp+" Nm"],["Measured torque",v.ms+" Nm"],["Difference",(Math.round(dv*10)/10)+"% (tolerance ±"+v.tol+"%)"],["Wheels checked",String(v.wh)]];
+if(v.w)r.push(["Inspector",v.w]);if(x.n)r.push(["Notes",x.n]);return{head:v.pos||"Torque check",badge:{t:ok?"IN TOLERANCE":"OUT OF TOLERANCE",k:ok?"ok":"bad"},rows:r}}},
+loler:{veh:1,title:"LOLER Examination",file:"loler-examination",build:function(x){var v=x.v||{},nd=addm(x.d,parseInt(v.iv)||12),n=dleft(nd),dg=/Dangerous/.test(v.res),r=[["Registration",x.r],["Date of examination",fmt(x.d)],["Equipment",v.eq+(v.id?" ("+v.id+")":"")]];
+if(v.sw)r.push(["Safe working load",v.sw+" kg"]);r.push(["Result",v.res||""]);r.push(["Examination interval",v.iv||""]);
+if(dg)r.push(["Next step","Do not use until re-examined"]);else r.push(["Next examination due",fmt(nd)+" ("+(n<0?Math.abs(n)+" days overdue":n+" days left")+")"]);
+if(v.ex)r.push(["Examiner or company",v.ex]);if(x.n)r.push(["Notes",x.n]);
+return{head:v.eq||"Examination",badge:dg?{t:"DANGEROUS DEFECT",k:"bad"}:n<0?{t:"OVERDUE",k:"bad"}:n<=30?{t:"DUE SOON",k:"warn"}:{t:"IN DATE",k:"ok"},rows:r}}},
+tacho:{veh:1,title:"Tachograph Calibration",file:"tachograph-calibration",build:function(x){var v=x.v||{},nd=addm(x.d,24),n=dleft(nd),r=[["Registration",x.r],["Calibration date",fmt(x.d)],["Tachograph type",v.type||""]];
+if(v.mk)r.push(["Make and model",v.mk]);if(v.sn)r.push(["Serial number",v.sn]);if(v.w)r.push(["Calibration centre",v.w]);r.push(["Next calibration due",fmt(nd)+" ("+(n<0?Math.abs(n)+" days overdue":n+" days left")+")"]);if(x.n)r.push(["Notes",x.n]);
+return{head:v.type||"Calibration",badge:n<0?{t:"OVERDUE",k:"bad"}:n<=60?{t:"DUE SOON",k:"warn"}:{t:"IN DATE",k:"ok"},rows:r}}},
+v5:{veh:1,title:"V5 Log Book Record",file:"v5-record",build:function(x){var v=x.v||{},r=[["Registration",x.r],["Date last updated",fmt(x.d)],["Registered keeper",v.kp||""]];
+if(v.ref)r.push(["V5C reference",v.ref]);r.push(["Held at",v.loc||""]);r.push(["Status",v.stt||""]);if(x.n)r.push(["Notes",x.n]);
+var k=v.stt==="V5C held"?"ok":v.stt==="Missing"?"bad":"warn";return{head:v.stt||"V5C",badge:{t:k==="ok"?"ON FILE":k==="bad"?"MISSING":"PENDING",k:k},rows:r}}},
+svc:{veh:1,title:"Service and Repair Record",file:"service-record",build:function(x){var v=x.v||{},r=[["Registration",x.r],["Date of work",fmt(x.d)],["Type of work",v.ty||""]];
+if(v.ds)r.push(["Work carried out",v.ds]);if(v.gar)r.push(["Garage",v.gar]);if(v.mi!==""&&v.mi!=null)r.push(["Odometer",Number(v.mi).toLocaleString("en-GB")+" miles"]);if(v.co!==""&&v.co!=null)r.push(["Cost","£"+Number(v.co).toLocaleString("en-GB")]);
+var k="ok",t="DONE";if(v.nx){var n=dleft(v.nx),later=rd("fm_svc").some(function(z){return z.r===x.r&&z.d>x.d});r.push(["Next service due",fmt(v.nx)+(later?"":" ("+(n<0?Math.abs(n)+" days overdue":n+" days left")+")")]);if(!later){if(n<0){k="bad";t="OVERDUE"}else if(n<=30){k="warn";t="DUE SOON"}}}
+if(x.n)r.push(["Notes",x.n]);return{head:v.ty||"Service",badge:{t:t,k:k},rows:r}}},
+tyre:{veh:1,title:"Tyre Record",file:"tyre-record",build:function(x){var v=x.v||{},r=[["Registration",x.r],["Date",fmt(x.d)],["Position",v.pos||""]];
+if(v.sz)r.push(["Tyre make and size",v.sz]);r.push(["Tread depth",v.td+" mm (legal minimum "+v.ml+" mm)"]);if(v.pr!==""&&v.pr!=null)r.push(["Pressure",v.pr+" psi"]);r.push(["Action",v.ac||""]);if(x.n)r.push(["Notes",x.n]);
+var k=v.ac==="Replaced"?"ok":+v.td<+v.ml?"bad":+v.td<+v.ml+1.5?"warn":"ok";return{head:v.pos||"Tyre",badge:{t:k==="bad"?"BELOW LIMIT":k==="warn"?"REPLACE SOON":"OK",k:k},rows:r}}},
+mileage:{veh:1,ml:1,title:"Mileage Record",file:"mileage",build:function(x){var v=x.v||{},q=function(n){return Number(n).toLocaleString("en-GB")},has=function(z){return z!==undefined&&z!==null&&z!==""},r=[["Registration",x.r],["Month",v.mo||""]];
+if(has(v.o))r.push(["Start of month odometer",q(v.o)+" miles"]);if(has(v.c))r.push(["End of month odometer",q(v.c)+" miles"]);
+var m=has(v.o)&&has(v.c)?+v.c-+v.o:null;r.push(["Miles this month",m===null?"Not yet entered":m<0?"Check readings":q(m)+" miles"]);
+[["fl","Fuel used","litres"],["co2","CO2","kg"],["ch4","CH4","g"],["n2o","N2O","g"],["pm","PM","g"],["nox","NOx","g"]].forEach(function(f){if(has(v[f[0]]))r.push([f[1],q(v[f[0]])+" "+f[2]])});
+if(m>0&&+v.fl>0)r.push(["Fuel economy",(Math.round(m/(+v.fl/4.54609)*10)/10).toFixed(1)+" mpg"]);if(x.n)r.push(["Notes",x.n]);
+return{head:v.mo||"Mileage",badge:m===null?{t:"INCOMPLETE",k:"warn"}:m<0?{t:"CHECK",k:"bad"}:{t:"RECORDED",k:"ok"},rows:r}}}};
 /* PDF */
 function enc(s){var o="";s=String(s);for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);if(c===0x2019||c===0x2018)c=39;else if(c===0x2013||c===0x2014)c=45;if(c>255||c<32)c=c<32?32:63;var ch=String.fromCharCode(c);o+=(ch==="("||ch===")"||ch==="\\")?"\\"+ch:ch}return o}
 function wrap(t,n){var w=String(t).split(/\s+/),l=[],c="";w.forEach(function(x){if((c+" "+x).trim().length>n&&c){l.push(c);c=x}else c=(c+" "+x).trim()});if(c)l.push(c);return l.length?l:[""]}
 function jpg(src){return new Promise(function(ok){if(!/^data:image\/png;base64,/.test(src||""))return ok(null);var im=new Image();im.onload=function(){try{var c=document.createElement("canvas");c.width=im.width;c.height=im.height;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);var b=atob(c.toDataURL("image/jpeg",.92).split(",")[1]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);ok({u:u,w:c.width,h:c.height})}catch(e){ok(null)}};im.onerror=function(){ok(null)};im.src=src})}
 var BG={ok:"0.118 0.518 0.286",warn:"0.851 0.541 0.043",bad:"0.753 0.224 0.169"};
-function ref(x){return String(x.i||"").replace(/[^a-z0-9]/gi,"").slice(-8).toUpperCase()}
+function ref(x){return String(x.v?(x.i||x.r):(x.p||x.r)||"").replace(/[^a-z0-9]/gi,"").slice(-8).toUpperCase()}
 function pdf(id,x){var T0=TOOLS[id],o=T0.build(x);return jpg(o.sig).then(function(img){
 var H=842,Y=function(t){return(H-t).toFixed(1)},c=[];
 function T(txt,px,py,sz,bold,col){c.push("BT /"+(bold?"F2":"F1")+" "+sz+" Tf "+(col||"0.1 0.14 0.13")+" rg "+px+" "+Y(py)+" Td ("+enc(txt)+") Tj ET")}
@@ -3579,7 +3629,7 @@ var pr=[],pos=0,off=[];
 function add(u){pr.push(u);pos+=u.length}
 function S(s){var u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;add(u)}
 if(img){y+=14;T("Driver signature",50,y+6,10,1,"0.4 0.45 0.43");var w=200,h=Math.round(w*img.h/img.w);c.push("0.8 0.83 0.82 RG 0.8 w 50 "+Y(y+14+h)+" "+w+" "+h+" re S");c.push("q "+w+" 0 0 "+h+" 50 "+Y(y+14+h)+" cm /Im1 Do Q")}
-T("Saved in the Fleetpride "+T0.title.replace("Driver ","Driver ")+"s log. Generated "+fmt(today())+".",50,805,8,0,"0.4 0.45 0.43");
+T("Generated "+fmt(today())+" from your Fleetpride members area.",50,805,8,0,"0.4 0.45 0.43");
 var cs=c.join("\n"),n=img?7:6;
 S("%PDF-1.4\n");
 function obj(k,body){off[k]=pos;S(k+" 0 obj\n"+body+"\nendobj\n")}
@@ -3594,14 +3644,24 @@ return new Blob(pr,{type:"application/pdf"})})}
 window.fmRecPdf=pdf;
 var dl=null;
 if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)dl=d}).catch(function(){});
-function fname(id,x){return"Fleetpride-"+TOOLS[id].file+"-"+String(x.r||"driver").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+(x.d||today())+".pdf"}
+function fname(id,x){return"Fleetpride-"+TOOLS[id].file+"-"+String(x.r||"record").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+(x.d||today())+".pdf"}
 function save(id,x,say){return pdf(id,x).then(function(b){var f=fname(id,x);
 if(dl)return dl.save({filename:f,data:b}).then(function(){say("Downloaded "+f)}).catch(function(e){if(e&&e.code==="declined"){say("");return}say("Could not save the file.")});
 try{var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=f;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);say("Downloaded "+f)}catch(e){say("Downloads are not available in this view.")}})}
 var AFTER={};
 Object.keys(TOOLS).forEach(function(id){
-var sec=document.getElementById(id);if(!sec)return;var KEY="fm_"+id,AK=KEY+"_archive",T0=TOOLS[id],wrapEl=sec.querySelector(".wrap");if(!wrapEl)return;
-function find(i){var a=rd(KEY).concat(rd(AK).map(function(z){return z.rec}));for(var k=0;k<a.length;k++)if(a[k]&&a[k].i===i)return a[k];return null}
+var sec=document.getElementById(id);if(!sec)return;var T0=TOOLS[id],KEY=T0.key||"fm_"+id,AK=KEY+"_archive",ML=!!T0.ml,wrapEl=sec.querySelector(".wrap");if(!wrapEl)return;
+function oid(x){return x.v?(x.i||x.r):x.r}
+function prn(x,say){var o=T0.build(x),h=document.getElementById("xprint");if(!h){h=document.createElement("div");h.id="xprint";document.body.appendChild(h)}
+h.innerHTML='<div class="xp-h"><b>Fleetpride</b><span>EXCELLENCE SCHEME</span></div><h1>'+esc(T0.title)+'</h1><p class="xp-s">Completed record &middot; reference '+esc(ref(x)||"-")+' &middot; <b>'+esc(o.badge.t)+'</b></p><table>'+o.rows.map(function(r){return"<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td></tr>"}).join("")+'</table><p class="xp-f">Printed '+esc(fmt(today()))+' from your Fleetpride members area.</p>';
+try{window.print();say("If no print window opened, use Download and print the PDF.")}catch(e){say("Printing is not available in this view. Download the PDF and print that instead.")}}
+function mlSh(k,n){var p=k.split("-"),d=new Date(+p[0],+p[1]-1+n,1);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)}
+function mlLab(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,1).toLocaleDateString("en-GB",{month:"long",year:"numeric"})}
+function mlRec(r,mon,ent,pm){var has=function(z){return z!==undefined&&z!==null&&z!==""},o=ent.o;if(!has(o)&&pm&&has(pm.c))o=pm.c;var v={mo:mlLab(mon),o:o,c:ent.c};["fl","co2","ch4","n2o","pm","nox"].forEach(function(f){v[f]=ent[f]});return{i:r,r:r,d:mon+"-01",v:v,n:ent.n||""}}
+function mlLive(r){var m=window.fmMl;if(!m)return null;var S=m.S(),cur=m.cur();if(S.v.indexOf(r)<0)return null;return mlRec(r,cur,(S.m[cur]&&S.m[cur][r])||{},S.m[mlSh(cur,-1)]&&S.m[mlSh(cur,-1)][r])}
+function mlArch(rec){var ks=Object.keys(rec.mm||{}).sort(),k=ks[ks.length-1];if(!k)return{i:rec.i,r:rec.r,d:rec.d,v:{mo:"No data"},n:""};return mlRec(rec.r,k,rec.mm[k],rec.mm[mlSh(k,-1)])}
+function find(i){if(ML){var l=mlLive(i);if(l)return l;var A=rd(AK);for(var q=0;q<A.length;q++)if(A[q].rec&&A[q].rec.i===i)return mlArch(A[q].rec);return null}
+var a=rd(KEY).concat(rd(AK).map(function(z){return z.rec}));for(var k=0;k<a.length;k++)if(a[k]&&oid(a[k])===i)return a[k];return null}
 var ov=document.createElement("div");ov.className="xview";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label",T0.title);sec.appendChild(ov);
 var cur=null,last=null;
 function close(){ov.classList.remove("on");ov.innerHTML="";cur=null;if(last&&last.focus)try{last.focus()}catch(e){}}
@@ -3610,24 +3670,30 @@ ov.innerHTML='<div class="xd"><div class="xh"><svg width="34" height="34" viewBo
 '<div class="xb"><h3>'+esc(T0.title)+'</h3><p class="sub">Completed record'+(ref(x)?" &middot; ref "+esc(ref(x)):"")+'</p><span class="res '+o.badge.k+'">'+esc(o.badge.t)+'</span>'+
 '<dl>'+o.rows.map(function(r){return"<dt>"+esc(r[0])+"</dt><dd>"+esc(r[1])+"</dd>"}).join("")+'</dl>'+
 (sg?'<div class="sg"><span>Driver signature</span><img alt="Driver signature" src="'+sg+'"></div>':"")+'</div>'+
-'<div class="xf"><div class="xea"><button type="button" data-a="dl">Download PDF</button><button type="button" data-a="x">Close</button></div><p class="xst" role="status" style="margin:10px 0 0;color:var(--muted);font-size:14px"></p></div></div>';
+'<div class="xf"><div class="xea"><button type="button" data-a="pt">Print</button><button type="button" data-a="dl">Download PDF</button><button type="button" data-a="x">Close</button></div><p class="xst" role="status" style="margin:10px 0 0;color:var(--muted);font-size:14px"></p></div></div>';
 ov.classList.add("on");var b=ov.querySelector(".xx");if(b)b.focus()}
 ov.addEventListener("click",function(e){if(e.target===ov){close();return}var b=e.target.closest("button[data-a]");if(!b)return;var a=b.getAttribute("data-a");
-if(a==="x")close();else if(a==="dl"&&cur){var x=find(cur),st=ov.querySelector(".xst");if(x)save(id,x,function(m){if(st)st.textContent=m})}});
+if(a==="x")close();else if(a==="dl"&&cur){var x=find(cur),st=ov.querySelector(".xst");if(x)save(id,x,function(m){if(st)st.textContent=m})}else if(a==="pt"&&cur){var x2=find(cur),st2=ov.querySelector(".xst");if(x2)prn(x2,function(m){if(st2)st2.textContent=m})}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov.classList.contains("on"))close()});
 var ac=document.createElement("div");ac.className="card xarch";ac.style.marginTop="18px";wrapEl.appendChild(ac);
 function status(){var n=rd(AK).length,st=sec.querySelector(".tools .tst");if(!st)return;st.innerHTML="";if(n){st.appendChild(document.createTextNode(n+" archived record"+(n===1?"":"s")+" "));var b=document.createElement("button");b.type="button";b.className="tl";b.setAttribute("data-a","rs");b.textContent="Restore";st.appendChild(b)}}
 function paint(){var a=rd(AK);ac.style.display=a.length?"":"none";if(!a.length){ac.innerHTML="";return}
-ac.innerHTML='<h3 style="margin-top:0">Archived '+esc(T0.title.toLowerCase().replace("driver ","driver "))+'s ('+a.length+')</h3><p class="xnote">Archived records are kept here and no longer count in the log above. You can still view or download them, or restore them to the log.</p>'+
-a.slice().reverse().map(function(z){var x=z.rec||{},o=T0.build(x);return'<div class="trow"><span class="dname">'+esc(x.r)+'</span><span class="nm">'+esc(o.head)+' &middot; '+esc(o.badge.t.charAt(0)+o.badge.t.slice(1).toLowerCase())+'<small>Recorded '+esc(fmt(x.d))+' &middot; Archived '+esc(fmt(z.at))+'</small></span><span class="xrac" data-id="'+esc(x.i)+'"><button type="button" class="pri" data-a="vw">View</button><button type="button" data-a="dw">Download</button><button type="button" data-a="rt">Restore</button></span></div>'}).join("")}
+ac.innerHTML='<h3 style="margin-top:0">Archived '+esc(T0.title.toLowerCase())+'s ('+a.length+')</h3><p class="xnote">Archived records are kept here and no longer count in the log above. You can still view or download them, or restore them to the log.</p>'+
+a.slice().reverse().map(function(z){var x=ML?mlArch(z.rec||{}):(z.rec||{}),o=T0.build(x);return'<div class="trow"><span class="'+(T0.veh?"plate":"dname")+'">'+esc(x.r)+'</span><span class="nm">'+esc(o.head)+' &middot; '+esc(o.badge.t.charAt(0)+o.badge.t.slice(1).toLowerCase())+'<small>Recorded '+esc(fmt(x.d))+' &middot; Archived '+esc(fmt(z.at))+'</small></span><span class="xrac" data-id="'+esc(oid(z.rec||x))+'"><button type="button" class="pri" data-a="vw">View</button><button type="button" data-a="pt">Print</button><button type="button" data-a="dw">Download</button><button type="button" data-a="rt">Restore</button></span></div>'}).join("")}
 function reload(){var f=window["fmRl_"+id];if(f)f();enh();paint();status()}
-function arch(i){var a=rd(KEY),k=-1;a.forEach(function(r,n){if(r.i===i)k=n});if(k<0)return;var r=a.splice(k,1)[0],A=rd(AK);A.push({at:today(),rec:r});if(wr(AK,A)&&wr(KEY,a))reload()}
-function rest(i){var A=rd(AK),k=-1;A.forEach(function(z,n){if(z.rec&&z.rec.i===i)k=n});if(k<0)return;var z=A.splice(k,1)[0],a=rd(KEY);if(!a.some(function(r){return r.i===z.rec.i}))a.push(z.rec);if(wr(KEY,a)&&wr(AK,A))reload()}
-function say(m){var st=sec.querySelector(".tools .tst");if(st){st.textContent=m;setTimeout(function(){if(st.textContent===m)status()},4000)}}
+function mlSave(S){try{localStorage.setItem("fm_mileage",JSON.stringify(S));return true}catch(e){return false}}
+function arch(i){if(ML){var m=window.fmMl;if(!m)return;var S=m.S(),rec={i:i,r:i,d:today(),v:{},mm:{}};Object.keys(S.m).forEach(function(k){if(S.m[k]&&S.m[k][i]){rec.mm[k]=S.m[k][i];delete S.m[k][i]}});S.v=S.v.filter(function(z){return z!==i});var A0=rd(AK);A0.push({at:today(),rec:rec});if(wr(AK,A0)&&mlSave(S))reload();return}
+var a=rd(KEY),k=-1;a.forEach(function(r,n){if(oid(r)===i)k=n});if(k<0)return;var r=a.splice(k,1)[0],A=rd(AK);A.push({at:today(),rec:r});if(wr(AK,A)&&wr(KEY,a))reload()}
+function rest(i){var A=rd(AK),k=-1;A.forEach(function(z,n){if(z.rec&&oid(z.rec)===i)k=n});if(k<0)return;var z=A.splice(k,1)[0];
+if(ML){var m=window.fmMl;if(!m)return;var S=m.S();if(S.v.indexOf(i)<0)S.v.push(i);Object.keys(z.rec.mm||{}).forEach(function(q){S.m[q]=S.m[q]||{};S.m[q][i]=z.rec.mm[q]});if(wr(AK,A)&&mlSave(S))reload();return}
+var a=rd(KEY);if(!a.some(function(r){return oid(r)===oid(z.rec)}))a.push(z.rec);if(wr(KEY,a)&&wr(AK,A))reload()}
+function say(m){var st=sec.querySelector(".tools .tst");if(st){st.textContent=m;setTimeout(function(){if(st.textContent===m)status()},4000);return}if(last){var h=last.closest(".xrac");if(h){var s=h.querySelector(".xmsg");if(!s){s=document.createElement("small");s.className="xmsg";s.style.cssText="flex-basis:100%;color:var(--muted)";h.appendChild(s)}s.textContent=m}}}
 sec.addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b||b.closest(".tools")||b.closest(".xview"))return;var a=b.getAttribute("data-a"),h=b.closest(".xrac"),i=h&&h.getAttribute("data-id");if(!i)return;last=b;
-if(a==="vw")view(i);else if(a==="dw"){var x=find(i);if(x)save(id,x,say)}else if(a==="ar"){e.stopPropagation();arch(i)}else if(a==="rt")rest(i)},true);
-function enh(){sec.querySelectorAll(".list .trow").forEach(function(r){if(r.querySelector(".xrac"))return;var rm=r.querySelector("button[data-x]");if(!rm)return;var s=document.createElement("span");s.className="xrac";s.setAttribute("data-id",rm.getAttribute("data-x"));
-s.innerHTML='<button type="button" class="pri" data-a="vw">View</button><button type="button" data-a="dw">Download</button><button type="button" data-a="ar">Archive</button>';rm.parentNode.insertBefore(s,rm);s.appendChild(rm)})}
+if(a==="vw")view(i);else if(a==="pt"){var x1=find(i);if(x1)prn(x1,say)}else if(a==="dw"){var x=find(i);if(x)save(id,x,say)}else if(a==="ar"){e.stopPropagation();arch(i)}else if(a==="rt")rest(i)},true);
+var BTN='<button type="button" class="pri" data-a="vw">View</button><button type="button" data-a="pt">Print</button><button type="button" data-a="dw">Download</button><button type="button" data-a="ar">Archive</button>';
+function enh(){if(ML){sec.querySelectorAll(".mlv[data-r]").forEach(function(c){if(c.querySelector(".xrac"))return;var s=document.createElement("div");s.className="xrac";s.style.gridColumn="1/-1";s.setAttribute("data-id",c.getAttribute("data-r"));s.innerHTML=BTN;c.appendChild(s)});return}
+sec.querySelectorAll(".list .trow,.vlist .trow,#vlist .trow,#ilist .trow,#plist .trow,#tl2 .trow").forEach(function(r){if(r.querySelector(".xrac"))return;var rm=r.querySelector("button[data-x],button[data-r]");if(!rm)return;var s=document.createElement("span");s.className="xrac";s.setAttribute("data-id",rm.getAttribute("data-x")||rm.getAttribute("data-r"));
+s.innerHTML=BTN;rm.parentNode.insertBefore(s,rm);s.appendChild(rm)})}
 var q=false;new MutationObserver(function(){if(q)return;q=true;requestAnimationFrame(function(){q=false;enh()})}).observe(sec,{childList:true,subtree:true});
 sec.querySelectorAll(".card").forEach(function(cd){var h=cd.querySelector("h3");if(h&&/^Record a check$/.test(h.textContent.trim())&&!cd.querySelector(".xnote")){var p=document.createElement("p");p.className="xnote";p.textContent="Each completed record is saved to the log below automatically, where you can view, download or archive it.";h.insertAdjacentElement("afterend",p)}});
 AFTER[id]=function(box,rec){if(!rec||!box)return;var d=document.createElement("div");d.className="xea xrac";d.setAttribute("data-id",rec.i);d.style.display="flex";d.innerHTML='<button type="button" data-a="vw">View</button><button type="button" data-a="dw">Download PDF</button>';box.appendChild(d)};
