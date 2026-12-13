@@ -66,6 +66,13 @@ localStorage.setItem("fm_vseed10","1")}catch(e){}})()</script>
 <title>Fleetpride – Fleet Excellence Recognition Scheme</title>
 <meta name="claude:search" content="Marketing website for Fleetpride, a fictional fleet management accreditation and recognition scheme for transport companies. Visitors read about safety, efficiency and environmental standards, three accreditation levels, training and news. Styled like a trade-body or accreditation scheme site, in the vein of UK fleet recognition schemes.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f4f47">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fleetpride">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
 <style>
 :root{--bg:#f6f8f7;--surface:#fff;--ink:#14231f;--muted:#5a6b66;--brand:#0b6b5c;--brand-d:#084b41;--accent:#f2a900;--line:#dbe4e1;--hero:#0b2f2a;--on-hero:#fff;
@@ -2110,7 +2117,7 @@ body.mkmode>footer{margin-top:auto}
 <div><h4>Scheme</h4><a href="#why-join">Why Fleetpride</a><a href="#levels">Accreditation</a><a href="#fleetpride-standard">The Fleetpride Standard</a><a href="#fees">Fees</a><a href="#about-us">About us</a><a href="#register-interest">Register your interest</a></div>
 <div><h4>Contact</h4><a href="#">0300 555 0142</a><a href="#">hello@fleetpride.co.uk</a></div>
 </div>
-<div class="legal">© 2026 Fleetpride. All rights reserved · Privacy · Cookies · Accessibility</div>
+<div class="legal">© 2026 Fleetpride. All rights reserved · Privacy · Cookies · Accessibility<span id="pwai" hidden> · <button type="button" id="pwab" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer">Install app</button><span id="pwat" hidden style="display:block;margin-top:6px"></span></span></div>
 </div></footer>
 
 <div id="auth" role="dialog" aria-modal="true" aria-label="Account"><div class="ab">
@@ -4077,5 +4084,19 @@ was=pg}
 window.addEventListener("hashchange",route);route();
 })();
 </script>
+<script>(function(){
+var host=location.hostname,okHost=!/claudeusercontent|claude\.ai/.test(host);
+var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+if(okHost&&"serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener("load",function(){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}})}
+var box=document.getElementById("pwai"),btn=document.getElementById("pwab"),tip=document.getElementById("pwat"),dp=null;
+if(!box||!btn||standalone||!okHost)return;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;box.hidden=false});
+window.addEventListener("appinstalled",function(){box.hidden=true;dp=null});
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+if(ios){box.hidden=false}
+btn.addEventListener("click",function(){
+if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;box.hidden=true}).catch(function(){})}
+else if(ios){tip.hidden=false;tip.textContent="To install: tap the Share button in Safari, then Add to Home Screen."}
+})})();</script>
 </body>
 </html>

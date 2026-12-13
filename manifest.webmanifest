@@ -1,0 +1,25 @@
+{
+  "name": "Fleetpride",
+  "short_name": "Fleetpride",
+  "description": "Fleetpride recognition scheme: the Standard, fleet tools, training and your members area.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fff9f1",
+  "theme_color": "#0f4f47",
+  "lang": "en-GB",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Members area", "short_name": "Members", "url": "./#members", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Fleet tools", "short_name": "Fleet tools", "url": "./#fleet-gate", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Fees", "short_name": "Fees", "url": "./#fees", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Register your interest", "short_name": "Register", "url": "./#register-interest", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+  ]
+}
