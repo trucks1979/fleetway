@@ -1425,7 +1425,16 @@ section[id]{scroll-margin-top:96px}
 <div class="mot">
 <div class="card"><h3 style="margin-top:0">Look up a vehicle</h3><p>Enter a registration to see its MOT status and history.</p>
 <form id="ml" novalidate><label for="mr">Registration number</label><input id="mr" class="plate" placeholder="AB21 CDE" maxlength="9" autocomplete="off"><button class="btn" type="submit">Check MOT</button></form>
-<div id="mo"></div><p class="note" style="text-align:left">Sample data for demonstration. A live version needs the official DVSA MOT history API with an API key.</p></div>
+<div id="mo"></div><p class="note" style="text-align:left">Sample data for demonstration. A live version needs the official DVSA MOT history API with an API key.</p>
+<details class="motapi" style="margin-top:12px;border:1px solid #e3d9c9;border-radius:10px;padding:10px 14px;font-size:14px"><summary style="cursor:pointer;font-weight:700">Live data connection: DVSA MOT history API</summary>
+<p style="margin:10px 0 6px">The checker is set up to use the official DVSA MOT history API. Connection details below are public endpoints only. The client ID, client secret and API key are secrets and are held on the server, never in this page.</p>
+<dl style="margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px">
+<dt style="font-weight:700">Token URL</dt><dd style="margin:0;overflow-wrap:anywhere"><code>https://login.microsoftonline.com/a455b827-244f-4c97-b5b4-ce5d13b4d00c/oauth2/v2.0/token</code></dd>
+<dt style="font-weight:700">Scope</dt><dd style="margin:0;overflow-wrap:anywhere"><code>https://tapi.dvsa.gov.uk/.default</code></dd>
+<dt style="font-weight:700">Grant type</dt><dd style="margin:0"><code>client_credentials</code></dd>
+<dt style="font-weight:700">Lookup</dt><dd style="margin:0;overflow-wrap:anywhere"><code>GET https://history.mot.api.gov.uk/v1/trade/vehicles/registration/{registration}</code></dd>
+<dt style="font-weight:700">Headers</dt><dd style="margin:0"><code>Authorization: Bearer &lt;token&gt;</code> and <code>x-api-key</code>, both added server side</dd>
+<dt style="font-weight:700">Status</dt><dd style="margin:0">Not connected. Results above are sample data until a server-side proxy is added.</dd></dl></details></div>
 <div class="card"><h3 style="margin-top:0">Add to your tracker</h3><p>Add vehicles manually, or from a lookup result.</p>
 <form id="mf" novalidate><div class="row2"><div><label for="tr">Registration</label><input id="tr" class="plate" maxlength="9" autocomplete="off"></div><div><label for="td2">MOT expiry</label><input id="td2" type="date"></div></div>
 <label for="tn">Vehicle name (optional)</label><input id="tn" maxlength="40" placeholder="e.g. Van 4, Leeds depot"><div class="err" id="te"></div>
