@@ -3487,5 +3487,45 @@ var I=[[400,"New starter induction","Depot manager",5,""],[150,"New starter indu
 seed("induction",I);
 })();
 </script>
+<script>
+/* Personal Development Plans: added automatically when a member completes online training, plus 10 example records */
+(function(){
+var KEY="fm_pdp";
+var CS={e1:["Introduction to Fleetpride","Compliance"],e2:["Walk-round checks and defect reporting","Safety"],e3:["Drivers' hours and tachograph rules","Compliance"],e4:["Safe loading and load security","Safety"],e5:["Fuel-efficient driving","Efficiency and fuel"],m1:["Transport manager essentials","Career progression"],m2:["Running an effective PMI programme","Safety"],m3:["Investigating incidents and corrective actions","Compliance"]};
+var RV="Online training (automatic)";
+function rd(k){try{var a=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function iso(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+var raw=Storage.prototype.setItem;
+function put(k,v){raw.call(localStorage,k,v)}
+function who(email){try{var m=JSON.parse(localStorage.getItem("fm_member")||"null");if(m&&m.email&&String(m.email).toLowerCase()===email&&m.name)return m.name}catch(e){}
+var a=rd("fm_accounts");for(var i=0;i<a.length;i++)if(a[i]&&String(a[i].email).toLowerCase()===email&&a[i].name)return a[i].name;
+return email.split("@")[0].replace(/[._-]+/g," ").replace(/\b\w/g,function(c){return c.toUpperCase()})}
+function sync(email,cid,st){var c=CS[cid];if(!c)return;var L=rd(KEY),id="trn-"+email+"-"+cid,k=-1;L.forEach(function(r,n){if(r&&r.i===id)k=n});
+if(!st){if(k>=0)L.splice(k,1)}
+else{var done=st==="done",rec={i:id,r:who(email),d:iso(0),v:{goal:"Complete online training: "+c[0],ar:c[1],pg:done?100:50,tg:done?iso(0):iso(30),rv:RV},n:done?"Added automatically when the online training was completed":"Online training in progress",ok:true,t:""};
+if(k>=0)L[k]=rec;else L.push(rec)}
+try{put(KEY,JSON.stringify(L))}catch(e){return}
+if(window.fmRl_pdp)window.fmRl_pdp()}
+try{Storage.prototype.setItem=function(k,v){var old=null;var isT=this===localStorage&&typeof k==="string"&&k.indexOf("fm_train_")===0;
+if(isT){try{old=JSON.parse(localStorage.getItem(k)||"{}")}catch(e){old={}}}
+var r=raw.apply(this,arguments);
+if(isT){try{var nw=JSON.parse(v||"{}"),email=k.slice(9);old=old||{};
+Object.keys(CS).forEach(function(cid){var a=old[cid]||"",b=nw[cid]||"";if(a!==b&&(b==="done"||b==="going"||(a&&!b)))sync(email,cid,b==="done"||b==="going"?b:"")})}catch(e){}}
+return r}}catch(e){}
+window.fmPdpTraining=function(email,cid,st){sync(String(email).toLowerCase(),cid,st)};
+/* note on the page */
+var sec=document.getElementById("pdp");
+if(sec){var lead=sec.querySelector("p.lead");if(lead&&!sec.querySelector(".xnote")){var p=document.createElement("p");p.className="xnote";p.textContent="When a member completes an online training course, a matching goal is added to this log automatically and marked as completed.";lead.insertAdjacentElement("afterend",p)}}
+/* 10 example records */
+var FLAG="fm_pdp_seed10";try{if(localStorage.getItem(FLAG))return}catch(e){return}
+var N=["Daniel Whitaker","Priya Nair","Tomasz Kowalski","Hannah Reeves","Marcus Bell","Aisha Rahman","Callum Fraser","Grace Okafor","Liam Donnelly","Sofia Marchetti"];
+/* name index, goal, area, progress, target in days from today (completion date for finished training), reviewer, automatic */
+var R=[[0,"Complete online training: Introduction to Fleetpride","Compliance",100,-12,RV,1],[1,"Complete online training: Walk-round checks and defect reporting","Safety",100,-9,RV,1],[2,"Complete online training: Drivers' hours and tachograph rules","Compliance",100,-21,RV,1],[3,"Complete online training: Safe loading and load security","Safety",100,-5,RV,1],[4,"Complete online training: Fuel-efficient driving","Efficiency and fuel",100,-3,RV,1],[5,"Complete online training: Transport manager essentials","Career progression",100,-30,RV,1],[6,"Complete online training: Running an effective PMI programme","Safety",50,30,RV,1],[7,"Reduce harsh braking events by 20%","Safety",60,45,"Transport manager",0],[8,"Renew Driver CPC periodic training","Compliance",35,20,"Fleet manager",0],[9,"Achieve a green fuel score for three months","Efficiency and fuel",80,-4,"Line manager",0]];
+var L=rd(KEY);
+R.forEach(function(r,k){var done=r[3]>=100;L.push({i:"seedp"+k+Math.random().toString(36).slice(2,6),r:N[r[0]],d:iso(done?r[4]:-14-k),v:{goal:r[1],ar:r[2],pg:r[3],tg:iso(r[4]),rv:r[5]},n:r[6]?(done?"Added automatically when the online training was completed":"Online training in progress"):"",ok:true,t:""})});
+try{put(KEY,JSON.stringify(L));put(FLAG,"1")}catch(e){return}
+if(window.fmRl_pdp)window.fmRl_pdp()
+})();
+</script>
 </body>
 </html>
