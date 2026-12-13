@@ -2016,7 +2016,9 @@ var isU=e1.toLowerCase()==="steve";
 var a=err("le",isU||em.test(e1)?"":"Enter a valid email address or username"),b=err("lp",p?"":"Enter your password");
 if(!(a&&b))return;
 var DM={"fleet@northwayhaulage.example":["001d8ed5dca11bdb2be6dd8d6c2892c60866e0bd8e021775379e486cb551000b","Sarah Mitchell","Northway Haulage Ltd"],"transport@pennineparcels.example":["0f807b5020d75718bd13af6ceb1b2538b9e8400253634b4e4a63808eda16bf22","David Okafor","Pennine Parcels Ltd"],"ops@cityscapeconstruction.example":["70406e2f02c308d0f8aa7509ddde9fe27b1fd9ccbc9fa16692b4372adcaef801","Priya Shah","Cityscape Construction Ltd"]},dm=DM[e1.toLowerCase()];
-if(!isU&&!dm){window.fmLogin({email:e1});return}
+if(!isU&&!dm){var ac0=null;try{JSON.parse(localStorage.getItem("fm_accounts")||"[]").forEach(function(z){if(z&&z.email===e1.toLowerCase())ac0=z})}catch(x){}
+if(ac0&&ac0.pwh){try{crypto.subtle.digest("SHA-256",new TextEncoder().encode(p)).then(function(h){var x=Array.from(new Uint8Array(h)).map(function(v){return v.toString(16).padStart(2,"0")}).join("");if(x===ac0.pwh)window.fmLogin({email:ac0.email,name:ac0.name,company:ac0.company,fresh:!ac0.logins});else err("lp","Incorrect username or password")}).catch(function(){err("lp","Incorrect username or password")})}catch(x){err("lp","Incorrect username or password")}return}
+window.fmLogin({email:e1});return}
 function bad(){err("lp","Incorrect username or password")}
 try{crypto.subtle.digest("SHA-256",new TextEncoder().encode(p)).then(function(h){var x=Array.from(new Uint8Array(h)).map(function(v){return v.toString(16).padStart(2,"0")}).join("");
 if(isU){if(x==="39b715e4b5ef49fd41d0600954c9acf0e40113c12feeb36e14afea1416d7e18b")window.fmLogin({email:"steve",name:"Steve",admin:true});else bad()}
@@ -3092,9 +3094,31 @@ if(m.company&&!z.company)z.company=m.company;z.last=n;z.logins=(z.logins||0)+1;z
 function acLog(msg){try{var m=getM();if(!m||m.admin)return;var a=acRd(),e=String(m.email).toLowerCase();a.forEach(function(x){if(x.email===e){x.log=x.log||[];x.log.unshift({t:Date.now(),m:msg});x.log=x.log.slice(0,20);x.last=Date.now()}});acWr(a)}catch(x){}}
 function ago(t){var s=Math.max(0,(Date.now()-t)/1000);if(s<90)return"just now";if(s<5400)return Math.round(s/60)+" minutes ago";if(s<129600)return Math.round(s/3600)+" hours ago";return Math.round(s/86400)+" days ago"}
 function dt(t){return new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+var acNote=null,acErr="",acOpen=false;
+function acNoteHtml(){if(!acNote)return"";return'<div class="acnotice" role="status"><b>Account created for '+esc(acNote.name)+'</b><dl class="mkv"><dt>Email</dt><dd>'+esc(acNote.email)+'</dd><dt>Temporary password</dt><dd><code>'+esc(acNote.pw)+'</code></dd></dl><p>Share these sign-in details with the member. The password is only shown here once and is not stored.</p><button type="button" class="btn o" data-accopy="1" style="padding:6px 14px;font-size:14px">Copy sign-in details</button> <span class="acmsg" aria-live="polite"></span></div>'}
+function acFormHtml(){return'<form class="acnew" id="acf" novalidate'+(acOpen?'':' hidden')+'><h3 style="margin:0 0 4px">New member account</h3><p class="note" style="text-align:left;margin:0 0 12px">Create an account for a member. They sign in with their email address and the temporary password.</p><div class="fg"><div><label for="acn-n">Full name</label><input id="acn-n" maxlength="60" autocomplete="off"></div><div><label for="acn-c">Company</label><input id="acn-c" maxlength="80" autocomplete="off"></div><div><label for="acn-e">Email address</label><input id="acn-e" type="email" maxlength="80" autocomplete="off"></div><div><label for="acn-p">Temporary password</label><input id="acn-p" maxlength="40" autocomplete="off" spellcheck="false"></div></div><div class="err" id="acn-err" role="alert">'+esc(acErr)+'</div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" style="width:auto;padding:11px 22px">Create account</button><button class="btn o" type="button" data-acgen="1" style="padding:11px 22px">Generate password</button><button class="btn o" type="button" data-accancel="1" style="padding:11px 22px">Cancel</button></div></form>'}
+function acGen(){var cs="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789",u=new Uint32Array(11),o="";try{crypto.getRandomValues(u)}catch(e){for(var i=0;i<11;i++)u[i]=Math.floor(Math.random()*4e9)}for(var i=0;i<11;i++)o+=cs.charAt(u[i]%cs.length);return o+"#"+String(u[0]%10)}
+function acHash(p){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(p)).then(function(h){return Array.from(new Uint8Array(h)).map(function(v){return v.toString(16).padStart(2,"0")}).join("")})}
+var acDel="";
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#acadm");if(!t)return;var b=e.target.closest("button");if(!b)return;var m=getM();if(!m||!m.admin)return;
+if(b.hasAttribute("data-acnew")){acOpen=true;acErr="";var f=document.getElementById("acf");if(f){f.hidden=false;var i=document.getElementById("acn-n");if(i)i.focus()}}
+else if(b.hasAttribute("data-accancel")){acOpen=false;acErr="";var f2=document.getElementById("acf");if(f2){f2.reset();f2.hidden=true;document.getElementById("acn-err").textContent=""}}
+else if(b.hasAttribute("data-acgen")){var pi=document.getElementById("acn-p");if(pi)pi.value=acGen()}
+else if(b.hasAttribute("data-accopy")&&acNote){var tx="Fleetpride members area\nEmail: "+acNote.email+"\nTemporary password: "+acNote.pw,sp=t.querySelector(".acmsg");function ok(){if(sp)sp.textContent="Copied"}function no(){if(sp)sp.textContent="Select the details above and copy them"}
+try{navigator.clipboard.writeText(tx).then(ok,no)}catch(x){no()}}
+else if(b.hasAttribute("data-acdel")){var em=b.getAttribute("data-acdel");if(acDel!==em){acDel=em;b.textContent="Click again to remove";b.classList.add("warn");setTimeout(function(){if(acDel===em){acDel="";b.textContent="Remove account";b.classList.remove("warn")}},4000);return}
+acDel="";acWr(acRd().filter(function(z){return z.email!==em}));render()}});
+document.addEventListener("submit",function(e){if(e.target.id!=="acf")return;e.preventDefault();var m=getM();if(!m||!m.admin)return;
+function v(i){return document.getElementById(i).value.trim()}
+var n=v("acn-n"),c=v("acn-c"),em=v("acn-e").toLowerCase(),pw=document.getElementById("acn-p").value,er=document.getElementById("acn-err"),msg="";
+if(!n)msg="Enter the member's full name.";else if(!c)msg="Enter the company name.";else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))msg="Enter a valid email address.";
+else if(pw.length<8)msg="The temporary password needs at least 8 characters. Use Generate password for a secure one.";
+else{var ex=false;acRd().forEach(function(z){if(z.email===em)ex=true});["fleet@northwayhaulage.example","transport@pennineparcels.example","ops@cityscapeconstruction.example"].forEach(function(z){if(z===em)ex=true});if(ex)msg="An account with that email address already exists."}
+if(msg){acErr=msg;er.textContent=msg;return}
+acHash(pw).then(function(h){var a=acRd(),now=Date.now();a.push({email:em,name:n,company:c,joined:now,logins:0,veh:0,drv:0,act:0,pwh:h,by:"admin",log:[{t:now,m:"Account created by an administrator"}]});acWr(a);acNote={name:n,email:em,pw:pw};acErr="";acOpen=false;render();acNote=null}).catch(function(){acErr="Could not create the account in this browser.";er.textContent=acErr})});
 function acCard(){var a=acRd().sort(function(x,y){return(y.last||0)-(x.last||0)}),wk=Date.now()-7*864e5,act=a.filter(function(x){return(x.last||0)>=wk}).length,lg=a.reduce(function(s,x){return s+(x.logins||0)},0);
-var h='<div class="card mc" style="margin-top:18px"><h2>Member accounts</h2><div class="mstat"><div><b>'+a.length+'</b>member accounts</div><div><b>'+act+'</b>active this week</div><div><b>'+lg+'</b>total logins</div></div>';
-h+=a.length?a.map(function(x){var on=(x.last||0)>=wk;return'<details class="acd"><summary class="mitem"><span><b>'+esc(x.company||x.name)+'</b>'+(x.company?' · '+esc(x.name):"")+'<small>'+esc(x.email)+' · Last active '+ago(x.last||x.joined)+'</small></span><span class="pill" style="color:'+(on?"#1e8449":"#b9770e")+'">'+(on?"Active":"Quiet")+'</span></summary><div class="acb"><dl class="mkv"><dt>Joined</dt><dd>'+dt(x.joined)+'</dd><dt>Last login</dt><dd>'+dt(x.last||x.joined)+'</dd><dt>Logins</dt><dd>'+(x.logins||0)+'</dd><dt>Vehicles tracked</dt><dd>'+(x.veh==null?"–":x.veh)+'</dd><dt>Driver records</dt><dd>'+(x.drv==null?"–":x.drv)+'</dd><dt>Corrective actions raised</dt><dd>'+(x.act==null?"–":x.act)+'</dd></dl><b>Recent activity</b><ul class="acl">'+((x.log||[]).slice(0,8).map(function(l){return'<li>'+esc(l.m)+'<small>'+ago(l.t)+'</small></li>'}).join("")||'<li>No activity yet</li>')+'</ul></div></details>'}).join(""):'<p style="color:var(--muted);margin:0">No member accounts yet.</p>';
+var h='<div class="card mc" style="margin-top:18px" id="acadm"><div class="achead"><h2>Member accounts</h2><button type="button" class="btn" data-acnew="1">+ Create new account</button></div>'+acNoteHtml()+acFormHtml()+'<div class="mstat"><div><b>'+a.length+'</b>member accounts</div><div><b>'+act+'</b>active this week</div><div><b>'+lg+'</b>total logins</div></div>';
+h+=a.length?a.map(function(x){var on=(x.last||0)>=wk;return'<details class="acd"><summary class="mitem"><span><b>'+esc(x.company||x.name)+'</b>'+(x.company?' · '+esc(x.name):"")+'<small>'+esc(x.email)+' · Last active '+ago(x.last||x.joined)+'</small></span><span class="pill" style="color:'+(on?"#1e8449":"#b9770e")+'">'+(on?"Active":"Quiet")+'</span></summary><div class="acb"><dl class="mkv"><dt>Joined</dt><dd>'+dt(x.joined)+'</dd><dt>Last login</dt><dd>'+dt(x.last||x.joined)+'</dd><dt>Logins</dt><dd>'+(x.logins||0)+'</dd><dt>Vehicles tracked</dt><dd>'+(x.veh==null?"–":x.veh)+'</dd><dt>Driver records</dt><dd>'+(x.drv==null?"–":x.drv)+'</dd><dt>Corrective actions raised</dt><dd>'+(x.act==null?"–":x.act)+'</dd></dl><b>Recent activity</b><ul class="acl">'+((x.log||[]).slice(0,8).map(function(l){return'<li>'+esc(l.m)+'<small>'+ago(l.t)+'</small></li>'}).join("")||'<li>No activity yet</li>')+'</ul>'+(x.pwh?'<p style="margin:12px 0 0"><button type="button" class="btn o" data-acdel="'+esc(x.email)+'" style="padding:6px 14px;font-size:14px">Remove account</button></p>':'')+'</div></details>'}).join(""):'<p style="color:var(--muted);margin:0">No member accounts yet.</p>';
 return h+'<p class="note" style="text-align:left">Demo data. Activity is recorded in this browser only.</p></div>'}
 var AT={mf:"MOT",pf:"PMI plan",brake:"Brake Check",gate:"Gate Check",torque:"Torque Check",loler:"LOLER",tacho:"Tachograph Calibrations",v5:"V5 Log Book",svc:"Servicing & Repairs",tyre:"Tyre Records",eyes:"Driver Eye Sight Checks",health:"Driver Health Declarations",licence:"Driving Licence Checks",induction:"Driver Inductions",pdp:"Personal Development Plans"};
 document.addEventListener("submit",function(e){var f=e.target,k=null,n=f;while(n&&n.id!==undefined&&!k){if(AT[n.id])k=n.id;n=n.parentNode;if(n&&n.nodeType!==1)break}
@@ -3135,6 +3159,7 @@ h+='<div class="card mc chcard" id="mmot"></div><div class="card mc chcard" id="
 h+=caCard()+'<div class="card mc chcard" id="mcac"></div>';
 h+='<div class="mgrid">'+(m.admin?'':'<div class="card mc"><h2>Your member discounts</h2>'+[["RAC","10% off fleet breakdown cover"],["Aviva","5% off commercial insurance"],["Pure Gym","10% off gym membership"],["Harvester","15% member discount"]].map(function(d){return'<div class="mitem"><b>'+d[0]+'</b><span>'+d[1]+'</span></div>'}).join("")+'<p style="margin:12px 0 0"><a href="#member-offers" style="color:var(--brand);font-weight:700">See all member benefits →</a></p></div>');
 h+=(m.admin?'':'<div class="card mc"><h2>Your account</h2><dl class="mkv"><dt>Name</dt><dd>'+esc(nameOf(m))+'</dd>'+(m.company?'<dt>Company</dt><dd>'+esc(m.company)+'</dd>':"")+'<dt>Email</dt><dd>'+esc(m.email)+'</dd></dl><button type="button" class="btn o lo2" style="cursor:pointer;font:inherit;font-weight:700">Log out</button><p class="note" style="text-align:left">Demo account: nothing is sent or stored on a server.</p></div>')+'</div>';
+if(m.admin)h+=acCard();
 if(m.admin)h+='<div class="card mc" style="margin-top:18px"><h2>Admin: First Assessment bookings</h2><div id="bkwrap">'+bkInner()+'</div></div>';
 $("mcontent").innerHTML=h;
 if(window.fmChart&&$("mmot"))window.fmChart($("mmot"),"MOT results at a glance",rd("fm_mot").map(function(x){return{r:x.r,n:days(x.d)}}),30,["Valid","Due soon","Expired"]);
@@ -3382,7 +3407,12 @@ return{head:(v.cat||"Licence")+" · "+pt+" points",badge:{t:t,k:k},rows:r}}},
 induction:{title:"Driver Induction",file:"induction",build:function(x){var v=x.v||{},p=parts(x),N=[["i1","Company policies and handbook"],["i2","Vehicle walk-round and defect reporting"],["i3","Drivers' hours and tachograph rules"],["i4","Emergency and incident procedures"],["i5","Safe loading and load security"]],c=0,r=[["Driver",x.r],["Date of induction",fmt(x.d)],["Type of induction",v.tp||""]];
 if(v.tr)r.push(["Trainer",v.tr]);N.forEach(function(q){var y=!!v[q[0]];if(y)c++;r.push([q[1],y?"Covered":"Not covered"])});
 if(p.other.length)r.push(["Notes",p.other.join(". ")]);
-return{head:(v.tp||"Induction"),badge:{t:c===5?"COMPLETE":c===0?"NOT STARTED":"INCOMPLETE",k:c===5?"ok":c===0?"bad":"warn"},rows:r}}}};
+return{head:(v.tp||"Induction"),badge:{t:c===5?"COMPLETE":c===0?"NOT STARTED":"INCOMPLETE",k:c===5?"ok":c===0?"bad":"warn"},rows:r}}},
+pdp:{title:"Personal Development Plan",file:"development-plan",build:function(x){var v=x.v||{},p=parts(x),pg=+v.pg||0,n=v.tg?dleft(v.tg):null,done=pg>=100,r=[["Driver",x.r],["Plan created",fmt(x.d)],["Development goal",v.goal||""],["Focus area",v.ar||""],["Progress",pg+"% complete"]];
+if(v.tg)r.push([done?"Completed on":"Target date",fmt(v.tg)+(done?"":" ("+(n<0?Math.abs(n)+" days overdue":n===0?"today":n+" days left")+")")]);
+if(v.rv)r.push(["Line manager or reviewer",v.rv]);if(p.other.length)r.push(["Notes",p.other.join(". ")]);
+var k=done?"ok":(n!==null&&n<0)?"bad":(n!==null&&n<=30)?"warn":"ok",t=done?"COMPLETED":k==="bad"?"OVERDUE":k==="warn"?"DUE SOON":"ON TRACK";
+return{head:v.goal||"Development goal",badge:{t:t,k:k},rows:r}}}};
 /* PDF */
 function enc(s){var o="";s=String(s);for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);if(c===0x2019||c===0x2018)c=39;else if(c===0x2013||c===0x2014)c=45;if(c>255||c<32)c=c<32?32:63;var ch=String.fromCharCode(c);o+=(ch==="("||ch===")"||ch==="\\")?"\\"+ch:ch}return o}
 function wrap(t,n){var w=String(t).split(/\s+/),l=[],c="";w.forEach(function(x){if((c+" "+x).trim().length>n&&c){l.push(c);c=x}else c=(c+" "+x).trim()});if(c)l.push(c);return l.length?l:[""]}
@@ -3454,7 +3484,7 @@ if(a==="vw")view(i);else if(a==="dw"){var x=find(i);if(x)save(id,x,say)}else if(
 function enh(){sec.querySelectorAll(".list .trow").forEach(function(r){if(r.querySelector(".xrac"))return;var rm=r.querySelector("button[data-x]");if(!rm)return;var s=document.createElement("span");s.className="xrac";s.setAttribute("data-id",rm.getAttribute("data-x"));
 s.innerHTML='<button type="button" class="pri" data-a="vw">View</button><button type="button" data-a="dw">Download</button><button type="button" data-a="ar">Archive</button>';rm.parentNode.insertBefore(s,rm);s.appendChild(rm)})}
 var q=false;new MutationObserver(function(){if(q)return;q=true;requestAnimationFrame(function(){q=false;enh()})}).observe(sec,{childList:true,subtree:true});
-sec.querySelectorAll(".card").forEach(function(cd){var h=cd.querySelector("h3");if(h&&/^Record a check$/.test(h.textContent.trim())&&!cd.querySelector(".xnote")){var p=document.createElement("p");p.className="xnote";p.textContent="Each completed check is saved to the log below automatically, where you can view, download or archive it.";h.insertAdjacentElement("afterend",p)}});
+sec.querySelectorAll(".card").forEach(function(cd){var h=cd.querySelector("h3");if(h&&/^Record a check$/.test(h.textContent.trim())&&!cd.querySelector(".xnote")){var p=document.createElement("p");p.className="xnote";p.textContent="Each completed record is saved to the log below automatically, where you can view, download or archive it.";h.insertAdjacentElement("afterend",p)}});
 AFTER[id]=function(box,rec){if(!rec||!box)return;var d=document.createElement("div");d.className="xea xrac";d.setAttribute("data-id",rec.i);d.style.display="flex";d.innerHTML='<button type="button" data-a="vw">View</button><button type="button" data-a="dw">Download PDF</button>';box.appendChild(d)};
 enh();paint();status()});
 window.fmRecAfter=function(id,box,rec){if(AFTER[id])AFTER[id](box,rec)};
@@ -3527,5 +3557,16 @@ try{put(KEY,JSON.stringify(L));put(FLAG,"1")}catch(e){return}
 if(window.fmRl_pdp)window.fmRl_pdp()
 })();
 </script>
+<style>
+.achead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.achead h2{margin:0}
+.acnew{border:1.5px solid var(--brand);border-radius:16px;padding:18px;margin:14px 0 18px;background:color-mix(in srgb,var(--brand) 5%,var(--surface))}
+.acnew[hidden]{display:none}
+.acnotice{border:1.5px solid #1e8449;border-radius:16px;padding:16px 18px;margin:14px 0 18px;background:color-mix(in srgb,#1e8449 9%,var(--surface))}
+.acnotice code{font-size:16px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
+.acnotice p{margin:8px 0 12px;color:var(--muted);font-size:14px}
+.acmsg{color:var(--muted);font-size:14px}
+#acadm .btn.warn{background:var(--accent);border-color:var(--accent);color:#1b1500}
+</style>
 </body>
 </html>
