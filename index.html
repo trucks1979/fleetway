@@ -3210,6 +3210,12 @@ if(t.hasAttribute("data-casample")){caSeed(true);render();return}
 var d=t.getAttribute("data-cad"),x=t.getAttribute("data-cax"),a=caRd();
 if(d)a.forEach(function(z){if(z.id===d)z.done=true});else a=a.filter(function(z){return z.id!==x});
 caWr(a);render()});
+function accrInfo(m){var k="fm_accr_"+String(m.email||m.name||"").toLowerCase(),o=null;try{o=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}
+if(o&&o.no&&o.exp)return o;var h=0,t=String(m.email||m.name||"x").toLowerCase();for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;
+var d=new Date();d.setDate(d.getDate()+200+h%160);o={no:"FPM-"+(1000+h%9000),exp:iso(d),veh:6+h%19};try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}return o}
+function accrBox(m){var BSM='<h3 style="margin:16px 0 6px;font-size:16px">Your Business Support Manager</h3><dl class="mkv"><dt>Name</dt><dd>Hannah Whitfield</dd><dt>Role</dt><dd>Fleetpride Business Support Manager</dd><dt>Phone</dt><dd>0300 555 0145</dd><dt>Email</dt><dd>business.support@fleetpride.example</dd><dt>Hours</dt><dd>Mon-Fri 8.30am-5pm</dd></dl>';
+if(m.admin)return BSM;var o=accrInfo(m),n=days(o.exp),st=n<0?["Expired","#c0392b"]:n<=60?["Renews in "+n+" days","#b9770e"]:["Active","#1e8449"];
+return'<h3 style="margin:16px 0 6px;font-size:16px">Fleet membership</h3><dl class="mkv"><dt>Membership number</dt><dd>'+esc(o.no)+'</dd><dt>Expiry date</dt><dd>'+new Date(o.exp+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+' <span class="pill" style="color:'+st[1]+';margin-left:6px">'+st[0]+'</span></dd><dt>Vehicles on membership</dt><dd>'+o.veh+'</dd></dl>'+BSM}
 function render(){var m=getMem();if(!m)return;if(!m.admin){var sx=false;acRd().forEach(function(z){if(z.email===String(m.email).toLowerCase()&&z.suspended)sx=true});if(sx){logout();return}}caSeed(false);acSeed();var first=nameOf(m).split(" ")[0],fresh=!!m.fresh;
 var KS={mot:"fm_mot",ved:"fm_ved",ins:"fm_ins",pmi:"fm_pmi"},regs={},items=[];
 rd(KS.mot).forEach(function(x){regs[x.r]=1;var n=days(x.d);if(n<=30)items.push({n:n,t:"MOT",r:x.r,h:"#fleet-mot"})});
@@ -3230,7 +3236,7 @@ if(!has)h+='<p style="color:var(--muted);margin:0 0 12px">Nothing tracked yet. A
 else if(!items.length)h+='<p style="margin:0;color:var(--muted)">Nothing needs attention in the next 30 days. Well done!</p>';
 else h+=items.slice(0,6).map(function(x){return'<a class="mitem" href="'+x.h+'"><span><b>'+esc(x.t)+'</b> · '+esc(x.r)+'<small>'+when(x.n)+'</small></span><span class="pill" style="color:'+(x.n<0?"#c0392b":"#b9770e")+'">'+(x.n<0?"Overdue":"Due soon")+'</span></a>'}).join("");
 h+='</div>';
-h+='<div class="card mc"><h2>Your accreditation</h2><ul class="msteps"><li class="done"><i>✓</i>Account created</li><li class="'+(has?"done":"")+'"><i>'+(has?"✓":"2")+'</i>Add your vehicles and drivers</li><li><i>3</i>Book your assessment</li><li><i>4</i>Receive your Fleetpride</li></ul><p class="note" style="text-align:left;margin-top:10px">Questions? Call your scheme adviser on 0300 555 0142.</p></div></div>';
+h+='<div class="card mc"><h2>Your accreditation</h2><ul class="msteps"><li class="done"><i>✓</i>Account created</li><li class="'+(has?"done":"")+'"><i>'+(has?"✓":"2")+'</i>Add your vehicles and drivers</li><li><i>3</i>Book your assessment</li><li><i>4</i>Receive your Fleetpride</li></ul>'+accrBox(m)+'</div></div>';
 h+='<div class="card mc chcard" id="mmot"></div><div class="card mc chcard" id="mpmi"></div>';
 h+=caCard()+'<div class="card mc chcard" id="mcac"></div>';
 h+='<div class="mgrid">'+(m.admin?'':'<div class="card mc"><h2>Your member discounts</h2>'+[["RAC","10% off fleet breakdown cover"],["Aviva","5% off commercial insurance"],["Pure Gym","10% off gym membership"],["Harvester","15% member discount"]].map(function(d){return'<div class="mitem"><b>'+d[0]+'</b><span>'+d[1]+'</span></div>'}).join("")+'<p style="margin:12px 0 0"><a href="#member-offers" style="color:var(--brand);font-weight:700">See all member benefits →</a></p></div>');
