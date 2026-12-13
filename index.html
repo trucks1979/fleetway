@@ -3269,5 +3269,50 @@ var busy=false,q=false;
 function add(){q=false;busy=true;try{var f=document.querySelectorAll(SEL);for(var i=0;i<f.length;i++){var c=f[i].firstElementChild;if(c&&c.classList.contains("fplg"))continue;var d=document.createElement("div");d.className="fplg";d.setAttribute("role","img");d.setAttribute("aria-label","Fleetpride");d.innerHTML=HTML;f[i].insertBefore(d,f[i].firstChild)}}catch(e){}busy=false}
 function sched(){if(q||busy)return;q=true;(window.requestAnimationFrame||setTimeout)(add)}
 new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});add()})();</script>
+<script>
+/* 15 completed eyesight checks for the driver log (added once per browser) */
+(function(){
+var FLAG="fm_eyes_seed15";
+try{if(localStorage.getItem(FLAG))return}catch(e){return}
+var P=[
+["Daniel Whitaker",3,"Glasses","12 months","Transport manager","KX71 DWT","6/9"],
+["Priya Nair",9,"None","12 months","Transport manager","BT22 PNR","6/6"],
+["Tomasz Kowalski",16,"None","24 months","Fleet manager","YC20 TKW","6/6"],
+["Hannah Reeves",24,"Contact lenses","12 months","Depot supervisor","LR70 HRV","6/9"],
+["Marcus Bell",38,"None","6 months","Transport manager","NA21 MBL","6/6"],
+["Aisha Rahman",52,"Glasses","12 months","Fleet manager","SK69 ARH","6/12"],
+["Callum Fraser",67,"None","12 months","Depot supervisor","DG22 CFR","6/6"],
+["Grace Okafor",81,"Glasses","12 months","Transport manager","WF71 GOK","6/9"],
+["Liam Donnelly",104,"None","24 months","Transport manager","MH20 LDN","6/6"],
+["Sofia Marchetti",127,"Contact lenses","12 months","Fleet manager","PK70 SMC","6/9"],
+["Ben Taylor",149,"None","6 months","Depot supervisor","HN21 BTY","6/6"],
+["Zoe Hartley",176,"Glasses","12 months","Transport manager","CV22 ZHT","6/9"],
+["Imran Sheikh",212,"None","12 months","Fleet manager","BD71 ISK","6/6"],
+["Rachel Dunn",268,"Glasses","12 months","Transport manager","OX69 RDN","6/12"],
+["Kyle Ormerod",341,"None","12 months","Depot supervisor","LS20 KOR","6/6"]];
+function iso(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function sig(name,k){
+var c=document.createElement("canvas");c.width=360;c.height=110;var x=c.getContext("2d");if(!x)return"";
+x.fillStyle="#fff";x.fillRect(0,0,360,110);
+var h=0;for(var i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))>>>0;
+function r(){h=(h*1664525+1013904223)>>>0;return h/4294967296}
+x.strokeStyle="#1d2b4f";x.lineWidth=2.2;x.lineCap="round";x.lineJoin="round";
+x.beginPath();var px=28+r()*14,py=70;x.moveTo(px,py);
+var n=7+Math.floor(r()*4),w=(300-px)/n;
+for(var j=0;j<n;j++){var nx=px+w*(0.8+r()*0.4),up=j%2?1:-1,ny=62+r()*14;
+x.quadraticCurveTo(px+w*0.5,ny+up*(18+r()*26),nx,ny);px=nx}
+x.stroke();
+x.beginPath();x.moveTo(30+r()*20,86+r()*6);x.quadraticCurveTo(160,78+r()*14,px+10,84+r()*8);x.lineWidth=1.6;x.stroke();
+return c.toDataURL("image/png")}
+var L=[];try{L=JSON.parse(localStorage.getItem("fm_eyes")||"[]")}catch(e){}
+if(!Array.isArray(L))L=[];
+P.forEach(function(p,k){
+L.push({i:"seed"+k+Math.random().toString(36).slice(2,6),r:p[0],d:iso(p[1]),
+v:{type:"Number plate test (20m)",lens:p[2],res:"Pass",iv:p[3],ex:p[4],sig:sig(p[0],k)},
+n:"Right Pass, Left Pass, Both Pass · Plate "+p[5]+" · VA "+p[6]+" · Signed online",ok:true,t:""})});
+try{localStorage.setItem("fm_eyes",JSON.stringify(L));localStorage.setItem(FLAG,"1")}catch(e){return}
+if(window.fmEyesReload)window.fmEyesReload();
+})();
+</script>
 </body>
 </html>
