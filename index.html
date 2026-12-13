@@ -771,6 +771,14 @@ body.membermode #membersview{display:block}
 .bkr{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bkform .err{margin:8px 0}.bkform .btn{margin-top:6px}
 @media(max-width:560px){.bkd{min-height:46px;padding:4px}.bkd em{display:none}.bkr{grid-template-columns:1fr}}
 
+
+/* course holding page */
+#tscontent .tshold{margin-top:20px;border-radius:24px;padding:26px 28px 28px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,var(--surface)),var(--surface) 70%);border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));box-shadow:var(--sh)}
+#tscontent .tsho{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}#tscontent .tsch{background:var(--c);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
+#tscontent .tshold h2{margin:0 0 8px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;color:var(--ink)}#tscontent .tsd{margin:0 0 22px;font-size:17px;color:var(--muted);max-width:720px}
+#tscontent .tssoon{display:flex;align-items:center;gap:20px;background:var(--c);color:#fff;border-radius:18px;padding:20px 24px}#tscontent .tssoon svg{flex:none}#tscontent .tssoon b{display:block;font-size:clamp(20px,2.6vw,26px);line-height:1.2;margin-bottom:4px}#tscontent .tssoon span{font-size:16px;opacity:.95}
+#tscontent .tsmore{display:flex;flex-wrap:wrap;gap:8px}#tscontent .tsmore a{border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--surface));color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;text-decoration:none}#tscontent .tsmore a:hover{background:color-mix(in srgb,var(--c) 22%,var(--surface))}
+@media(max-width:600px){#tscontent .tshold{padding:20px 18px}#tscontent .tssoon{flex-direction:column;align-items:flex-start;gap:10px}}
 /* colourful two-column booking layout */
 @media(min-width:900px){#bkwrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:28px;align-items:start}#bkwrap>p{grid-column:1/-1}#bkwrap .bkbar{grid-column:1;grid-row:2}#bkwrap .bkgrid{grid-column:1;grid-row:3}#bkwrap .bkside{grid-column:2;grid-row:2/span 2;margin-top:0}}
 #bkwrap .bkbar{background:linear-gradient(120deg,#0b4a40,#157a68);color:#fff;border-radius:14px;padding:6px 8px}#bkwrap .bkbar b{color:#fff}#bkwrap .bkbar .btn{background:#ffffff26;border:0;color:#fff;box-shadow:none}#bkwrap .bkbar .btn:hover{background:#ffffff40}
@@ -2708,20 +2716,27 @@ function mem(){try{var m=JSON.parse(localStorage.getItem("fm_member")||"null");r
 function key(m){return"fm_train_"+String(m.email).toLowerCase()}
 function rd(m){try{var o=JSON.parse(localStorage.getItem(key(m))||"{}");return o&&typeof o==="object"?o:{}}catch(e){return{}}}
 function wr(m,o){try{localStorage.setItem(key(m),JSON.stringify(o))}catch(e){}}
+function hold(m,id){var c=CS.filter(function(x){return x[0]===id})[0];if(!c){render(m);return}
+var h='<span class="tslock"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Members only</span>';
+h+='<div class="mh"><div><h1>The Fleetpride Training</h1><p>Your secure training area, signed in as '+esc(m.name||m.email)+'.</p></div><a class="btn o" href="#member-training" style="font-weight:700">← All courses</a></div>';
+h+='<div class="tshold" style="--c:'+c[5]+'"><div class="tsho"><span class="tsch">'+esc(c[1])+'</span><span class="tsch">'+esc(c[4])+'</span></div><h2>'+esc(c[2])+'</h2><p class="tsd">'+esc(c[3])+'</p>';
+h+='<div class="tssoon"><svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff" opacity=".25"/><circle cx="32" cy="32" r="22" fill="#fff"/><path d="M32 18v15l10 6" stroke="'+c[5]+'" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Training Sessions coming soon</b><span>We are putting the finishing touches to this session. It will appear here as soon as it is ready.</span></div></div></div>';
+h+='<h3 style="margin:26px 0 10px">Other courses</h3><div class="tsmore">'+CS.filter(function(x){return x[0]!==id}).map(function(x){return'<a href="#member-training-'+x[0]+'" style="--c:'+x[5]+'">'+esc(x[2])+'</a>'}).join("")+'</div>';
+$("tscontent").innerHTML=h}
 function render(m){var P=rd(m),done=CS.filter(function(c){return P[c[0]]==="done"}).length,pc=Math.round(done/CS.length*100);
 var h='<span class="tslock"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Members only</span>';
 h+='<div class="mh"><div><h1>The Fleetpride Training</h1><p>Your secure training area, signed in as '+esc(m.name||m.email)+'.</p></div><a class="btn o" href="#members" style="font-weight:700">← Members area</a></div>';
 [["eLearning","eLearning courses for drivers"],["Manager course","Courses for transport managers"]].forEach(function(g){
 h+='<h2 style="margin:26px 0 12px">'+g[1]+'</h2><div class="tsgrid">'+CS.filter(function(c){return c[1]===g[0]}).map(function(c){var st=P[c[0]]||"",lb=st==="done"?["Completed","#1e8449"]:st==="going"?["In progress","#b9770e"]:["Not started","#6f6a78"];
-return'<div class="tsc'+(st==="done"?" done":"")+'" style="--c:'+c[5]+'"><h3>'+esc(c[2])+'</h3><p>'+esc(c[3])+'</p><small>'+esc(c[4])+'</small><div class="acts">'+(st==="done"?'<button type="button" class="btn o" data-ts="reset" data-id="'+c[0]+'">Take again</button>':st==="going"?'<button type="button" class="btn" data-ts="done" data-id="'+c[0]+'">Mark complete</button>':'<button type="button" class="btn" data-ts="going" data-id="'+c[0]+'">Start course</button>')+'<span class="pill" style="color:'+lb[1]+'">'+lb[0]+'</span></div></div>'}).join("")+'</div>'});
+return'<div class="tsc'+(st==="done"?" done":"")+'" style="--c:'+c[5]+'"><h3>'+esc(c[2])+'</h3><p>'+esc(c[3])+'</p><small>'+esc(c[4])+'</small><div class="acts"><a class="btn" href="#member-training-'+c[0]+'">Open course</a><span class="pill" style="color:#6f6a78">Coming soon</span></div></div>'}).join("")+'</div>'});
 h+='<h2 style="margin:26px 0 12px">Guides and toolkits</h2><div class="tsgrid"><a class="tsc" style="--c:#3d8fd9" href="#training-1"><h3>Training programmes</h3><p>Overview of the full Fleetpride training range.</p><small>Read more →</small></a><a class="tsc" style="--c:#8b6fd6" href="#training-3"><h3>Toolkits and templates</h3><p>Checklists, policies and templates for your fleet.</p><small>Open toolkits →</small></a></div>';
 $("tscontent").innerHTML=h}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ts]");if(!t||!$("tscontent")||!$("tscontent").contains(t))return;var m=mem();if(!m)return;
 var P=rd(m),a=t.getAttribute("data-ts"),id=t.getAttribute("data-id");if(a==="reset")delete P[id];else P[id]=a;wr(m,P);render(m);
 try{var ac=JSON.parse(localStorage.getItem("fm_accounts")||"[]");if(a==="done"&&!m.admin){var c=CS.filter(function(x){return x[0]===id})[0];ac.forEach(function(z){if(z.email===String(m.email).toLowerCase()){z.log=z.log||[];z.log.unshift({t:Date.now(),m:"Completed training: "+(c?c[2]:id)});z.log=z.log.slice(0,20);z.last=Date.now()}});localStorage.setItem("fm_accounts",JSON.stringify(ac))}}catch(x){}});
 function tr(){var h=location.hash.slice(1);
-if(h==="member-training"){var m=mem();if(!m){window.fmNext="member-training";location.hash="login";var lo=$("lo");if(lo)lo.innerHTML='<div class="ok" style="background:color-mix(in srgb,var(--accent) 16%,transparent)">Please log in to open The Fleetpride Training. It is a members-only area.</div>';return}
-window.fmNext=null;render(m);document.body.classList.add("tsmode");if(!was)window.scrollTo(0,0);was=true}
+var hm=h.match(/^member-training-([em]\d)$/);if(h==="member-training"||hm){var m=mem();if(!m){window.fmNext=h;location.hash="login";var lo=$("lo");if(lo)lo.innerHTML='<div class="ok" style="background:color-mix(in srgb,var(--accent) 16%,transparent)">Please log in to open The Fleetpride Training. It is a members-only area.</div>';return}
+window.fmNext=null;if(hm)hold(m,hm[1]);else render(m);document.body.classList.add("tsmode");if(!was)window.scrollTo(0,0);was=true}
 else{document.body.classList.remove("tsmode");if(was){var t=h&&document.getElementById(h);if(t&&h!=="login")t.scrollIntoView();else if(h!=="login")window.scrollTo(0,0)}was=false}}
 window.addEventListener("hashchange",tr);tr();
 })();
