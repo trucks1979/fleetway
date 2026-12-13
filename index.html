@@ -1210,6 +1210,12 @@ body.lvmode #lvview{display:block}
 #whyview .wyv h2{margin:0 0 3px;font-size:19px}
 #whyview .wyv p{margin:0 0 12px;font-size:14px;color:var(--muted)}
 #whyview .wyv video{display:block;width:100%;aspect-ratio:8/5;border-radius:12px;background:#0b2f29;object-fit:contain}
+
+/* safety video panel */
+#benview .wsv{clear:both;margin:24px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 18px 18px;box-shadow:var(--sh)}
+#benview .wsv h2{margin:0 0 3px;font-size:19px}
+#benview .wsv p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+#benview .wsv video{display:block;width:100%;aspect-ratio:8/5;border-radius:12px;background:#0b2f29;object-fit:contain}
 </style>
 </head>
 <body>
@@ -1599,6 +1605,7 @@ if(v.paused&&!v.ended&&!userPaused){go()}},400)})();</script>
 <h2>What you get</h2>
 <ul><li>Daily walk-round checks and defect reporting that actually get used</li><li>Regular licence, eyesight and health checks for every driver</li><li>Planned inspections such as brake, gate and wheel torque checks</li><li>Incident and near-miss reporting with learning shared across the team</li></ul>
 
+<section class="wsv" aria-label="Safety first video"><h2>Watch: how Fleetpride helps improve your fleet safety</h2><p>A one-minute walk-through of checks, drivers, learning from incidents and results.</p><video id="sfvid" controls playsinline preload="metadata" poster="safety-video-poster.jpg" src="safety-video.mp4"></video></section>
 <h2>How Fleetpride helps</h2>
 <p>The Fleet Management and Driver Records areas keep every check and renewal in one place, so nothing is missed.</p>
 <p><a class="btn" href="#fleet-gate">Open Fleet Management</a> <a class="btn ghost" href="#standard-2" style="margin-left:6px">Vehicles standard</a></p></article>
@@ -3160,6 +3167,6 @@ window.addEventListener("scroll",req,{passive:true});window.addEventListener("re
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-fpt]");if(!a)return;e.preventDefault();var t=document.querySelector("#fpsview .fpst");if(t)t.scrollIntoView({behavior:"smooth"})});
 })()</script>
 <script>(function(){document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-seek]");if(!b)return;var v=document.getElementById("fpvid");if(!v)return;try{v.currentTime=+b.getAttribute("data-seek");v.play().catch(function(){})}catch(x){}})})()</script>
-<script>(function(){["wyvid","fpvid"].forEach(function(id){var v=document.getElementById(id);if(!v)return;setInterval(function(){if(!v.offsetParent&&!v.paused){v.pause()}},400)})})()</script>
+<script>(function(){["wyvid","fpvid","sfvid"].forEach(function(id){var v=document.getElementById(id);if(!v)return;setInterval(function(){if(!v.offsetParent&&!v.paused){v.pause()}},400)})})()</script>
 </body>
 </html>
