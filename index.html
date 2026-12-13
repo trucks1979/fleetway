@@ -12,6 +12,57 @@ function has(k){try{var a=JSON.parse(localStorage.getItem(k)||"[]");return Array
 if(!has("fm_mot"))localStorage.setItem("fm_mot",JSON.stringify(V.map(function(v,i){return{r:v[0],n:v[1],d:off(M[i])}})));
 if(!has("fm_pmi"))localStorage.setItem("fm_pmi",JSON.stringify(V.map(function(v,i){var w=P[i][0];return{r:v[0],n:v[1],w:w,l:off(P[i][1]-w*7),t:T[i],h:(i*3)%7+1}})));
 }catch(e){}})()</script>
+<script>/* 10 example records for each vehicle page (added once per browser) */
+(function(){try{if(localStorage.getItem("fm_vseed10"))return;
+function iso(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function rd(k){try{var a=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function wr(k,a){localStorage.setItem(k,JSON.stringify(a))}
+var V=[["BD70XFH","Rigid 1, Leeds depot"],["AB21CDE","Artic 2, Leeds depot"],["LK21TRN","Tipper 3, Wakefield yard"],["PN22KLM","Van 4, Bradford"],["YX19BGH","Rigid 5, Sheffield"],["MT68RDF","Van 6, Doncaster"],["WR71HJK","Artic 7, Hull"],["FD20LPO","Minibus 8, York"],["KS69NTU","Van 9, Leeds depot"],["GH22VBC","Rigid 10, Manchester"]];
+var DR=["Daniel Whitaker","Priya Nair","Tomasz Kowalski","Hannah Reeves","Marcus Bell","Aisha Rahman","Callum Fraser","Grace Okafor","Liam Donnelly","Sofia Marchetti"];
+function id(p,k){return"sv"+p+k+Math.random().toString(36).slice(2,6)}
+function rec(p,k,ago,v,n,ok,t){return{i:id(p,k),r:V[k][0],d:iso(-ago),v:v,n:n||"",ok:ok,t:t||""}}
+/* VED */
+var vd=[-12,3,15,26,48,80,120,170,250,340],ved=rd("fm_ved").filter(function(x){return!V.some(function(v){return v[0]===x.r})});
+V.forEach(function(v,k){ved.push({r:v[0],n:v[1],d:iso(vd[k]),s:k===8})});wr("fm_ved",ved);
+/* Insurance */
+var ID=[-8,9,22,40,75,110,150,200,270,340],IN=["Northern Fleet Mutual","Calder Commercial Cover","Pennine Motor Underwriters","Fleetsure UK"],CT=["Fleet policy","Comprehensive","Fleet policy","Comprehensive","Third party, fire and theft","Fleet policy","Comprehensive","Fleet policy","Comprehensive","Fleet policy"],PR=[4850,3120,5240,1860,4390,1740,5610,2980,1920,4780];
+var ins=rd("fm_ins").filter(function(x){return!V.some(function(v){return v[0]===x.r})});
+V.forEach(function(v,k){ins.push({r:v[0],d:iso(ID[k]),i:IN[k%4],p:"FLT-"+(48210+k*137)+"-"+"ABCDEFGHJK".charAt(k),c:CT[k],a:PR[k]})});wr("fm_ins",ins);
+/* Brake checks */
+var BR=[[3,62,24,"Leeds Truck Services"],[9,47,19,"In-house workshop","Re-test after pad change"],[15,58,22,"Calder Truck Care"],[22,71,30,"In-house workshop"],[31,55,18,"Pennine Commercials"],[44,66,26,"Leeds Truck Services"],[58,52,12,"Pennine Commercials","Parking brake adjusted and re-tested"],[73,69,28,"In-house workshop"],[96,60,21,"Calder Truck Care"],[120,74,31,"Leeds Truck Services"]];
+var br=rd("fm_brake");BR.forEach(function(b,k){var v={s:b[1],p:b[2],ms:50,mp:16,w:b[3]};br.push(rec("b",k,b[0],v,b[4],v.s>=v.ms&&v.p>=v.mp,"Service "+v.s+"% (min 50%) · Parking "+v.p+"% (min 16%)"))});wr("fm_brake",br);
+/* Gate checks */
+var GL=["c1","c2","c3","c4","c5","c6"],GN={c1:"Lights and indicators working",c2:"Tyres and wheel nuts OK",c3:"Load secure",c4:"Mirrors and windscreen clear",c5:"No fluid leaks",c6:"No visible body damage"};
+var GT=[[0,"Leaving depot",""],[0,"Leaving depot","c3","Load re-strapped before departure"],[1,"Returning to depot","c5","Oil seep near rear axle"],[1,"Returning to depot",""],[2,"Leaving depot",""],[3,"Returning to depot","c6","Scuffed rear bumper noted"],[4,"Leaving depot",""],[5,"Leaving depot",""],[6,"Returning to depot",""],[7,"Leaving depot",""]];
+var ga=rd("fm_gate");GT.forEach(function(g,k){var v={dir:g[1],drv:DR[k],c1:true,c2:true,c3:true,c4:true,c5:true,c6:true};if(g[2])v[g[2]]=false;var m=GL.filter(function(c){return!v[c]}).map(function(c){return GN[c]});ga.push(rec("g",k,g[0],v,g[3],!m.length,m.length?"Defect: "+m.join(", "):"All gate checks passed"))});wr("fm_gate",ga);
+/* Torque checks */
+var TQ=[[2,"Rear axle",600,605,8,"Leeds Truck Services"],[6,"All wheels",650,580,10,"Calder Truck Care","Re-torque after tyre change"],[12,"Front axle",350,352,4,"In-house workshop"],[18,"Trailer axle",620,615,8,"Pennine Commercials"],[25,"Rear axle",600,598,8,"In-house workshop"],[33,"Front axle",350,347,4,"In-house workshop"],[41,"All wheels",480,486,6,"Leeds Truck Services"],[55,"Rear axle",600,607,8,"Calder Truck Care"],[68,"Front axle",350,345,4,"In-house workshop"],[90,"All wheels",650,648,10,"Pennine Commercials"]];
+var tq=rd("fm_torque");TQ.forEach(function(t,k){var v={pos:t[1],sp:t[2],ms:t[3],tol:5,wh:t[4],w:t[5]},d=Math.abs(v.ms-v.sp)/v.sp*100;tq.push(rec("t",k,t[0],v,t[6],d<=5,v.pos+": "+v.ms+" Nm vs "+v.sp+" Nm spec (±5%) · "+v.wh+" wheels"))});wr("fm_torque",tq);
+/* LOLER */
+var LO=[[100,"Tail lift","TL-201",1000,"6 months","No defects","LiftSafe Ltd"],[170,"Tail lift","TL-202",750,"6 months","Minor defects","LiftSafe Ltd","Worn hose, replaced"],[400,"Crane (HIAB)","HB-77",4000,"12 months","No defects","Crane Inspect UK"],[20,"Tail lift","TL-310",500,"6 months","Dangerous defect found","LiftSafe Ltd","Taken out of use"],[60,"Tail lift","TL-311",1000,"6 months","No defects","LiftSafe Ltd"],[150,"Lifting accessory","LA-12",2000,"6 months","No defects","Crane Inspect UK"],[250,"Crane (HIAB)","HB-81",3500,"12 months","No defects","Crane Inspect UK"],[310,"Tail lift","TL-318",750,"12 months","No defects","LiftSafe Ltd"],[35,"Hoist","HO-04",1500,"12 months","No defects","Crane Inspect UK"],[190,"Tail lift","TL-325",500,"6 months","Minor defects","LiftSafe Ltd","Platform edge repaired"]];
+var lo=rd("fm_loler");LO.forEach(function(l,k){lo.push(rec("l",k,l[0],{eq:l[1],id:l[2],sw:l[3],iv:l[4],res:l[5],ex:l[6]},l[7],true,""))});wr("fm_loler",lo);
+/* Tachograph calibrations, one per vehicle */
+var TA=[[700,"Digital","Stoneridge SE5000","TS-44021"],[800,"Digital","VDO DTCO 1381","VD-90817"],[200,"Smart tachograph","Continental VDO","VD-55102"],[90,"Smart tachograph","Stoneridge SE5000","TS-60318"],[450,"Digital","VDO DTCO 1381","VD-71244"],[40,"Smart tachograph","Continental VDO","VD-83019"],[620,"Digital","Stoneridge SE5000","TS-47730"],[330,"Smart tachograph","Continental VDO","VD-66510"],[560,"Digital","VDO DTCO 1381","VD-52987"],[150,"Smart tachograph","Stoneridge SE5000","TS-72406"]];
+var ta=rd("fm_tacho").filter(function(x){return!V.some(function(v){return v[0]===x.r})});TA.forEach(function(t,k){ta.push(rec("c",k,t[0],{type:t[1],mk:t[2],sn:t[3],w:"Northern Tacho Centre"},"",true,""))});wr("fm_tacho",ta);
+/* V5 log books, one per vehicle */
+var V5=[[300,"V5C held","Head office"],[250,"V5C held","Head office"],[200,"V5C held","Depot office"],[60,"Update sent to DVLA","With DVLA","Change of address"],[180,"V5C held","Head office"],[10,"Replacement requested","Not located"],[400,"V5C held","Finance company"],[120,"V5C held","Head office"],[5,"Missing","Not located"],[90,"V5C held","Depot office"]];
+var v5=rd("fm_v5").filter(function(x){return!V.some(function(v){return v[0]===x.r})});V5.forEach(function(t,k){v5.push(rec("v",k,t[0],{kp:"Northway Haulage Ltd",ref:"",loc:t[2],stt:t[1]},t[3],true,""))});wr("fm_v5",v5);
+/* Servicing and repairs */
+var SV=[[200,"Scheduled service","Full service","Leeds Truck Services",128400,455,-40],[40,"Scheduled service","Full service","Leeds Truck Services",142300,480,50],[95,"Scheduled service","Interim service","In-house workshop",96200,210,-5],[12,"Repair","Replace alternator","DAF Dealer",310500,925,""],[20,"Scheduled service","Interim service","In-house workshop",58000,210,15],[55,"Inspection","Pre-MOT inspection","Calder Truck Care",74200,95,""],[30,"Repair","Replace clutch","Pennine Commercials",189600,1380,""],[75,"Scheduled service","Full service","Calder Truck Care",64150,395,105],[8,"Warranty work","Replace faulty sensor","DAF Dealer",22800,0,""],[110,"Scheduled service","Interim service","In-house workshop",151900,210,70]];
+var sv=rd("fm_svc");SV.forEach(function(s,k){sv.push(rec("s",k,s[0],{ty:s[1],ds:s[2],gar:s[3],mi:s[4],co:s[5],nx:s[6]===""?"":iso(s[6])},"",true,""))});wr("fm_svc",sv);
+/* Tyre records */
+var TY=[[5,"Front left","Michelin 295/80R22.5",5.8,105,"Checked"],[8,"Rear right","Bridgestone 225/65R16C",2.4,60,"Checked"],[3,"Trailer axle 1","Goodyear 385/65R22.5",1.2,95,"Checked","Book replacement"],[1,"Rear left","Continental 235/65R16C",8,60,"Replaced"],[14,"Front right","Michelin 295/80R22.5",4.6,105,"Rotated"],[19,"Rear left","Pirelli 215/60R17C",3.1,58,"Checked"],[26,"Front left","Bridgestone 225/65R16C",1.9,60,"Checked","Replace within a month"],[33,"Rear right","Goodyear 315/80R22.5",6.5,100,"Checked"],[47,"Spare","Continental 235/65R16C",7.9,60,"Checked"],[60,"Trailer axle 2","Michelin 385/65R22.5",3.8,95,"Repaired"]];
+var ty=rd("fm_tyre");TY.forEach(function(t,k){ty.push(rec("y",k,t[0],{pos:t[1],sz:t[2],td:t[3],ml:1.6,pr:t[4],ac:t[5]},t[6],true,""))});wr("fm_tyre",ty);
+/* Mileage, six months for all ten vehicles */
+var S;try{S=JSON.parse(localStorage.getItem("fm_mileage")||"{}")}catch(e){S={}}if(!S||!Array.isArray(S.v)||!S.m||typeof S.m!=="object")S={v:[],m:{}};
+function ym(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)}
+var MB=[[88650,3100,24],[203400,7600,8.2],[142300,5200,9.6],[41200,1900,32],[117800,4300,11],[56300,2700,30],[231000,8100,8],[64800,2300,18],[28900,2100,34],[159200,5600,10.5]];
+V.forEach(function(v,k){var r=v[0].slice(0,4)+" "+v[0].slice(4);if(S.v.indexOf(r)<0)S.v.push(r);var o=MB[k][0];
+for(var i=5;i>=0;i--){var dt=new Date();dt.setDate(1);dt.setMonth(dt.getMonth()-i);var key=ym(dt);S.m[key]=S.m[key]||{};if(S.m[key][r])continue;
+var mm=Math.round(MB[k][1]*(0.85+((i*37+k*13)%30)/100)),fl=Math.round(mm/MB[k][2]*4.546);
+S.m[key][r]={o:o,c:o+mm,n:"",fl:fl,co2:Math.round(fl*2.51),ch4:Math.round(fl*.1),n2o:Math.round(fl*.15),pm:Math.round(mm*.02),nox:Math.round(mm*1.8)};o+=mm}});
+wr("fm_mileage",S);
+localStorage.setItem("fm_vseed10","1")}catch(e){}})()</script>
 <title>Fleetpride – Fleet Excellence Recognition Scheme</title>
 <meta name="claude:search" content="Marketing website for Fleetpride, a fictional fleet management accreditation and recognition scheme for transport companies. Visitors read about safety, efficiency and environmental standards, three accreditation levels, training and news. Styled like a trade-body or accreditation scheme site, in the vein of UK fleet recognition schemes.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
