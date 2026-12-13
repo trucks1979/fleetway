@@ -1336,6 +1336,10 @@ body.lvmode #lvview{display:block}
 #bkwrap .bklogo b{font-size:26px;letter-spacing:-.5px;margin-top:6px;color:#fff}#bkwrap .bklogo small{font-size:11.5px;font-weight:700;letter-spacing:.2em;color:#cfeee6}#bkwrap .bklogo p{margin:10px 0 0;font-weight:700;color:#fff;font-size:15px;line-height:1.4}}
 /* vehicle page toolbar: hide Export CSV and Archive */
 button.tb[data-a="ex"],button.tb[data-a="ar"],button.tb[data-a="pr"]{display:none!important}.tools:not(:has(.tst:not(:empty))){display:none}
+
+/* anchor links clear the sticky header */
+section[id]{scroll-margin-top:96px}
+@media(max-width:820px){section[id]{scroll-margin-top:148px}}
 </style>
 </head>
 <body>
@@ -2842,7 +2846,7 @@ h+='<div class="tssoon"><svg viewBox="0 0 64 64" width="72" height="72" aria-hid
 h+='<h3 style="margin:26px 0 10px">Other courses</h3><div class="tsmore">'+CS.filter(function(x){return x[0]!==id}).map(function(x){return'<a href="#member-training-'+x[0]+'" style="--c:'+x[5]+'">'+esc(x[2])+'</a>'}).join("")+'</div>';
 $("tscontent").innerHTML=h}
 function render(m){var P=rd(m),done=CS.filter(function(c){return P[c[0]]==="done"}).length,pc=Math.round(done/CS.length*100);
-var h='';
+var h='<a href="#members" class="more" style="margin:0 0 4px">&larr; Back to members area</a>';
 [["eLearning","eLearning courses for drivers"],["Manager course","Courses for transport managers"]].forEach(function(g){
 h+='<h2 style="margin:26px 0 12px">'+g[1]+'</h2><div class="tsgrid">'+CS.filter(function(c){return c[1]===g[0]}).map(function(c){var st=P[c[0]]||"",lb=st==="done"?["Completed","#1e8449"]:st==="going"?["In progress","#b9770e"]:["Not started","#6f6a78"];
 return'<div class="tsc'+(st==="done"?" done":"")+'" style="--c:'+c[5]+'"><h3>'+esc(c[2])+'</h3><p>'+esc(c[3])+'</p><small>'+esc(c[4])+'</small><div class="acts"><a class="btn" href="#member-training-'+c[0]+'">Open course</a><span class="pill" style="color:#6f6a78">Coming soon</span></div></div>'}).join("")+'</div>'});
