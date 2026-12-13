@@ -1271,6 +1271,14 @@ body.lvmode #lvview{display:block}
 #benview .wsv h2{margin:0 0 3px;font-size:19px}
 #benview .wsv p{margin:0 0 12px;font-size:14px;color:var(--muted)}
 #benview .wsv video{display:block;width:100%;aspect-ratio:8/5;border-radius:12px;background:#0b2f29;object-fit:contain}
+.macc{display:flex;flex-direction:column}
+.macc .maccb{margin-top:auto;padding:22px 16px;border-radius:18px;background:linear-gradient(135deg,#0b4a40,#1f8a70);color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.macc .maccb{margin-top:auto}
+.macc .maccb b{font-size:26px;letter-spacing:-.5px;margin-top:6px;color:#fff}
+.macc .maccb small{font-size:11.5px;font-weight:700;letter-spacing:.2em;color:#cfeee6}
+.macc .maccb p{margin:10px 0 0;font-weight:700;color:#fff;font-size:15px;line-height:1.4}
+.macc ul.msteps+h3{margin-top:16px}
+.macc>:nth-last-child(2){margin-bottom:18px}
 </style>
 </head>
 <body>
@@ -3236,7 +3244,7 @@ if(!has)h+='<p style="color:var(--muted);margin:0 0 12px">Nothing tracked yet. A
 else if(!items.length)h+='<p style="margin:0;color:var(--muted)">Nothing needs attention in the next 30 days. Well done!</p>';
 else h+=items.slice(0,6).map(function(x){return'<a class="mitem" href="'+x.h+'"><span><b>'+esc(x.t)+'</b> · '+esc(x.r)+'<small>'+when(x.n)+'</small></span><span class="pill" style="color:'+(x.n<0?"#c0392b":"#b9770e")+'">'+(x.n<0?"Overdue":"Due soon")+'</span></a>'}).join("");
 h+='</div>';
-h+='<div class="card mc"><h2>Your accreditation</h2><ul class="msteps"><li class="done"><i>✓</i>Account created</li><li class="'+(has?"done":"")+'"><i>'+(has?"✓":"2")+'</i>Add your vehicles and drivers</li><li><i>3</i>Book your assessment</li><li><i>4</i>Receive your Fleetpride</li></ul>'+accrBox(m)+'</div></div>';
+h+='<div class="card mc macc"><h2>Your accreditation</h2><ul class="msteps"><li class="done"><i>✓</i>Account created</li><li class="'+(has?"done":"")+'"><i>'+(has?"✓":"2")+'</i>Add your vehicles and drivers</li><li><i>3</i>Book your assessment</li><li><i>4</i>Receive your Fleetpride</li></ul>'+accrBox(m)+'<div class="maccb"><svg viewBox="0 0 96 96" width="64" height="64" aria-hidden="true"><rect x="3" y="3" width="90" height="90" rx="24" fill="#fff"/><path d="M28 50l15 15 28-31" fill="none" stroke="#157a68" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Fleetpride</b><small>EXCELLENCE SCHEME</small><p>Safer roads. Smarter fleets. Greener journeys.</p></div></div></div>';
 h+='<div class="card mc chcard" id="mmot"></div><div class="card mc chcard" id="mpmi"></div>';
 h+=caCard()+'<div class="card mc chcard" id="mcac"></div>';
 h+='<div class="mgrid">'+(m.admin?'':'<div class="card mc"><h2>Your member discounts</h2>'+[["RAC","10% off fleet breakdown cover"],["Aviva","5% off commercial insurance"],["Pure Gym","10% off gym membership"],["Harvester","15% member discount"]].map(function(d){return'<div class="mitem"><b>'+d[0]+'</b><span>'+d[1]+'</span></div>'}).join("")+'<p style="margin:12px 0 0"><a href="#member-offers" style="color:var(--brand);font-weight:700">See all member benefits →</a></p></div>');
