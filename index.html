@@ -786,7 +786,7 @@ form>.fplg .fplw small{display:block;font-size:10px;font-weight:700;letter-spaci
 #tscontent .tsmore{display:flex;flex-wrap:wrap;gap:8px}#tscontent .tsmore a{border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--surface));color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;text-decoration:none}#tscontent .tsmore a:hover{background:color-mix(in srgb,var(--c) 22%,var(--surface))}
 @media(max-width:600px){#tscontent .tshold{padding:20px 18px}#tscontent .tssoon{flex-direction:column;align-items:flex-start;gap:10px}}
 /* colourful two-column booking layout */
-@media(min-width:900px){#bkwrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:28px;align-items:start}#bkwrap>p{grid-column:1/-1}#bkwrap .bkbar{grid-column:1;grid-row:2}#bkwrap .bkgrid{grid-column:1;grid-row:3}#bkwrap .bkside{grid-column:2;grid-row:2/span 2;margin-top:0}}
+@media(min-width:900px){#bkwrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:28px;align-items:start}#bkwrap>p{grid-column:1/-1}#bkwrap .bkbar{grid-column:1;grid-row:2}#bkwrap .bkgrid{grid-column:1;grid-row:3}#bkwrap .bkside{grid-column:2;grid-row:2/span 3;margin-top:0}#bkwrap .bklogo{grid-column:1;grid-row:4;align-self:stretch;margin-top:16px}}
 #bkwrap .bkbar{background:linear-gradient(120deg,#0b4a40,#157a68);color:#fff;border-radius:14px;padding:6px 8px}#bkwrap .bkbar b{color:#fff}#bkwrap .bkbar .btn{background:#ffffff26;border:0;color:#fff;box-shadow:none}#bkwrap .bkbar .btn:hover{background:#ffffff40}
 #bkwrap .bkh{color:#fff;background:#157a68;border-radius:8px;padding:4px 0}#bkwrap .bkh:nth-child(n+6){background:#e8734a}
 #bkwrap .bkd{background:color-mix(in srgb,#1fa58f 9%,var(--surface));border-color:color-mix(in srgb,#1fa58f 28%,var(--line))}#bkwrap .bkd:hover{background:color-mix(in srgb,#1fa58f 20%,var(--surface))}
@@ -1279,6 +1279,9 @@ body.lvmode #lvview{display:block}
 .macc .maccb p{margin:10px 0 0;font-weight:700;color:#fff;font-size:15px;line-height:1.4}
 .macc ul.msteps+h3{margin-top:16px}
 .macc>:nth-last-child(2){margin-bottom:18px}
+.bklogo{display:none}
+@media(min-width:900px){#bkwrap .bklogo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:170px;padding:22px 16px;border-radius:18px;background:linear-gradient(135deg,#0b4a40,#1f8a70);color:#fff;text-align:center}
+#bkwrap .bklogo b{font-size:26px;letter-spacing:-.5px;margin-top:6px;color:#fff}#bkwrap .bklogo small{font-size:11.5px;font-weight:700;letter-spacing:.2em;color:#cfeee6}#bkwrap .bklogo p{margin:10px 0 0;font-weight:700;color:#fff;font-size:15px;line-height:1.4}}
 </style>
 </head>
 <body>
@@ -3112,7 +3115,7 @@ var day=(by[sel]||[]).slice().sort(function(a,b){return a.t<b.t?-1:1});
 var up=all.filter(function(b){return b.d>=today}).length;
 var h='<p style="color:var(--muted);margin:0 0 12px">'+up+' upcoming assessment'+(up===1?"":"s")+'. Pick a day to see or add bookings.</p>';
 h+='<div class="bkbar"><button type="button" class="btn o" data-bk="prev">‹ Prev</button><b>'+MN[cm]+' '+cy+'</b><button type="button" class="btn o" data-bk="today">Today</button><button type="button" class="btn o" data-bk="next">Next ›</button></div>';
-h+='<div class="bkgrid">'+g+'</div>';
+h+='<div class="bkgrid">'+g+'</div>';h+='<div class="bklogo"><svg viewBox="0 0 96 96" width="64" height="64" aria-hidden="true"><rect x="3" y="3" width="90" height="90" rx="24" fill="#fff"/><path d="M28 50l15 15 28-31" fill="none" stroke="#157a68" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Fleetpride</b><small>EXCELLENCE SCHEME</small><p>Safer roads. Smarter fleets. Greener journeys.</p></div>';
 h+='<div class="bkside"><h3>'+new Date(sel+"T00:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+'</h3>';
 h+=day.length?day.map(function(b){return'<div class="mitem"><span><b>'+esc(b.t)+' · '+esc(b.c)+'</b><small>'+esc([b.n,b.p,b.a?"Assessor: "+b.a:""].filter(Boolean).join(" · "))+'</small></span><button type="button" class="btn o" data-del="'+esc(b.id)+'" style="padding:6px 14px;font-size:14px">Cancel</button></div>'}).join(""):'<p style="color:var(--muted)">No assessments booked for this day.</p>';
 h+='<form id="bkf" novalidate class="bkform"><h3>Book a first assessment</h3><div class="bkr"><div><label for="bkd">Date</label><input id="bkd" type="date" value="'+sel+'"></div><div><label for="bkt">Time</label><select id="bkt">'+TIMES.map(function(t){return'<option>'+t+'</option>'}).join("")+'</select></div></div>';
