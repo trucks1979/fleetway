@@ -406,7 +406,47 @@ body.regmode #regview{display:block}
 #regview .rgd{text-align:center;padding:12px 4px}#regview .rgd .tk{width:72px;height:72px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 14px}
 #regview .rgd b.ref{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px}
 @media(max-width:860px){#regview .rgl{grid-template-columns:1fr}#regview .rgf{padding:20px 16px}}
-#fpsview{display:none} body.fpsmode>:not(.top):not(header.main):not(#fpsview):not(footer):not(#auth):not(script):not(style){display:none!important} body.fpsmode #fpsview{display:block}#fpsview .fpsh{background:linear-gradient(120deg,#0b4a40,#157a68);color:#fff;border-radius:24px;padding:30px 32px;margin:0 0 22px;box-shadow:var(--sh)}#fpsview .fpsh h1{margin:0 0 8px;color:#fff}#fpsview .fpsh p{margin:0;color:#d7efe8;max-width:none}#fpsview .fpst{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 26px}#fpsview .fpst b{margin-right:6px}#fpsview .fpst a{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px}#fpsview .fpst a:hover{background:var(--brand);color:#fff;border-color:var(--brand)}#fpsview .fps h2{color:var(--brand);margin:44px 0 10px;scroll-margin-top:90px}#fpsview .fps h3{margin:26px 0 8px;font-size:19px}#fpsview .fps p,#fpsview .fps li{max-width:none;line-height:1.6}#fpsview .fps ul,#fpsview .fps ol{padding-left:22px;margin:6px 0 12px}#fpsview .fps li p{margin:0}#fpsview .fps table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:15px;display:block;overflow-x:auto}#fpsview .fps th{background:color-mix(in srgb,var(--brand) 16%,var(--surface));text-align:left}#fpsview .fps th,#fpsview .fps td{padding:9px 12px;border:1px solid var(--line);vertical-align:top}#fpsview .fps input[type=checkbox]{margin-right:8px;accent-color:var(--brand)}@media(max-width:700px){#fpsview .fpsh{padding:22px 18px}}
+#tmview{display:none}body.tmmode>:not(.top):not(header.main):not(#tmview):not(footer):not(#auth):not(script):not(style){display:none!important}body.tmmode #tmview{display:block}
+#tmview .tmh{background:linear-gradient(120deg,#0b4a40,#157a68);color:#fff;border-radius:24px;padding:30px 32px;margin:0 0 22px;box-shadow:var(--sh)}
+#tmview .tmh h1{margin:0 0 8px;color:#fff}#tmview .tmh p{margin:0;color:#d7efe8;max-width:none}
+#tmview .tms{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0 0 20px}
+#tmview .tms div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+#tmview .tms b{display:block;font-size:28px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+#tmview .tms span{font-size:13.5px;color:var(--muted)}
+#tmview .tmbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 14px}
+#tmview .tmbar label{display:inline;margin:0}#tmview .tmbar select{width:auto;margin:0}#tmview .tmf input,#tmview .tmf select{width:auto;margin:0}#tmview .tmbar .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--muted);margin-left:auto}
+#tmview .tmbar select,#tmview .tmf input,#tmview .tmf select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-width:0}
+#tmview .tmbtn{font:inherit;font-weight:700;padding:8px 16px;border-radius:8px;border:2px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer}
+#tmview .tmbtn.g{background:transparent;color:var(--brand)}
+#tmview .tmbtn.d{border-color:#c0392b;background:transparent;color:#c0392b}
+#tmview .tmw{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);max-width:100%}
+#tmview table.tmt{border-collapse:separate;border-spacing:0;width:100%;min-width:980px;font-size:14px}
+#tmview .tmt th,#tmview .tmt td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:middle;text-align:left}
+#tmview .tmt thead th{background:color-mix(in srgb,var(--brand) 16%,var(--surface));position:sticky;top:0;z-index:2;font-size:13px;line-height:1.3}
+#tmview .tmt thead th small{display:block;font-weight:400;color:var(--muted)}
+#tmview .tmt .nm{position:sticky;left:0;z-index:1;background:var(--surface);min-width:170px}
+#tmview .tmt thead .nm{z-index:3;background:color-mix(in srgb,var(--brand) 16%,var(--surface))}
+#tmview .tmt .nm small{display:block;color:var(--muted);font-weight:400}
+#tmview .tmc{display:block;width:100%;font:inherit;text-align:left;background:transparent;color:var(--ink);border:1px solid transparent;border-radius:8px;padding:5px 7px;cursor:pointer}
+#tmview .tmc:hover,#tmview .tmc:focus-visible,#tmview .tmc.sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,transparent);outline:none}
+#tmview .st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700}
+#tmview .st i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+#tmview .tmc small{display:block;color:var(--muted);font-size:12px;margin-top:1px;font-variant-numeric:tabular-nums}
+#tmview .s-ok{--c:#1f9d68}#tmview .s-soon{--c:#e0980f}#tmview .s-bad{--c:#d64533}#tmview .s-none{--c:#8a949c}#tmview .s-na{--c:#b4bcc2}
+#tmview .tmt td.sc{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tmview .tmt tfoot td{background:color-mix(in srgb,var(--brand) 7%,var(--surface));font-weight:700;border-bottom:0}
+#tmview .tmed{margin:16px 0 0;background:var(--surface);border:1px solid var(--brand);border-radius:14px;padding:18px 20px}
+#tmview .tmed h2{margin:0 0 4px;font-size:19px}#tmview .tmed p{margin:0 0 12px;color:var(--muted)}
+#tmview .tmf{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+#tmview .tmf label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:600}
+#tmview .tmm{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:22px}
+#tmview .tmm .card{padding:18px 20px}#tmview .tmm h2{margin:0 0 10px;font-size:18px}
+#tmview .tmm ul{list-style:none;margin:12px 0 0;padding:0}
+#tmview .tmm li{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+#tmview .tmm li span{flex:1;min-width:0}#tmview .tmm li small{color:var(--muted)}
+#tmview .tmnote{font-size:13.5px;color:var(--muted);margin:14px 0 0}
+@media(max-width:600px){#tmview .tmh{padding:22px 18px}#tmview .tmbar .lg{margin-left:0}}
+#fpsview{display:none} body.fpsmode>:not(.top):not(header.main):not(#fpsview):not(footer):not(#auth):not(script):not(style){display:none!important} body.fpsmode #fpsview{display:block}#fpsview .fpsh{background:linear-gradient(120deg,#0b4a40,#157a68);color:#fff;border-radius:24px;padding:30px 32px;margin:0 0 22px;box-shadow:var(--sh)}#fpsview .fpsh h1{margin:0 0 8px;color:#fff}#fpsview .fpsh p{margin:0;color:#d7efe8;max-width:none}#fpsview .fpst{margin:0 0 30px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--sh)}#fpsview .fpsth{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 14px}#fpsview .fpsth b{font-size:18px;color:var(--ink)}#fpsview .fpsth span{font-size:14px;color:var(--muted)}#fpsview .fpsg{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}#fpsview .fpsg a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--c) 7%,var(--surface));color:var(--ink);text-decoration:none;transition:transform .18s,box-shadow .18s,border-color .18s;min-width:0}#fpsview .fpsg a i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;color:#fff;background:var(--c);font-variant-numeric:tabular-nums}#fpsview .fpsg a span{display:block;min-width:0}#fpsview .fpsg a span b{display:block;font-size:14.5px;line-height:1.25}#fpsview .fpsg a small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}#fpsview .fpsg a:hover,#fpsview .fpsg a:focus-visible{transform:translateY(-2px);border-color:var(--c);box-shadow:0 8px 18px color-mix(in srgb,var(--c) 22%,transparent);outline:none}@media(prefers-reduced-motion:reduce){#fpsview .fpsg a{transition:none}#fpsview .fpsg a:hover{transform:none}}#fpsview .fps h2{color:var(--brand);margin:44px 0 10px;scroll-margin-top:90px}#fpsview .fps h3{margin:26px 0 8px;font-size:19px}#fpsview .fps p,#fpsview .fps li{max-width:none;line-height:1.6}#fpsview .fps ul,#fpsview .fps ol{padding-left:22px;margin:6px 0 12px}#fpsview .fps li p{margin:0}#fpsview .fps table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:15px;display:block;overflow-x:auto}#fpsview .fps th{background:color-mix(in srgb,var(--brand) 16%,var(--surface));text-align:left}#fpsview .fps th,#fpsview .fps td{padding:9px 12px;border:1px solid var(--line);vertical-align:top}#fpsview .fps input[type=checkbox]{margin-right:8px;accent-color:var(--brand)}@media(max-width:700px){#fpsview .fpsh{padding:22px 18px}}
 #aboutview{display:none}
 body.aboutmode>:not(.top):not(header.main):not(#aboutview):not(footer):not(#auth):not(script):not(style){display:none!important}
 body.aboutmode #aboutview{display:block}
@@ -1252,7 +1292,8 @@ if(v.paused&&!v.ended&&!userPaused){go()}},400)})();</script>
 <p class="note whynote" style="text-align:left;margin-top:24px">Sample pages for the Fleetpride concept site. Benefits are illustrative.</p>
 </div></div>
 
-<div id="fpsview"><div class="wrap" style="max-width:none;width:100%;padding:36px clamp(16px,4vw,56px) 64px"> <a href="#" class="more" style="margin:0 0 20px">&larr; Back to home</a><div class="fpsh"><h1>The Fleetpride Standard</h1><p>What a fleet operator must do, and be able to show, to be recognised under the Fleetpride scheme. Effective 1 January 2027.</p></div><nav class="fpst" aria-label="Contents"><b>Contents</b><a href="#fleetpride-standard" data-fp="0">1. About the Fleetpride Standard</a><a href="#fleetpride-standard" data-fp="1">2. Levels, scope and how to read the Standard</a><a href="#fleetpride-standard" data-fp="2">3. Pillar 1: Organisation and control</a><a href="#fleetpride-standard" data-fp="3">4. Pillar 2: Vehicle condition and safety</a><a href="#fleetpride-standard" data-fp="4">5. Pillar 3: Driver competence and wellbeing</a><a href="#fleetpride-standard" data-fp="5">6. Pillar 4: Environment and efficiency</a><a href="#fleetpride-standard" data-fp="6">7. Pillar 5: Learning and putting things right</a><a href="#fleetpride-standard" data-fp="7">8. Fleetpride Plus requirements</a><a href="#fleetpride-standard" data-fp="8">9. Assessment, results and renewal</a><a href="#fleetpride-standard" data-fp="9">10. Records and retention</a><a href="#fleetpride-standard" data-fp="10">11. Appendices</a></nav><article class="fps"><h2 id="fps0">1. About the Fleetpride Standard</h2>
+<div id="tmview"><div class="wrap" style="max-width:none;width:100%;padding:36px clamp(16px,4vw,56px) 64px"><a href="#members" class="more" style="margin:0 0 20px">&larr; Back to members area</a><div class="tmh"><h1>Training Matrix</h1><p>See at a glance which drivers have completed which training, and what is due next. Select any cell to record a completion date. Records are saved in this browser.</p></div><div id="tmroot" aria-live="polite"></div></div></div>
+<div id="fpsview"><div class="wrap" style="max-width:none;width:100%;padding:36px clamp(16px,4vw,56px) 64px"> <a href="#" class="more" style="margin:0 0 20px">&larr; Back to home</a><div class="fpsh"><h1>The Fleetpride Standard</h1><p>What a fleet operator must do, and be able to show, to be recognised under the Fleetpride scheme. Effective 1 January 2027.</p></div><nav class="fpst" aria-label="Contents"><div class="fpsth"><b>Contents</b><span>Jump to any section</span></div><div class="fpsg"><a href="#fleetpride-standard" data-fp="0" style="--c:#157a68"><i>1</i><span><b>About the Standard</b><small>Purpose and scope</small></span></a><a href="#fleetpride-standard" data-fp="1" style="--c:#157a68"><i>2</i><span><b>Levels and scope</b><small>How to read the Standard</small></span></a><a href="#fleetpride-standard" data-fp="2" style="--c:#1fa58f"><i>3</i><span><b>Organisation and control</b><small>Pillar 1</small></span></a><a href="#fleetpride-standard" data-fp="3" style="--c:#f2a31b"><i>4</i><span><b>Vehicle condition and safety</b><small>Pillar 2</small></span></a><a href="#fleetpride-standard" data-fp="4" style="--c:#3d8fd9"><i>5</i><span><b>Driver competence and wellbeing</b><small>Pillar 3</small></span></a><a href="#fleetpride-standard" data-fp="5" style="--c:#4caf6a"><i>6</i><span><b>Environment and efficiency</b><small>Pillar 4</small></span></a><a href="#fleetpride-standard" data-fp="6" style="--c:#8b6fd6"><i>7</i><span><b>Learning and putting things right</b><small>Pillar 5</small></span></a><a href="#fleetpride-standard" data-fp="7" style="--c:#e8734a"><i>8</i><span><b>Fleetpride Plus</b><small>Extra requirements</small></span></a><a href="#fleetpride-standard" data-fp="8" style="--c:#157a68"><i>9</i><span><b>Assessment and renewal</b><small>Results, fees and renewal</small></span></a><a href="#fleetpride-standard" data-fp="9" style="--c:#157a68"><i>10</i><span><b>Records and retention</b><small>What to keep, and for how long</small></span></a><a href="#fleetpride-standard" data-fp="10" style="--c:#157a68"><i>11</i><span><b>Appendices</b><small>Checklist and document control</small></span></a></div></nav><article class="fps"><h2 id="fps0">1. About the Fleetpride Standard</h2>
 <p>The Fleetpride Standard sets out what a fleet operator must do, and can show it does, to be recognised under the Fleetpride scheme. It takes effect on 1 January 2027 and applies to every new application and every renewal from that date.</p>
 <h3>1.1 Purpose</h3>
 <p>The Standard exists to make safe, legal, efficient fleet operation easy to describe and easy to check. It does three things:</p>
@@ -2849,7 +2890,7 @@ rd(KS.ins).forEach(function(x){regs[x.r]=1;var n=days(x.d);if(n<=30)items.push({
 rd(KS.pmi).forEach(function(x){regs[x.r]=1;var d=new Date(x.l+"T00:00:00");d.setDate(d.getDate()+x.w*7);var n=days(iso(d));if(n<=7)items.push({n:n,t:"PMI inspection",r:x.r,h:"#fleet-pmi"})});
 items.sort(function(a,b){return a.n-b.n});
 var veh=Object.keys(regs).length,drv=["eyes","health","licence","induction","pdp"].reduce(function(s,k){return s+rd("fm_"+k).length},0),has=veh+drv>0;
-var tiles=[["🚚","Fleet Management","VED, MOT, insurance, checks and more","#fleet-manager","#1fa58f"],["👤","Driver Records","Eyesight, licence, health and inductions","#drivers","#f2a31b"],["🎓","The Fleetpride Training","eLearning and manager courses","#member-training","#3d8fd9"],["📘","Toolkits &amp; guides","Templates and checklists","#training-3","#e8734a"],["🎁","Member benefits","Your exclusive discounts","#benefits","#8b6fd6"],["📰","Latest Fleet News","Stories from accredited fleets","#news","#4caf6a"]];
+var tiles=[["🚚","Fleet Management","VED, MOT, insurance, checks and more","#fleet-manager","#1fa58f"],["👤","Driver Records","Eyesight, licence, health and inductions","#drivers","#f2a31b"],["🎓","The Fleetpride Training","eLearning and manager courses","#member-training","#3d8fd9"],["📊","Training Matrix","Who is trained, and what is due","#training-matrix","#c2578a"],["📘","Toolkits &amp; guides","Templates and checklists","#training-3","#e8734a"],["🎁","Member benefits","Your exclusive discounts","#benefits","#8b6fd6"],["📰","Latest Fleet News","Stories from accredited fleets","#news","#4caf6a"]];
 var h='<div class="mh"><div><h1>'+(fresh?"Welcome":"Welcome back")+', '+esc(first)+(m.admin?' <span class="pill" style="font-size:14px;vertical-align:middle">Administrator</span>':'')+'</h1><p>'+(fresh?"Your account is ready. Here is your Fleetpride members area.":"Your Fleetpride members area.")+'</p></div><button type="button" class="btn o lo2" style="cursor:pointer;font:inherit;font-weight:700">Log out</button></div>';
 h+='<div class="card mc"><h2>Quick access</h2><div class="mtiles">'+tiles.filter(function(t){return !(m.admin&&t[1]==="Latest Fleet News")}).map(function(t){return'<a class="mtile" style="--c:'+t[4]+'" href="'+t[3]+'"><span class="mi2">'+t[0]+'</span><b>'+t[1]+'</b><small>'+t[2]+'</small></a>'}).join("")+'</div></div>';
 h+='<div class="mgrid"><div class="card mc"><h2>Your fleet at a glance</h2><div class="mstat"><div><b>'+veh+'</b>vehicles tracked</div><div><b>'+items.length+'</b>need attention</div><div><b>'+drv+'</b>driver records</div></div>';
@@ -2891,5 +2932,72 @@ nav.remove();window.dispatchEvent(new Event("hashchange"))})();
 </script>
 <script>(function(){function u(){var a=document.getElementById("ntr");if(!a)return;var ok=false;try{var m=JSON.parse(localStorage.getItem("fm_member")||"null");ok=!!(m&&m.email)}catch(e){}a.hidden=!ok;a.classList.toggle("on",location.hash.slice(1)==="member-training")}window.addEventListener("hashchange",u);window.addEventListener("storage",u);document.addEventListener("click",function(){setTimeout(u,60)});u();setTimeout(u,300)})()</script>
 <script>(function(){var was=false;function fp(){var k=location.hash.slice(1)==="fleetpride-standard";document.body.classList.toggle("fpsmode",k);var a=document.querySelector('.links a[href="#fleetpride-standard"]');if(a)a.classList.toggle("on",k);if(k&&!was)window.scrollTo(0,0);was=k}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-fp]");if(!a)return;e.preventDefault();var t=document.getElementById("fps"+a.getAttribute("data-fp"));if(t)t.scrollIntoView({behavior:"smooth"})});window.addEventListener("hashchange",fp);fp()})()</script>
+<script>(function(){
+var K="fm_tmx",was=false,sel=null,filt="all",rmk=null;
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function pd(s){return new Date(s+"T00:00:00")}
+function today(){var d=new Date();d.setHours(0,0,0,0);return d}
+function addM(d,m){var x=new Date(d);x.setMonth(x.getMonth()+m);return x}
+function fmt(s){if(!s)return"";return pd(s).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function mem(){try{var m=JSON.parse(localStorage.getItem("fm_member")||"null");return m&&m.email?m:null}catch(e){return null}}
+function load(){try{var d=JSON.parse(localStorage.getItem(K)||"null");if(d&&d.courses&&d.drivers&&d.rec)return d}catch(e){}return seed()}
+function save(d){try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}}
+function seed(){
+var C=[["CPC periodic training",60],["Driver induction",0],["Drivers' hours and tachograph",12],["Vehicle walkaround checks",12],["Manual handling",24],["Vulnerable road users",36],["Fatigue and wellbeing",24],["Incident and breakdown procedure",12]];
+var D=[["James Hargreaves","Class 1 driver"],["Amina Rahman","Class 1 driver"],["Tom Walsh","Class 2 driver"],["Priya Nair","Class 2 driver"],["Callum Reid","Van driver"],["Sophie Turner","Class 2 driver"],["Liam O'Connor","Class 1 driver"],["Grace Ellison","New starter"]];
+var M=[[420,"c",200,150,300,500,260,90],[35,"c",-12,240,410,-20,180,25],[700,"c",110,330,"x",250,"x",140],[90,"c",45,-8,600,800,500,220],[1100,"c",300,280,"n",640,310,260],[-30,"c",20,"x",150,90,-5,70],[240,"c",170,120,360,430,95,50],[55,"x","x","x","x","x","x","x"]];
+var d={courses:[],drivers:[],rec:{}},t=today();
+C.forEach(function(c,i){d.courses.push({id:"c"+i,n:c[0],m:c[1]})});
+D.forEach(function(r,i){d.drivers.push({id:"d"+i,n:r[0],r:r[1]});M[i].forEach(function(v,j){var k="d"+i+"|c"+j,c=C[j];if(v==="x")return;if(v==="n"){d.rec[k]={na:1};return}
+if(v==="c"){var x=new Date(t);x.setDate(x.getDate()-(120+i*37));d.rec[k]={done:iso(x)};return}
+var e=new Date(t);e.setDate(e.getDate()+v);d.rec[k]={done:iso(addM(e,-c[1]))}})});
+save(d);return d}
+function stat(d,dr,co){var r=d.rec[dr.id+"|"+co.id];if(!r)return{k:"none",l:"Not started"};if(r.na)return{k:"na",l:"Not required"};
+if(!co.m)return{k:"ok",l:"Complete",s:"Done "+fmt(r.done),ok:1};
+var e=addM(pd(r.done),co.m),t=today(),days=Math.round((e-t)/864e5);
+if(days<0)return{k:"bad",l:"Overdue",s:"Expired "+fmt(iso(e)),e:iso(e),days:days};
+if(days<=60)return{k:"soon",l:"Due soon",s:"Expires "+fmt(iso(e)),e:iso(e),days:days,ok:1};
+return{k:"ok",l:"Valid",s:"Expires "+fmt(iso(e)),e:iso(e),days:days,ok:1}}
+function render(){
+var d=load(),h="",n=0,ok=0,soon=0,bad=0,none=0,rows=[];
+d.drivers.forEach(function(dr){var a=0,g=0,flag=false,cells=d.courses.map(function(co){var s=stat(d,dr,co);if(s.k!=="na"){a++;n++;if(s.k==="ok"||s.k==="soon"){g++;ok++}if(s.k==="soon")soon++;if(s.k==="bad"){bad++;flag=true}if(s.k==="none"){none++;flag=true}if(s.k==="soon")flag=true}return s});rows.push({dr:dr,cells:cells,a:a,g:g,flag:flag})});
+var pc=n?Math.round(ok/n*100):0;
+h+='<div class="tms"><div><b>'+d.drivers.length+'</b><span>Drivers</span></div><div><b>'+d.courses.length+'</b><span>Courses</span></div><div><b>'+pc+'%</b><span>Training in date</span></div><div><b>'+soon+'</b><span>Due within 60 days</span></div><div><b>'+bad+'</b><span>Overdue</span></div><div><b>'+none+'</b><span>Not started</span></div></div>';
+h+='<div class="tmbar"><label for="tmfilt"><b>Show </b></label><select id="tmfilt"><option value="all"'+(filt==="all"?" selected":"")+'>All drivers</option><option value="act"'+(filt==="act"?" selected":"")+'>Drivers needing action</option></select><div class="lg"><span class="st s-ok"><i></i>Valid / complete</span><span class="st s-soon"><i></i>Due within 60 days</span><span class="st s-bad"><i></i>Overdue</span><span class="st s-none"><i></i>Not started</span><span class="st s-na"><i></i>Not required</span></div></div>';
+h+='<div class="tmw"><table class="tmt"><thead><tr><th class="nm" scope="col">Driver</th>'+d.courses.map(function(c){return'<th scope="col">'+esc(c.n)+'<small>'+(c.m?"Valid "+(c.m%12===0?c.m/12+(c.m===12?" year":" years"):c.m+" months"):"One-off")+'</small></th>'}).join("")+'<th scope="col">In date</th></tr></thead><tbody>';
+var shown=0;
+rows.forEach(function(r){if(filt==="act"&&!r.flag)return;shown++;
+h+='<tr><th class="nm" scope="row">'+esc(r.dr.n)+'<small>'+esc(r.dr.r||"")+'</small></th>'+r.cells.map(function(s,j){var c=d.courses[j],k=r.dr.id+"|"+c.id;return'<td><button type="button" class="tmc s-'+s.k+(sel===k?" sel":"")+'" data-k="'+k+'" aria-label="'+esc(r.dr.n+", "+c.n+": "+s.l)+'"><span class="st s-'+s.k+'"><i></i>'+s.l+'</span>'+(s.s?'<small>'+s.s+'</small>':'')+'</button></td>'}).join("")+'<td class="sc">'+(r.a?Math.round(r.g/r.a*100)+"%":"–")+'</td></tr>'});
+if(!shown)h+='<tr><td colspan="'+(d.courses.length+2)+'">No drivers need action right now.</td></tr>';
+h+='</tbody><tfoot><tr><td class="nm">In date by course</td>'+d.courses.map(function(c){var a=0,g=0;d.drivers.forEach(function(dr){var s=stat(d,dr,c);if(s.k!=="na"){a++;if(s.ok)g++}});return'<td>'+(a?Math.round(g/a*100)+"%":"–")+'</td>'}).join("")+'<td>'+pc+'%</td></tr></tfoot></table></div>';
+if(sel){var p=sel.split("|"),dr=d.drivers.filter(function(x){return x.id===p[0]})[0],co=d.courses.filter(function(x){return x.id===p[1]})[0];
+if(dr&&co){var r=d.rec[sel]||{},s=stat(d,dr,co);
+h+='<div class="tmed" id="tmed"><h2>'+esc(dr.n)+' &ndash; '+esc(co.n)+'</h2><p>'+s.l+(s.s?" &middot; "+s.s:"")+'</p><div class="tmf"><label for="tmdate">Date completed<input type="date" id="tmdate" value="'+esc(r.done||"")+'" max="'+iso(today())+'"></label><button type="button" class="tmbtn" id="tmsave">Save</button><button type="button" class="tmbtn g" id="tmna">'+(r.na?"Mark as required":"Not required")+'</button><button type="button" class="tmbtn g" id="tmclr">Clear</button><button type="button" class="tmbtn g" id="tmcls">Close</button></div></div>'}}
+h+='<div class="tmm"><div class="card"><h2>Drivers</h2><form class="tmf" id="tmaddd"><label for="tmdn">Name<input id="tmdn" required maxlength="60" placeholder="Full name"></label><label for="tmdr">Role<input id="tmdr" maxlength="40" placeholder="e.g. Class 1 driver"></label><button class="tmbtn" type="submit">Add driver</button></form><ul>'+d.drivers.map(function(x){return'<li><span>'+esc(x.n)+' <small>'+esc(x.r||"")+'</small></span><button type="button" class="tmbtn d" data-rd="'+x.id+'">'+(rmk===x.id?"Confirm remove":"Remove")+'</button></li>'}).join("")+'</ul></div>';
+h+='<div class="card"><h2>Courses</h2><form class="tmf" id="tmaddc"><label for="tmcn">Course name<input id="tmcn" required maxlength="60" placeholder="e.g. Safe loading"></label><label for="tmcm">Valid for<select id="tmcm"><option value="0">One-off</option><option value="12">1 year</option><option value="24">2 years</option><option value="36">3 years</option><option value="60">5 years</option></select></label><button class="tmbtn" type="submit">Add course</button></form><ul>'+d.courses.map(function(x){return'<li><span>'+esc(x.n)+' <small>'+(x.m?x.m/12+(x.m===12?" year":" years"):"one-off")+'</small></span><button type="button" class="tmbtn d" data-rc="'+x.id+'">'+(rmk===x.id?"Confirm remove":"Remove")+'</button></li>'}).join("")+'</ul></div></div>';
+h+='<p class="tmnote">Example drivers and dates are shown to start with. Replace them with your own. Training is flagged as due soon 60 days before it expires.</p>';
+$("tmroot").innerHTML=h}
+function go(){var k=location.hash.slice(1)==="training-matrix";
+if(k&&!mem()){window.fmNext="training-matrix";location.hash="login";var lo=$("lo");if(lo)lo.innerHTML='<div class="ok" style="background:color-mix(in srgb,var(--accent) 16%,transparent)">Please log in to open the Training Matrix. It is a members-only area.</div>';return}
+if(k)window.fmNext=null;
+document.body.classList.toggle("tmmode",k);
+if(k){if(!was){sel=null;rmk=null;window.scrollTo(0,0)}render()}was=k}
+document.addEventListener("click",function(e){if(!$("tmroot")||!$("tmroot").contains(e.target))return;var t=e.target,d,b;
+if(b=t.closest("[data-k]")){sel=sel===b.getAttribute("data-k")?null:b.getAttribute("data-k");render();if(sel){var ed=$("tmed");if(ed)ed.scrollIntoView({block:"nearest",behavior:"smooth"})}return}
+d=load();
+if(t.id==="tmcls"){sel=null;render();return}
+if(t.id==="tmsave"&&sel){var v=$("tmdate").value;if(v){d.rec[sel]={done:v};save(d);render()}else{$("tmdate").focus()}return}
+if(t.id==="tmna"&&sel){var r=d.rec[sel]||{};d.rec[sel]=r.na?{}:{na:1};if(r.na)delete d.rec[sel];save(d);render();return}
+if(t.id==="tmclr"&&sel){delete d.rec[sel];save(d);render();return}
+if(b=t.closest("[data-rd]")){var id=b.getAttribute("data-rd");if(rmk!==id){rmk=id;render();return}d.drivers=d.drivers.filter(function(x){return x.id!==id});Object.keys(d.rec).forEach(function(k){if(k.indexOf(id+"|")===0)delete d.rec[k]});if(sel&&sel.indexOf(id+"|")===0)sel=null;rmk=null;save(d);render();return}
+if(b=t.closest("[data-rc]")){var cid=b.getAttribute("data-rc");if(rmk!==cid){rmk=cid;render();return}d.courses=d.courses.filter(function(x){return x.id!==cid});Object.keys(d.rec).forEach(function(k){if(k.split("|")[1]===cid)delete d.rec[k]});if(sel&&sel.split("|")[1]===cid)sel=null;rmk=null;save(d);render();return}});
+document.addEventListener("change",function(e){if(e.target.id==="tmfilt"){filt=e.target.value;render()}});
+document.addEventListener("submit",function(e){var f=e.target;if(f.id!=="tmaddd"&&f.id!=="tmaddc")return;e.preventDefault();var d=load();
+if(f.id==="tmaddd"){var n=$("tmdn").value.trim();if(!n)return;d.drivers.push({id:"d"+Date.now().toString(36),n:n,r:$("tmdr").value.trim()})}
+else{var c=$("tmcn").value.trim();if(!c)return;d.courses.push({id:"c"+Date.now().toString(36),n:c,m:+$("tmcm").value})}
+rmk=null;save(d);render()});
+window.addEventListener("hashchange",go);go()})()</script>
 </body>
 </html>
