@@ -1,0 +1,43 @@
+name: Refresh MOT data
+
+on:
+  schedule:
+    - cron: "17 4 * * *"   # every night at about 04:17 UTC
+  workflow_dispatch:         # "Run workflow" button on the Actions tab
+  push:
+    branches: [main]
+    paths: [mot/fleet.txt]   # run straight away when the fleet list changes
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mot-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch MOT history from DVSA
+        env:
+          MOT_CLIENT_ID: ${{ secrets.MOT_CLIENT_ID }}
+          MOT_CLIENT_SECRET: ${{ secrets.MOT_CLIENT_SECRET }}
+          MOT_TOKEN_URL: ${{ secrets.MOT_TOKEN_URL }}
+          MOT_API_KEY: ${{ secrets.MOT_API_KEY }}
+        run: python3 scripts/fetch_mot.py
+      - name: Save the data if it changed
+        run: |
+          if git diff --quiet -- mot/data.json && git ls-files --error-unmatch mot/data.json >/dev/null 2>&1; then
+            echo "No change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mot/data.json
+          git commit -m "Refresh MOT data"
+          git push

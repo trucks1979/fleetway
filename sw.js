@@ -1,5 +1,5 @@
 /* Fleetpride service worker: lets the site install as an app and open offline. */
-const VERSION = 'fleetpride-v1';
+const VERSION = 'fleetpride-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -27,6 +27,16 @@ self.addEventListener('fetch', (e) => {
       fetch(req)
         .then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put('index.html', copy)); return res; })
         .catch(() => caches.match('index.html').then((r) => r || caches.match('./')))
+    );
+    return;
+  }
+
+  // Data files (MOT results): always fetch fresh, cached copy only when offline.
+  if (/\.json$/i.test(url.pathname)) {
+    e.respondWith(
+      fetch(req)
+        .then((res) => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); } return res; })
+        .catch(() => caches.match(req))
     );
     return;
   }
