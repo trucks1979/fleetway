@@ -3108,7 +3108,7 @@ function caWr(a){try{localStorage.setItem(CAK,JSON.stringify(a))}catch(e){}}
 function caCard(){var all=caRd(),open=all.filter(function(x){return!x.done}).sort(function(a,b){return a.due<b.due?-1:1}),dn=all.length-open.length,PC={High:"#c0392b",Medium:"#b9770e",Low:"#1e8449"};
 var h='<div class="card mc chcard" id="mca"><h2>Corrective actions</h2><div class="mstat"><div><b>'+open.length+'</b>open</div><div><b>'+open.filter(function(x){return days(x.due)<0}).length+'</b>overdue</div><div><b>'+dn+'</b>completed</div></div>';
 h+=open.length?open.slice(0,10).map(function(x){var n=days(x.due);return'<div class="mitem"><span><b>'+esc(x.desc)+'</b>'+(x.reg?' · '+esc(x.reg):"")+'<small>'+esc(x.src)+(x.who||x.email?' · Assigned to '+esc(x.who||x.email)+(x.who&&x.email?' ('+esc(x.email)+')':""):"")+' · Due '+new Date(x.due+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+' ('+(n<0?Math.abs(n)+" days overdue":n===0?"today":n+" days")+')</small></span><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill" style="color:'+(PC[x.pri]||"#b9770e")+'">'+esc(x.pri||"Medium")+'</span><button type="button" class="btn o" data-cad="'+esc(x.id)+'" style="padding:6px 14px;font-size:14px">Mark done</button><button type="button" class="btn o" data-cax="'+esc(x.id)+'" style="padding:6px 14px;font-size:14px">Delete</button></span></div>'}).join(""):'<p style="color:var(--muted);margin:0">No open corrective actions. Tick "Raise a corrective action" when you record a MOT, gate check, torque check or LOLER examination to create one.</p>';
-return h+'<p style="margin:12px 0 0"><button type="button" class="btn o" data-casample="1" style="padding:6px 14px;font-size:14px">Load sample actions</button></p></div>'}
+return h+'</div>'}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-cad],[data-cax],[data-casample]");if(!t||!$("mca"))return;
 if(t.hasAttribute("data-casample")){caSeed(true);render();return}
 var d=t.getAttribute("data-cad"),x=t.getAttribute("data-cax"),a=caRd();
@@ -3458,6 +3458,33 @@ sec.querySelectorAll(".card").forEach(function(cd){var h=cd.querySelector("h3");
 AFTER[id]=function(box,rec){if(!rec||!box)return;var d=document.createElement("div");d.className="xea xrac";d.setAttribute("data-id",rec.i);d.style.display="flex";d.innerHTML='<button type="button" data-a="vw">View</button><button type="button" data-a="dw">Download PDF</button>';box.appendChild(d)};
 enh();paint();status()});
 window.fmRecAfter=function(id,box,rec){if(AFTER[id])AFTER[id](box,rec)};
+})();
+</script>
+<script>
+/* 10 example records each for driver health, licence and induction (added once per browser) */
+(function(){
+var N=["Daniel Whitaker","Priya Nair","Tomasz Kowalski","Hannah Reeves","Marcus Bell","Aisha Rahman","Callum Fraser","Grace Okafor","Liam Donnelly","Sofia Marchetti"];
+function iso(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function sig(name){var c=document.createElement("canvas");c.width=360;c.height=110;var x=c.getContext("2d");if(!x)return"";
+x.fillStyle="#fff";x.fillRect(0,0,360,110);var h=7;for(var i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))>>>0;
+function r(){h=(h*1664525+1013904223)>>>0;return h/4294967296}
+x.strokeStyle="#1d2b4f";x.lineWidth=2.2;x.lineCap="round";x.lineJoin="round";x.beginPath();var px=28+r()*14,py=70;x.moveTo(px,py);
+var n=6+Math.floor(r()*4),w=(300-px)/n;for(var j=0;j<n;j++){var nx=px+w*(0.8+r()*0.4),up=j%2?1:-1,ny=62+r()*14;x.quadraticCurveTo(px+w*0.5,ny+up*(16+r()*26),nx,ny);px=nx}
+x.stroke();x.beginPath();x.moveTo(30+r()*20,86+r()*6);x.quadraticCurveTo(160,78+r()*14,px+10,84+r()*8);x.lineWidth=1.6;x.stroke();return x.canvas.toDataURL("image/png")}
+function seed(id,rows,after){var FLAG="fm_"+id+"_seed10";try{if(localStorage.getItem(FLAG))return}catch(e){return}
+var L=[];try{L=JSON.parse(localStorage.getItem("fm_"+id)||"[]")}catch(e){}if(!Array.isArray(L))L=[];
+rows.forEach(function(r,k){L.push({i:"seed"+id.charAt(0)+k+Math.random().toString(36).slice(2,6),r:N[k],d:iso(-r[0]),v:r[1],n:r[2]||"",ok:true,t:""})});
+try{localStorage.setItem("fm_"+id,JSON.stringify(L));localStorage.setItem(FLAG,"1")}catch(e){return}
+var f=window["fmRl_"+id];if(f)f()}
+/* health: days ago, values, note */
+var H=[[6,"Fit to drive","","Not required","12 months"],[14,"Fit to drive","","Not required","12 months"],[29,"Fit to drive","","Not required","12 months"],[45,"Fit to drive with conditions","Reviewed with occupational health, no restrictions","Not required","6 months"],[70,"Fit to drive","","Not required","12 months"],[98,"Fit to drive","","Not required","6 months"],[133,"Fit to drive","","Not required","12 months"],[161,"Fit to drive","","Not required","6 months"],[205,"Fit to drive with conditions","Wears hearing aid, no restrictions","Not required","12 months"],[338,"Fit to drive","","Not required","12 months"]].map(function(h,k){return[h[0],{dec:h[1],cond:h[2],dv:h[3],iv:h[4],sig:sig(N[k])},"Signed online"]});
+seed("health",H);
+/* licence: days ago, category, points, licence expiry in days, CPC expiry in days, how checked, interval, note */
+var Q=[[4,"C+E",0,1450,310,"DVLA check code","6 months",""],[11,"C",0,900,520,"DVLA check code","6 months",""],[23,"C1",3,1800,400,"Licence seen in person","12 months","SP30 speeding, 3 points"],[37,"C+E",0,2400,640,"DVLA check code","6 months",""],[52,"C",6,1100,280,"Mandate (D906)","3 months","Two endorsements, driver coaching booked"],[68,"C+E",0,700,45,"DVLA check code","6 months","CPC renewal booked"],[84,"C1",0,2900,820,"Licence seen in person","12 months",""],[102,"C",0,1300,360,"DVLA check code","6 months",""],[126,"C+E",3,1600,470,"Mandate (D906)","6 months",""],[170,"C",0,2000,590,"DVLA check code","12 months",""]].map(function(q){return[q[0],{cat:q[1],pts:q[2],exp:iso(q[3]),cpc:iso(q[4]),chk:q[5],iv:q[6]},q[7]]});
+seed("licence",Q);
+/* induction: days ago, type, trainer, items covered (of 5), note */
+var I=[[400,"New starter induction","Depot manager",5,""],[150,"New starter induction","Depot manager",5,""],[120,"Vehicle familiarisation","Workshop foreman",5,""],[96,"Depot induction","Depot manager",5,""],[75,"New starter induction","Transport manager",5,""],[52,"Refresher","Transport manager",5,""],[33,"Vehicle familiarisation","Workshop foreman",5,"Refrigerated unit covered"],[18,"New starter induction","Depot manager",3,"Emergency and loading sessions booked"],[9,"Depot induction","Depot manager",4,"Safe loading session booked"],[2,"New starter induction","Depot manager",1,"Started this week"]].map(function(t){var v={tp:t[1],tr:t[2]};for(var k=1;k<=5;k++)v["i"+k]=k<=t[3];return[t[0],v,t[4]]});
+seed("induction",I);
 })();
 </script>
 </body>
