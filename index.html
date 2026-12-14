@@ -1581,6 +1581,46 @@ body.trainmode:has(#trainview .art.on[data-n="3"]) :is(.top,header.main,#trainvi
 @media(max-width:700px){body.trainmode:has(#trainview .art.on[data-n="3"]) :is(.top,header.main,#trainview,footer) .wrap{padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important}}
 body.offmode :is(.top,header.main,#offview,footer) .wrap{max-width:none!important;padding-left:max(32px,env(safe-area-inset-left,0px))!important;padding-right:max(32px,env(safe-area-inset-right,0px))!important}
 @media(max-width:700px){body.offmode :is(.top,header.main,#offview,footer) .wrap{padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important}}
+#nwnview{display:none}
+body.nwnmode>:not(.top):not(header.main):not(#nwnview):not(footer):not(#auth):not(script):not(style){display:none!important}
+body.nwnmode #nwnview{display:block}
+.nwnh{position:relative;overflow:hidden;background:linear-gradient(110deg,#0a1d3d 0%,#15386b 62%,#1c4a85 100%);color:#fff;border-radius:24px;padding:24px 28px 30px}
+.nwnh:before{content:"";position:absolute;right:-70px;top:-110px;width:320px;height:320px;border-radius:50%;background:rgba(245,161,58,.15)}
+.nwnh>*{position:relative}
+.nwnhl{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.nwnhl svg{width:52px;height:52px;flex:none;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
+.nwnhl .nwhw b{color:#fff;font-size:22px}.nwnhl .nwhw span{color:#f5a13a;font-size:12px}
+.nwne{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f5a13a}
+.nwnh h1{margin:0 0 8px;color:#fff;font-size:clamp(28px,4vw,38px);line-height:1.1}
+.nwnp{margin:0 0 14px;color:#c9d8f0;font-size:17px;max-width:640px}
+.nwnchips{display:flex;flex-wrap:wrap;gap:8px}
+.nwnchips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.nwnroad{position:absolute!important;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#f5a13a 0 38px,transparent 38px 62px)}
+.nwnm{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--muted)}
+.nwnt{background:color-mix(in srgb,var(--c,#15386b) 14%,transparent);color:var(--c,#15386b);border-radius:999px;padding:3px 10px;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.nwnrt{margin-left:auto}
+.nwnf{margin:20px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 26px;box-shadow:var(--sh);--c:#15386b}
+.nwnf h2{margin:10px 0 6px;font-size:clamp(22px,3vw,28px);line-height:1.2;color:#0c2347}
+.nwns{margin:0;color:var(--muted);font-size:16px}
+.nwnf .nwnb{margin-top:12px;columns:2 320px;column-gap:32px}
+.nwnb p{margin:0 0 10px;line-height:1.55;break-inside:avoid}
+.nwnh2{margin:26px 0 12px;font-size:24px;color:#0c2347}
+.nwng{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;align-items:start}
+.nwnc{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:16px 18px;box-shadow:var(--sh);min-width:0}
+.nwnc h3{margin:10px 0 6px;font-size:19px;line-height:1.25;color:#0c2347}
+.nwnc details{margin-top:10px}
+.nwnc summary{cursor:pointer;font-weight:800;color:#15386b;list-style:none}
+.nwnc summary::-webkit-details-marker{display:none}
+.nwnc summary:after{content:" \2192"}
+.nwnc details[open] summary:after{content:" \2191"}
+.nwnc summary span{font-weight:600;color:var(--muted)}
+.nwnc summary:focus-visible{outline:2px solid #f5a13a;outline-offset:3px;border-radius:6px}
+.nwnc .nwnb{margin-top:10px}
+@media(max-width:700px){.nwnh{padding:18px 18px 26px}.nwnf{padding:18px}.nwng{grid-template-columns:minmax(0,1fr)}}
+body.nwnmode :is(.top,header.main,footer) .wrap{max-width:none!important}
+body.mkmode :is(.top,header.main,#mkview,footer) .wrap{max-width:none!important;padding-left:max(32px,env(safe-area-inset-left,0px))!important;padding-right:max(32px,env(safe-area-inset-right,0px))!important}
+@media(max-width:700px){body.mkmode :is(.top,header.main,#mkview,footer) .wrap{padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important}}
+@media(min-width:1000px){#news .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1794,7 +1834,7 @@ body.offmode :is(.top,header.main,#offview,footer) .wrap{max-width:none!importan
 <p>Log in to your Fleetpride account and follow the link in the member area to activate your profile. There is no extra charge for accredited members.</p>
 <p class="note" style="text-align:left">Sample article for the Fleetpride concept site. The partner and features are fictional.</p></article>
 
-<div style="margin-top:36px;padding-top:20px;border-top:1px solid var(--line)"><b>More fleet news</b><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><a class="btn ghost" href="#news-1" style="padding:8px 16px;font-size:14px">Haulier cuts incidents</a><a class="btn ghost" href="#news-2" style="padding:8px 16px;font-size:14px">Electric fleet toolkit</a><a class="btn ghost" href="#news-3" style="padding:8px 16px;font-size:14px">Freight marketplace</a></div></div>
+<div style="margin-top:36px;padding-top:20px;border-top:1px solid var(--line)"><b>More fleet news</b><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><a class="btn ghost" href="#news-1" style="padding:8px 16px;font-size:14px">Haulier cuts incidents</a><a class="btn ghost" href="#news-2" style="padding:8px 16px;font-size:14px">Electric fleet toolkit</a><a class="btn ghost" href="#news-3" style="padding:8px 16px;font-size:14px">Freight marketplace</a><a class="btn ghost" href="#northway-news" style="padding:8px 16px;font-size:14px">Northway fleet news</a></div></div>
 </div></div>
 
 <div id="stdview"><div class="wrap" style="max-width:820px;padding-top:36px;padding-bottom:56px">
@@ -2238,6 +2278,7 @@ try{navigator.clipboard.writeText(code).then(done,fb)}catch(x){fb()}})})()</scri
 <article class="card"><a class="cl" href="#news-1"><div class="thumb" style="background:linear-gradient(120deg,#0b6b5c,#3cc2a8)"></div><div class="body"><time>Case study</time><h3>Regional haulier cuts incidents by a third</h3><p>How structured driver training changed a 120-vehicle fleet.</p><span class="more">Read the story →</span></div></a></article>
 <article class="card"><a class="cl" href="#news-2"><div class="thumb" style="background:linear-gradient(120deg,#f2a900,#ffd36b)"></div><div class="body"><time>Launch</time><h3>New electric fleet toolkit now available</h3><p>Planning, charging and driver guidance for the transition.</p><span class="more">Read the story →</span></div></a></article>
 <article class="card"><a class="cl" href="#news-3"><div class="thumb" style="background:linear-gradient(120deg,#084b41,#5ab8a6)"></div><div class="body"><time>Partnership</time><h3>Freight marketplace opens member work section</h3><p>Accredited operators get priority access to compliant contracts.</p><span class="more">Read the story →</span></div></a></article>
+<article class="card nwcard"><a class="cl" href="#northway-news"><div class="thumb" style="background:linear-gradient(120deg,#0a1d3d,#15386b)"></div><div class="body"><time>Company news</time><h3>Northway Haulage fleet news</h3><p>New trucks, safety days and workshop updates.</p><span class="more">Read the news →</span></div></a></article>
 </div></div></section>
 
 <section class="isos"><div class="wrap">
@@ -2255,6 +2296,13 @@ try{navigator.clipboard.writeText(code).then(done,fb)}catch(x){fb()}})})()</scri
 <a class="btn" href="#register-interest">Register Your Interest Today</a>
 </div></div></section>
 
+<div id="nwnview"><div class="wrap" style="max-width:1120px;padding-top:28px;padding-bottom:56px">
+<a href="#news" class="more" style="margin:0 0 16px">&larr; Back to Latest Fleet News</a>
+<section class="nwnh" aria-labelledby="nwnt"><div class="nwnhl"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="15" fill="#0a1d3d"/><rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="#f5a13a" stroke-width="2.5"/><path d="M17 43V20l30 23V20" fill="none" stroke="#f5a13a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52h8M28 52h8M42 52h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span class="nwhw"><b>NORTHWAY</b><span>HAULAGE</span></span></div><p class="nwne">Demo company news</p><h1 id="nwnt">Northway Haulage fleet news</h1><p class="nwnp">New vehicles, safety days, workshop updates and training news from around the Northway fleet.</p><div class="nwnchips"><span>24 vehicles on membership</span><span>15 drivers recorded</span><span>In-house workshop</span></div><div class="nwnroad" aria-hidden="true"></div></section>
+<article class="nwnf"><div class="nwnm"><span class="nwnt">Milestone</span><time>10 Dec 2026</time><span class="nwnrt">4 min read</span></div><h2>Northway Haulage reaches 24 vehicles on its Fleetpride membership</h2><p class="nwns">Ten vehicles are already tracked in the fleet tools, with the rest being added before the end of January.</p><div class="nwnb"><p>Northway Haulage is a regional haulage and distribution business with its own in-house workshop and a team of drivers, a Transport Manager, a Workshop Manager and a Fleet Admin. This month all 24 of its vehicles were registered on its Fleetpride membership.</p><p>Ten vehicles are already loaded into the fleet tools, with MOT, VED, insurance, PMI inspections and servicing dates tracked in one place. The remaining vehicles will be added by the end of January, starting with the newest trucks.</p><p>Sarah Mitchell, who leads the fleet team, says the biggest change is visibility: overdue items show up on the members dashboard the day they expire, so the team can act before a vehicle is stopped.</p></div></article>
+<h2 class="nwnh2">More from the fleet</h2>
+<div class="nwng"><article class="nwnc" style="--c:#15386b"><div class="nwnm"><span class="nwnt">Safety</span><time>10 Dec 2026</time></div><h3>Depot safety day: every driver completes a walk-round check</h3><p class="nwns">Drivers rotated through six practical stations covering walk-round checks, defect reporting and safe loading.</p><details><summary>Read more<span> · 3 min read</span></summary><div class="nwnb"><p>Transport and workshop teams ran a full safety day at the main depot. Each driver completed a supervised walk-round check on their own vehicle, practised writing up a defect and worked through a safe loading exercise with a tail lift.</p><p>The exercise fed straight into the Fleetpride driver records. Eyesight, licence and induction checks were updated on the same day, so the team could see at a glance who was in date and who needed a follow-up.</p></div></details></article><article class="nwnc" style="--c:#f5a13a"><div class="nwnm"><span class="nwnt">Workshop</span><time>2 Dec 2026</time></div><h3>New brake test bay opens in the in-house workshop</h3><p class="nwns">A second bay means interim services and pre-MOT inspections no longer queue behind each other.</p><details><summary>Read more<span> · 2 min read</span></summary><div class="nwnb"><p>The in-house workshop has added a dedicated brake and pre-MOT inspection bay. Interim services and pre-MOT checks can now run side by side, and fewer vehicles need to go out to partner garages.</p><p>Brake check, gate check and torque check results are recorded in the Fleetpride fleet tools straight after each job, with any defects raised as corrective actions.</p></div></details></article><article class="nwnc" style="--c:#0b6b5c"><div class="nwnm"><span class="nwnt">Vehicles</span><time>25 Nov 2026</time></div><h3>Two new rigid trucks join the Northway fleet</h3><p class="nwns">Both come with tail lifts, tachographs and a full set of records from day one.</p><details><summary>Read more<span> · 2 min read</span></summary><div class="nwnb"><p>Two new rigid trucks have joined the fleet, taking the number of vehicles on Northway's Fleetpride membership to 24. Each arrived with its tail lift fitted and a LOLER inspection booked with LiftSafe Ltd.</p><p>Tachograph calibration, V5 details and the first service date were added to the fleet tools before the vehicles left the yard.</p></div></details></article><article class="nwnc" style="--c:#8b6fd6"><div class="nwnm"><span class="nwnt">Training</span><time>19 Nov 2026</time></div><h3>Eight drivers complete their CPC periodic training</h3><p class="nwns">A four-day block of modules was completed on site, with manual handling refreshers booked for January.</p><details><summary>Read more<span> · 2 min read</span></summary><div class="nwnb"><p>Eight drivers finished their periodic training modules on site this month. Completion dates were entered in the Training Matrix, which now shows the whole team's refresher dates in one place.</p><p>Manual handling refreshers for workshop and warehouse staff are booked for January, and the matrix will flag any that slip past their due date.</p></div></details></article><article class="nwnc" style="--c:#c0392b"><div class="nwnm"><span class="nwnt">Compliance</span><time>12 Nov 2026</time></div><h3>Tail lift taken out of use after dangerous defect found</h3><p class="nwns">A routine LOLER visit caught the fault before it caused harm. The lift stays parked until it is re-examined.</p><details><summary>Read more<span> · 3 min read</span></summary><div class="nwnb"><p>During the six-monthly LOLER visit, LiftSafe Ltd found a dangerous defect on one tail lift. The lift was taken out of use immediately and tagged, and a corrective action was raised with the Workshop Manager.</p><p>It will not return to service until it has been repaired and re-examined. Two other lifts had minor defects, both repaired on the day.</p></div></details></article><article class="nwnc" style="--c:#2f9a55"><div class="nwnm"><span class="nwnt">Recognition</span><time>5 Nov 2026</time></div><h3>Amina Rahman named driver of the quarter</h3><p class="nwns">Recognised for clean walk-round records, a spotless defect log and helping new drivers settle in.</p><details><summary>Read more<span> · 2 min read</span></summary><div class="nwnb"><p>Class 1 driver Amina Rahman has been named driver of the quarter. Her walk-round checks were completed on every shift, defects were reported the same day and she mentored two new starters through their induction.</p><p>Amina receives a voucher from the member benefits scheme and her photo goes up on the depot noticeboard.</p></div></details></article></div>
+</div></div>
 <div id="acview"><div class="wrap" style="max-width:1400px;padding-top:36px;padding-bottom:64px"><a href="#members" class="more" style="margin:0 0 20px">&larr; Back to members area</a><div class="achd"><small>Administrator</small><h1>Member accounts</h1><p>Create new member accounts and see how each member is using the members area.</p></div><div id="accontent"></div></div></div>
 <div id="mkview"><div class="wrap" style="max-width:1200px;padding-top:36px;padding-bottom:64px"><a href="#members" class="more" style="margin:0 0 20px">&larr; Back to members area</a><div class="mkhd"><small>Members only</small><h1>Scheme recognition marketing materials</h1><p>Show customers and staff that your fleet is recognised. Download your certificate, fleet livery artwork, email footer and the Fleetpride logo.</p></div><div id="mkcontent"></div></div></div>
 <style>
@@ -4330,6 +4378,7 @@ document.querySelectorAll("#demobn a[href=\"#welcome\"]").forEach(function(a){a.
 document.getElementById("demobn").addEventListener("click",function(e){if(e.target.closest("button,a,code"))return;var sel=window.getSelection&&String(window.getSelection());if(sel)return;window.fmDemoPrefill=true;location.hash="#welcome"});
 window.addEventListener("hashchange",sync);window.addEventListener("storage",sync);sync()})();</script>
 <script>(function(){var b=document.getElementById("lgdemo");if(!b)return;b.addEventListener("click",function(){var e=document.getElementById("le"),p=document.getElementById("lp");if(e&&p){e.value="fleet@northwayhaulage.example";p.value="Northway2026!";["input","change"].forEach(function(n){e.dispatchEvent(new Event(n,{bubbles:true}));p.dispatchEvent(new Event(n,{bubbles:true}))})}var g=document.querySelector("#fl button[type=submit]");if(g)try{g.focus()}catch(x){}})})();</script>
+<script>(function(){var was=false;function r(){var h=location.hash.slice(1),k=h==="northway-news";document.body.classList.toggle("nwnmode",k);if(k&&!was)window.scrollTo(0,0);if(!k&&was){var t=h&&document.getElementById(h);if(t)t.scrollIntoView();else window.scrollTo(0,0)}was=k}window.addEventListener("hashchange",r);r()})();</script>
 <script>(function(){
 var B=document.body,busy=false;
 function nw(){if(busy)return;busy=true;var u=false;
