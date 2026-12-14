@@ -23,14 +23,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Fetch MOT history from DVSA
+      - name: Check the DVSA secrets are set
+        id: cfg
         env:
-          MOT_CLIENT_ID: ${{ 2f0c4297-4a33-4c94-8da7-06494654a38b }}
-          MOT_CLIENT_SECRET: ${{ Ndm8Q~vBkxzqsj2f01n~3wRQhIoSIqyRHNk3RbNJ }}
-          MOT_TOKEN_URL: ${{ https://login.microsoftonline.com/a455b827-244f-4c97-b5b4-ce5d13b4d00c/oauth2/v2.0/token }}
-          MOT_API_KEY: ${{ ucp2B2JmWw9eXBlDl8lXn5AS8oLN9jx486aA9uG3 }}
+          HAVE_ID: ${{ secrets.MOT_CLIENT_ID != '' }}
+          HAVE_SECRET: ${{ secrets.MOT_CLIENT_SECRET != '' }}
+          HAVE_URL: ${{ secrets.MOT_TOKEN_URL != '' }}
+          HAVE_KEY: ${{ secrets.MOT_API_KEY != '' }}
+        run: |
+          if [ "$HAVE_ID" = "true" ] && [ "$HAVE_SECRET" = "true" ] && [ "$HAVE_URL" = "true" ] && [ "$HAVE_KEY" = "true" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::MOT refresh skipped. Add MOT_CLIENT_ID, MOT_CLIENT_SECRET, MOT_TOKEN_URL and MOT_API_KEY under Settings > Secrets and variables > Actions."
+          fi
+      - name: Fetch MOT history from DVSA
+        if: steps.cfg.outputs.ready == 'true'
+        env:
+          MOT_CLIENT_ID: ${{ secrets.MOT_CLIENT_ID }}
+          MOT_CLIENT_SECRET: ${{ secrets.MOT_CLIENT_SECRET }}
+          MOT_TOKEN_URL: ${{ secrets.MOT_TOKEN_URL }}
+          MOT_API_KEY: ${{ secrets.MOT_API_KEY }}
         run: python3 scripts/fetch_mot.py
       - name: Save the data if it changed
+        if: steps.cfg.outputs.ready == 'true'
         run: |
           if git diff --quiet -- mot/data.json && git ls-files --error-unmatch mot/data.json >/dev/null 2>&1; then
             echo "No change"
