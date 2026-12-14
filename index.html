@@ -1530,6 +1530,13 @@ body.nwbrand footer{background:#0a1d3d}
 #welcome .wcsk svg{width:66px;height:54px;flex:none;margin-left:-2px;overflow:visible;transform:translate(14px,0)}
 @media(prefers-reduced-motion:no-preference){#welcome .wcsk svg{animation:wcbob 1.6s ease-in-out infinite}}
 @keyframes wcbob{0%,100%{transform:translate(14px,0)}50%{transform:translate(14px,5px)}}
+#fl .lgsk{display:flex;align-items:flex-end;margin:2px 0 0 2px;min-height:78px;padding-top:12px;color:#c96f10}
+#fl .lgsk .wcst{font:700 28px/1.02 "Caveat","Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:inherit;background:none;border:0;padding:0;margin:0 0 26px;max-width:220px;text-align:left;cursor:pointer;transform:rotate(-3deg);transform-origin:left bottom;width:auto;min-height:0;box-shadow:none;border-radius:6px}
+#fl .lgsk .wcst:hover{text-decoration:underline;text-underline-offset:3px}
+#fl .lgsk .wcst:focus-visible{outline:2px solid #c96f10;outline-offset:3px}
+#fl .lgsk svg{width:58px;height:48px;flex:none;margin-left:-2px;overflow:visible;transform:translate(12px,0)}
+@media(prefers-reduced-motion:no-preference){#fl .lgsk svg{animation:lgbob 1.6s ease-in-out infinite}}
+@keyframes lgbob{0%,100%{transform:translate(12px,0)}50%{transform:translate(12px,5px)}}
 </style>
 </head>
 <body>
@@ -2281,6 +2288,7 @@ body.mkmode>footer{margin-top:auto}
 <label for="le">Email or username</label><input id="le" type="text" autocomplete="username"><div class="err" data-for="le"></div>
 <label for="lp">Password</label><div class="pw"><input id="lp" type="password" autocomplete="current-password"><button type="button" data-eye="lp">Show</button></div><div class="err" data-for="lp"></div>
 <label class="ck"><input type="checkbox"> Keep me signed in</label>
+<div class="wcsk lgsk"><button type="button" class="wcst" id="lgdemo">Click here to try the demo now!</button><svg viewBox="0 0 96 78" aria-hidden="true" focusable="false"><path d="M8 10C30 2 66 8 76 54" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M10 14C34 7 64 13 73 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><path d="M75 62L61 45M75 62L90 47" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <button class="btn" type="submit">Log in</button><div id="lo"></div>
 <p class="note"><a href="#" id="fp" style="text-decoration:underline">Forgot your password?</a></p>
 </form>
@@ -4277,6 +4285,7 @@ document.getElementById("dbgo").onclick=function(){window.fmDemoPrefill=true;loc
 document.querySelectorAll("#demobn a[href=\"#welcome\"]").forEach(function(a){a.addEventListener("click",function(){window.fmDemoPrefill=true})});
 document.getElementById("demobn").addEventListener("click",function(e){if(e.target.closest("button,a,code"))return;var sel=window.getSelection&&String(window.getSelection());if(sel)return;window.fmDemoPrefill=true;location.hash="#welcome"});
 window.addEventListener("hashchange",sync);window.addEventListener("storage",sync);sync()})();</script>
+<script>(function(){var b=document.getElementById("lgdemo");if(!b)return;b.addEventListener("click",function(){var e=document.getElementById("le"),p=document.getElementById("lp");if(e&&p){e.value="fleet@northwayhaulage.example";p.value="Northway2026!";["input","change"].forEach(function(n){e.dispatchEvent(new Event(n,{bubbles:true}));p.dispatchEvent(new Event(n,{bubbles:true}))})}var g=document.querySelector("#fl button[type=submit]");if(g)try{g.focus()}catch(x){}})})();</script>
 <script>(function(){
 var B=document.body,busy=false;
 function nw(){if(busy)return;busy=true;var on=false;
