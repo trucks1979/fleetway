@@ -2425,7 +2425,7 @@ body.mkmode>footer{margin-top:auto}
 </div></footer>
 
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wct"><div class="wcin">
-<div><div class="wclogo"><i>✓</i>Fleetpride</div>
+<div><div class="wclogo"><i>✓</i><span class="wclt"><b>Fleetpride</b><small>Excellence scheme</small></span></div>
 <p class="wceye">Welcome</p>
 <h1 id="wct">Welcome to Fleetpride</h1>
 <p class="wcp">The recognition scheme for companies that run their vehicles to a higher standard. Log in to your members area, or take a look around first.</p>
@@ -4633,6 +4633,11 @@ header.main nav.links a.on{background:color-mix(in srgb,var(--brand) 82%,#06201b
 #whyview .fqa a{font-weight:700}
 @media(max-width:560px){#whyview .fq summary{padding:13px 14px;font-size:16px;gap:11px}#whyview .fqi{width:28px;height:28px}#whyview .fqa{padding:0 14px 15px 14px}}
 @media(prefers-reduced-motion:reduce){#whyview .fq,#whyview .fqc{transition:none}}
+#welcome .wclt{display:flex;flex-direction:column;gap:3px;line-height:1}
+#welcome .wclt b{font-weight:800;font-size:22px;line-height:1}
+#welcome .wclt small{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+#welcome .wcin{max-width:none!important;zoom:1!important;padding-inline:clamp(0px,3.5vw,56px)}
+@media(min-width:900px){#welcome .wcin{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;gap:clamp(32px,5vw,90px)!important}#welcome .wcvid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)!important;padding:22px 28px}#welcome .wcvid{grid-template-columns:minmax(0,1fr) auto!important;align-items:center}#welcome .wcvid video{height:min(36vh,340px);width:auto;max-width:100%;justify-self:end}}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
