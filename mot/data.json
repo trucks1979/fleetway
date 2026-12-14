@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T14:58:34Z",
+ "updated": "2026-12-14T16:35:50Z",
  "vehicles": [
   {
    "reg": "M333PYE",
@@ -102,6 +102,17 @@
      "defects": []
     }
    ]
+  },
+  {
+   "reg": "DE75ZUD",
+   "name": "",
+   "make": "OMODA",
+   "model": "E5 NOBLE",
+   "colour": "Black",
+   "fuel": "Electric",
+   "firstUsed": null,
+   "expiry": "2028-10-16",
+   "tests": []
   }
  ],
  "problems": []
