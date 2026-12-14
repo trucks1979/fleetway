@@ -4680,6 +4680,40 @@ header.main nav.links a.on{background:color-mix(in srgb,var(--brand) 82%,#06201b
 #training .stdpic svg{max-height:76px!important}
 #training .card{min-height:242px}
 @media(max-width:700px){#training .card{min-height:236px}}
+#wheelchat{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:55;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+#wheelchat *{box-sizing:border-box}
+#wheelchat .wcbtn{width:66px;height:66px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;display:block;position:relative;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35));transition:transform .2s}
+#wheelchat .wcbtn:hover{transform:scale(1.06)}
+#wheelchat .wcbtn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#wheelchat .wcbtn svg{width:100%;height:100%;display:block}
+#wheelchat .wspin{transform-origin:50px 50px;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+#wheelchat .wcbtn:hover .wspin{transform:rotate(120deg)}
+#wheelchat.open .wspin{transform:rotate(360deg)}
+#wheelchat .wctip{position:absolute;right:76px;bottom:16px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;font-size:13.5px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;transform:translateX(8px);pointer-events:none;transition:.3s}
+#wheelchat .wctip.on{opacity:1;transform:none}
+#wheelchat .wcpanel{position:absolute;right:0;bottom:78px;width:min(370px,calc(100vw - 32px));height:min(520px,calc(100vh - 140px));background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;transform:scale(.92) translateY(10px);opacity:0;visibility:hidden;transition:transform .22s,opacity .22s,visibility .22s}
+#wheelchat.open .wcpanel{transform:none;opacity:1;visibility:visible}
+#wheelchat .wch{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#0a3a33,#157a68);color:#fff}
+#wheelchat .wch svg{width:34px;height:34px;flex:none}
+#wheelchat .wch b{display:block;font-size:15px;line-height:1.2}
+#wheelchat .wch small{opacity:.85;font-size:12px}
+#wheelchat .wcx{margin-left:auto;background:rgba(255,255,255,.16);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}
+#wheelchat .wcx:hover{background:rgba(255,255,255,.3)}
+#wheelchat .wcm{flex:1;min-height:0;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+#wheelchat .wmsg{max-width:86%;padding:9px 12px;border-radius:14px;overflow-wrap:anywhere}
+#wheelchat .wmsg.bot{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+#wheelchat .wmsg.me{background:var(--brand);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+#wheelchat .wacts{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:96%}
+#wheelchat .wacts button{border:1px solid var(--brand);background:transparent;color:var(--brand);border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+#wheelchat .wacts button:hover{background:var(--brand);color:#fff}
+#wheelchat .wacts button.go{background:var(--brand);color:#fff}
+#wheelchat .wcf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--surface)}
+#wheelchat .wcf input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-size:16px}
+#wheelchat .wcf input:focus{outline:2px solid var(--brand);outline-offset:0}
+#wheelchat .wcf button{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}
+#wheelchat .wnote{font-size:11.5px;color:var(--muted);text-align:center;padding:0 12px 8px;background:var(--surface)}
+@media(prefers-reduced-motion:reduce){#wheelchat *{transition:none!important}}
+@media(max-width:480px){#wheelchat .wcpanel{height:min(500px,calc(100vh - 120px))}}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -4839,6 +4873,54 @@ requestAnimationFrame(frame)})})}
 new MutationObserver(check).observe(document.body,{attributes:true,attributeFilter:["class"]});
 window.addEventListener("hashchange",function(){setTimeout(check,60)});
 check();setTimeout(check,400);
+})();
+</script>
+<script>
+(function(){
+if(document.getElementById("wheelchat"))return;
+var KB=[
+{k:["hello","hi","hey","morning","afternoon"],a:"Hello! I'm the Fleetpride helper. Ask me about the scheme, the two recognition levels, the Standard, training, MOT lookup or how to join.",c:[["What is Fleetpride?","#why-join"],["Levels of recognition","#levels-of-recognition"]]},
+{k:["what is","about","scheme","fleetpride","explain","overview"],a:"Fleetpride is a recognition scheme for fleets that run safe, strong and environmentally efficient operations. Qualified auditors assess your fleet and its management system, then award a recognition level with a detailed report on how to improve.",c:[["Why join","#why-join"],["Read the Standard","#fleetpride-standard"]]},
+{k:["level","levels","plus","tier","award","reward","recognition","badge"],a:"There are two levels of recognition: Fleetpride and Fleetpride Plus. After your assessment you get one of them, plus a report that shows how to progress to Plus if you are not there yet.",c:[["See the levels","#levels-of-recognition"],["Register interest","#register-interest"]]},
+{k:["standard","framework","areas","four","criteria","requirements"],a:"The Fleetpride Standard sets out what a fleet operator must do, and be able to show, to be recognised under the scheme. On the home page it is grouped into four areas: Management, Vehicles, Drivers and Environment.",c:[["Full Standard","#fleetpride-standard"],["1. Management","#standard-1"],["2. Vehicles","#standard-2"],["3. Drivers","#standard-3"],["4. Environment","#standard-4"]]},
+{k:["management","policies","audit","audits","responsibilities","improvement"],a:"Standard 1 covers management: policies, responsibilities, audits and continuous improvement.",c:[["Open Management","#standard-1"]]},
+{k:["vehicle","vehicles","maintenance","checks","safety equipment","telematics","technology","walkaround"],a:"Standard 2 covers vehicles: maintenance, daily checks, safety equipment and technology.",c:[["Open Vehicles","#standard-2"]]},
+{k:["driver","drivers","licence","license","hours","wellbeing","tacho"],a:"Standard 3 covers drivers: licence checks, hours compliance, training and wellbeing.",c:[["Open Drivers","#standard-3"]]},
+{k:["environment","emissions","fuel","idling","route","carbon","green"],a:"Standard 4 covers the environment: emissions, route planning, fuel monitoring and idling reduction.",c:[["Open Environment","#standard-4"]]},
+{k:["join","register","sign up","signup","apply","start","enrol","enroll","interest","accreditation","accredited"],a:"Register your interest and a scheme adviser will guide you through your first assessment.",c:[["Register interest","#register-interest"],["Why join","#why-join"]]},
+{k:["cost","price","fee","fees","how much","pay","charge","quote"],a:"Pricing is not published on the site. Register your interest and a scheme adviser will talk you through it.",c:[["Register interest","#register-interest"]]},
+{k:["assessment","assess","auditor","auditors","inspection","report"],a:"Qualified, experienced auditors assess your fleet and your fleet management system. You receive a detailed report with clear guidance and support on how to progress.",c:[["Levels of recognition","#levels-of-recognition"]]},
+{k:["training","course","courses","elearning","e-learning","learn","module","modules","toolkit","toolkits","guides"],a:"Training covers eLearning modules for drivers (about 20 to 40 minutes each, ending with a short quiz and a completion certificate), manager courses, and toolkits and guides.",c:[["eLearning","#training-1"],["Manager courses","#training-2"],["Toolkits & guides","#training-3"]]},
+{k:["external","etm","transport manager","cpc","tm"],a:"External Transport Manager Training is now available. Register your interest and an adviser can share the details.",c:[["Manager courses","#training-2"],["Register interest","#register-interest"]]},
+{k:["mot","test","expiry","lookup","registration","reg"],a:"Use the MOT lookup on the fleet tools page to check a vehicle's MOT status, expiry date and test history. It shows vehicles that have been added to the fleet list.",c:[["Open fleet tools","#fleet-mot"]]},
+{k:["benefit","benefits","discount","discounts","insurance","member"],a:"Members get negotiated benefits: insurance, telematics and fuel discounts.",c:[["Member benefits","#benefits"],["Why join","#why-join"]]},
+{k:["iso","9001","14001","27001","45001","management standards"],a:"Fleetpride works in line with ISO 9001 (quality), ISO 14001 (environment), ISO 27001 (information security) and ISO 45001:2018 (health and safety).",c:[["Why join","#why-join"]]},
+{k:["login","log in","account","password","portal","signin","sign in"],a:"Members can log in from the Log in link at the top of the page to reach their fleet tools and driver records.",c:[["Log in","#login"]]},
+{k:["contact","speak","talk","adviser","advisor","human","phone","email","help","support"],a:"The quickest way to reach a scheme adviser is to register your interest. They will get back to you and guide you through next steps.",c:[["Register interest","#register-interest"]]},
+{k:["news","latest","update","updates"],a:"The Latest Fleet News section on the home page has new vehicles, safety days, workshop updates and training news.",c:[["See latest news","#news"]]},
+{k:["thanks","thank","cheers","great"],a:"You're welcome. Anything else you'd like to know?",c:[]}
+];
+var LINKS={"#why-join":1};
+var root=document.createElement("div");root.id="wheelchat";
+var wheel='<svg viewBox="0 0 100 100" aria-hidden="true"><g class="wspin"><circle cx="50" cy="50" r="48" fill="#161b1d"/><circle cx="50" cy="50" r="46.5" fill="none" stroke="#2c3438" stroke-width="5" stroke-dasharray="5 3.2"/><circle cx="50" cy="50" r="40" fill="#242c2f"/><circle cx="50" cy="50" r="33" fill="#d3dadd"/><circle cx="50" cy="50" r="31" fill="#4b565b"/><g fill="#e9eef0"><rect x="46.2" y="21" width="7.6" height="58" rx="3.8"/><rect x="46.2" y="21" width="7.6" height="58" rx="3.8" transform="rotate(72 50 50)"/><rect x="46.2" y="21" width="7.6" height="58" rx="3.8" transform="rotate(144 50 50)"/><rect x="46.2" y="21" width="7.6" height="58" rx="3.8" transform="rotate(216 50 50)"/><rect x="46.2" y="21" width="7.6" height="58" rx="3.8" transform="rotate(288 50 50)"/></g><g fill="#2c3438"><circle cx="50" cy="35" r="2.2"/><circle cx="64.3" cy="45.4" r="2.2"/><circle cx="58.8" cy="62.1" r="2.2"/><circle cx="41.2" cy="62.1" r="2.2"/><circle cx="35.7" cy="45.4" r="2.2"/></g></g><circle cx="50" cy="50" r="15" fill="#0f7a67" stroke="#e8edef" stroke-width="2.5"/><path d="M42.5 44.5h15a2.5 2.5 0 0 1 2.5 2.5v7.5a2.5 2.5 0 0 1-2.5 2.5H51l-4.5 4v-4h-4a2.5 2.5 0 0 1-2.5-2.5V47a2.5 2.5 0 0 1 2.5-2.5z" fill="#fff"/></svg>';
+root.innerHTML='<div class="wcpanel" role="dialog" aria-label="Fleetpride chat" aria-hidden="true"><div class="wch">'+wheel+'<div><b>Fleetpride helper</b><small>Ask about the scheme</small></div><button class="wcx" type="button" aria-label="Close chat">&times;</button></div><div class="wcm" aria-live="polite"></div><form class="wcf"><input type="text" id="wcin" autocomplete="off" placeholder="Type your question" aria-label="Your question"><button type="submit">Send</button></form><div class="wnote">Automated helper using information from this site. For anything else, register your interest and an adviser will help.</div></div><div class="wctip">Ask Fleetpride</div><button class="wcbtn" type="button" aria-label="Open chat" aria-expanded="false">'+wheel+'</button>';
+document.documentElement.appendChild(root);
+var btn=root.querySelector(".wcbtn"),panel=root.querySelector(".wcpanel"),msgs=root.querySelector(".wcm"),form=root.querySelector(".wcf"),inp=root.querySelector("#wcin"),tip=root.querySelector(".wctip");
+function add(t,who){var d=document.createElement("div");d.className="wmsg "+who;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function acts(list){if(!list||!list.length)return;var w=document.createElement("div");w.className="wacts";list.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c[0];if(c[2])b.className="go";b.onclick=function(){if(c[1].charAt(0)==="#"){close();location.hash=c[1]}else if(c[2]===0){}};w.appendChild(b)});msgs.appendChild(w);msgs.scrollTop=msgs.scrollHeight}
+var TOP=[["What is Fleetpride?",""],["Levels of recognition",""],["The Standard",""],["Training",""],["MOT lookup",""],["How do I join?",""]];
+function chips(){var w=document.createElement("div");w.className="wacts";TOP.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t[0];b.onclick=function(){ask(t[0])};w.appendChild(b)});msgs.appendChild(w);msgs.scrollTop=msgs.scrollHeight}
+function norm(s){return " "+s.toLowerCase().replace(/[^a-z0-9 +-]/g," ").replace(/\s+/g," ").trim()+" "}
+function best(q){var n=norm(q),top=null,sc=0;KB.forEach(function(e){var s=0;e.k.forEach(function(k){if(n.indexOf(" "+k+" ")>-1||(k.length>4&&n.indexOf(k)>-1))s+=k.length>4?2:1});if(s>sc){sc=s;top=e}});return top}
+function ask(q){q=(q||"").trim();if(!q)return;add(q,"me");var e=best(q);setTimeout(function(){if(e){add(e.a,"bot");acts(e.c.map(function(c){return [c[0],c[1],1]}))}else{add("I'm not sure about that one. Here is what I can help with, or register your interest and an adviser will get back to you.","bot");chips();acts([["Register interest","#register-interest",1]])}},350)}
+var started=false;
+function open(){root.classList.add("open");btn.setAttribute("aria-expanded","true");btn.setAttribute("aria-label","Close chat");panel.setAttribute("aria-hidden","false");tip.classList.remove("on");if(!started){started=true;add("Hi, I'm the Fleetpride helper. What would you like to know?","bot");chips()}setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},250)}
+function close(){root.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open chat");panel.setAttribute("aria-hidden","true")}
+btn.onclick=function(){root.classList.contains("open")?close():open()};
+root.querySelector(".wcx").onclick=close;
+form.onsubmit=function(ev){ev.preventDefault();var v=inp.value;inp.value="";ask(v)};
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&root.classList.contains("open"))close()});
+setTimeout(function(){if(!root.classList.contains("open")&&!/#(welcome|login|signup)/.test(location.hash)){tip.classList.add("on");setTimeout(function(){tip.classList.remove("on")},6000)}},4500);
 })();
 </script>
 </body>
