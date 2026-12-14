@@ -1425,16 +1425,33 @@ footer .legal{margin-top:12px;padding-top:10px;font-size:12px}
 #welcome .wcs{margin:14px 2px 0;font-size:14px;color:#c4e4dc}#welcome .wcs a{color:#fff;font-weight:700}
 @media(max-width:820px){#welcome.on{align-items:flex-start}#welcome .wcin{grid-template-columns:1fr;gap:24px}#welcome h1{font-size:34px}#welcome .wcp{font-size:16px}#welcome .wclogo{margin-bottom:18px}}
 @media(prefers-reduced-motion:reduce){#welcome .wco{transition:none}}
-#demobn{background:#fff3d6;color:#4a3410;border-bottom:1px solid #f0d9a0}
-#demobn .dbi{max-width:1160px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-#demobn .dbt{flex:1 1 320px;min-width:0;font-size:15px;line-height:1.45}
-#demobn .dbt b{color:#2e1f06}
-#demobn code{background:rgba(255,255,255,.75);border:1px solid #ecd49a;border-radius:6px;padding:1px 6px;font-size:14px;overflow-wrap:anywhere;user-select:all}
-#demobn .dbb{flex:none;border:0;border-radius:999px;background:#157a68;color:#fff;font:inherit;font-weight:800;font-size:15px;padding:9px 18px;cursor:pointer}
-#demobn .dbb:hover{background:#0f5a4e}
-#demobn .dbb:focus-visible,#demobn .dbx:focus-visible{outline:3px solid #2e1f06;outline-offset:2px}
-#demobn .dbx{flex:none;border:0;background:none;color:#4a3410;font-size:22px;line-height:1;cursor:pointer;padding:4px 8px;border-radius:8px}
-@media(max-width:700px){#demobn .dbi{position:relative;gap:10px}#demobn .dbb{flex:1 1 100%}#demobn .dbx{position:absolute;top:2px;right:6px}#demobn .dbt{flex:1 1 100%;padding-right:26px}}
+#demobn{background:linear-gradient(110deg,#0c2347 0%,#15386b 60%,#1c4a85 100%);color:#fff;position:relative;overflow:hidden}
+#demobn:before{content:"";position:absolute;right:-60px;top:-90px;width:300px;height:300px;border-radius:50%;background:rgba(242,140,27,.16);pointer-events:none}
+#demobn .dbi{position:relative;max-width:1160px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px}
+#demobn .dbl{display:flex;align-items:center;gap:12px}
+#demobn .dbl svg{flex:none;width:58px;height:58px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.3))}
+#demobn .dbw{line-height:1.05}
+#demobn .dbw b{display:block;font-size:21px;font-weight:800;letter-spacing:.12em;color:#fff}
+#demobn .dbw span{display:block;font-size:12px;font-weight:800;letter-spacing:.34em;color:#f5a13a;margin-top:3px}
+#demobn .dbt h2{margin:0 0 4px;font-size:20px!important;line-height:1.2;color:#fff}
+#demobn .dbt p{margin:0 0 9px;font-size:15px;line-height:1.45;color:#d3e0f5}
+#demobn .dbc{display:flex;flex-wrap:wrap;gap:8px}
+#demobn .dbc div{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:5px 10px;font-size:13px;min-width:0}
+#demobn .dbc em{font-style:normal;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:11px;color:#f5a13a}
+#demobn code{font-size:14px;color:#fff;overflow-wrap:anywhere;user-select:all}
+#demobn .dbb{border:0;border-radius:999px;background:#f5a13a;color:#1a1204;font:inherit;font-weight:800;font-size:16px;padding:13px 24px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28);white-space:nowrap}
+#demobn .dbb:hover{background:#ffb454}
+#demobn .dbb:focus-visible,#demobn .dbx:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#demobn .dbx{position:absolute;top:6px;right:max(8px,env(safe-area-inset-right,0px));border:0;background:none;color:#b9cbe8;font-size:22px;line-height:1;cursor:pointer;padding:2px 8px;border-radius:8px}
+#demobn .dbx:hover{color:#fff}
+@media(max-width:900px){#demobn .dbi{grid-template-columns:1fr;gap:14px;padding-top:16px;padding-bottom:18px}#demobn .dbl svg{width:50px;height:50px}#demobn .dbw b{font-size:18px}#demobn .dbb{width:100%}#demobn .dbt h2{font-size:18px!important}}
+#demobn .dbl{text-decoration:none;color:inherit}
+#demobn .dbt h2 a{color:#fff;text-decoration:none}#demobn .dbt h2 a i{font-style:normal;color:#f5a13a;margin-left:2px;transition:margin .15s}
+#demobn .dbt h2 a:hover i,#demobn .dbl:hover~.dbt h2 a i{margin-left:7px}
+#demobn .dbt h2 a:hover{text-decoration:underline}
+#demobn .dbl:focus-visible,#demobn .dbt h2 a:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+#demobn .dbi{cursor:pointer}#demobn .dbb,#demobn .dbx,#demobn code{cursor:auto}#demobn .dbb,#demobn .dbx{cursor:pointer}
+@media(prefers-reduced-motion:reduce){#demobn .dbt h2 a i{transition:none}}
 </style>
 </head>
 <body>
@@ -1443,7 +1460,11 @@ footer .legal{margin-top:12px;padding-top:10px;font-size:12px}
 <a class="logo" href="#"><i>✓</i><span>Fleetpride<small>Excellence Scheme</small></span></a>
 <nav class="links"><a href="#why-join">Why Fleetpride</a><a href="#fleetpride-standard">The Fleetpride Standard</a><a href="#fleet-manager" id="nfl" hidden>Fleet Management</a><a href="#drivers" id="ndr" hidden>Driver Records</a><a href="#about-us">About us</a></nav>
 <span style="display:flex;gap:10px;align-items:center"><a class="btn wh" href="#login"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1500"/><circle cx="16" cy="16" r="12.6" fill="none" stroke="#5b4a1f" stroke-width="1"/><circle cx="16" cy="16" r="10" fill="#ffe7b8"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#1b1500" stroke-width="1"/><g fill="#1b1500"><circle cx="22.2" cy="16" r="1.4"/><circle cx="20.4" cy="20.4" r="1.4"/><circle cx="16" cy="22.2" r="1.4"/><circle cx="11.6" cy="20.4" r="1.4"/><circle cx="9.8" cy="16" r="1.4"/><circle cx="11.6" cy="11.6" r="1.4"/><circle cx="16" cy="9.8" r="1.4"/><circle cx="20.4" cy="11.6" r="1.4"/><circle cx="16" cy="16" r="3.3"/></g><circle cx="16" cy="16" r="1.2" fill="#ffe7b8"/></svg>Log in</a><a class="btn wh" href="#signup"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1500"/><circle cx="16" cy="16" r="12.6" fill="none" stroke="#5b4a1f" stroke-width="1"/><circle cx="16" cy="16" r="10" fill="#ffe7b8"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#1b1500" stroke-width="1"/><g fill="#1b1500"><circle cx="22.2" cy="16" r="1.4"/><circle cx="20.4" cy="20.4" r="1.4"/><circle cx="16" cy="22.2" r="1.4"/><circle cx="11.6" cy="20.4" r="1.4"/><circle cx="9.8" cy="16" r="1.4"/><circle cx="11.6" cy="11.6" r="1.4"/><circle cx="16" cy="9.8" r="1.4"/><circle cx="20.4" cy="11.6" r="1.4"/><circle cx="16" cy="16" r="3.3"/></g><circle cx="16" cy="16" r="1.2" fill="#ffe7b8"/></svg>Join now</a></span></div></header>
-<div id="demobn" role="region" aria-label="Demo account"><div class="dbi"><div class="dbt"><b>Try the demo.</b> Log in to the dummy account to explore the members area and fleet tools. Email <code>fleet@northwayhaulage.example</code> Password <code>Northway2026!</code></div><button type="button" class="dbb" id="dbgo">Log in to the demo</button><button type="button" class="dbx" id="dbx" aria-label="Hide this banner">×</button></div></div>
+<div id="demobn" role="region" aria-label="Demo account"><div class="dbi">
+<a class="dbl" href="#welcome" aria-label="Open the welcome page"><svg viewBox="0 0 64 64" role="img" aria-label="Northway Haulage logo"><rect width="64" height="64" rx="15" fill="#0a1d3d"/><rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="#f5a13a" stroke-width="2.5"/><path d="M17 43V20l30 23V20" fill="none" stroke="#f5a13a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52h8M28 52h8M42 52h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><div class="dbw"><b>NORTHWAY</b><span>HAULAGE</span></div></a>
+<div class="dbt"><h2><a href="#welcome">Try the demo <i aria-hidden="true">→</i></a></h2><p>Log in to the dummy account to explore the members area and fleet tools.</p><div class="dbc"><div><em>Email</em><code>fleet@northwayhaulage.example</code></div><div><em>Password</em><code>Northway2026!</code></div></div></div>
+<button type="button" class="dbb" id="dbgo">Log in to the demo</button>
+<button type="button" class="dbx" id="dbx" aria-label="Hide this banner">×</button></div></div>
 
 <div class="hero"><div class="wrap hflex"><div class="hcopy">
 <h1>Safer roads. Smarter fleets. Greener journeys.</h1>
@@ -4171,6 +4192,7 @@ function member(){try{var m=JSON.parse(localStorage.getItem("fm_member")||"null"
 function sync(){B.style.display=(gd()||member())?"none":""}
 document.getElementById("dbx").onclick=function(){dis=true;try{sessionStorage.setItem("fm_demobn","1")}catch(e){}sync()};
 document.getElementById("dbgo").onclick=function(){location.hash="#login";setTimeout(function(){var e=document.getElementById("le"),p=document.getElementById("lp");if(e&&p){e.value="fleet@northwayhaulage.example";p.value="Northway2026!";try{p.focus()}catch(x){}}},60)};
+document.getElementById("demobn").addEventListener("click",function(e){if(e.target.closest("button,a,code"))return;var sel=window.getSelection&&String(window.getSelection());if(sel)return;location.hash="#welcome"});
 window.addEventListener("hashchange",sync);window.addEventListener("storage",sync);sync()})();</script>
 <script>(function(){
 var host=location.hostname,okHost=!/claudeusercontent|claude\.ai/.test(host);
