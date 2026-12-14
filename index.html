@@ -2874,7 +2874,7 @@ lead:"Complete the HGV inspection and defect report for a vehicle: work through 
 note:"Saved in this browser only. A report with defects that have not been rectified is flagged as action needed. Sample reports are illustrative.",
 fields:[{k:"who",l:"Check carried out by",t:"text",show:1,opt:1},{k:"mis",l:"Mileage",t:"text",show:1,opt:1}],
 ev:E,
-st:function(x){var v=x.v||{},nd=v.nd||0,na=v.na||0,n=40-nd-na;
+st:function(x){var v=x.v||{},nd=v.nd||0,na=v.na||0,n=0,q;for(q=0;q<40;q++)if(v["c"+q]==="ok")n++;
 if(v.nil)return{s:0,t:"Nil defect · "+n+" of 40 checks OK"+(na?", "+na+" n/a":"")};
 var a=(v.dn||"").split("; ").filter(Boolean),h=a.length?a.slice(0,3).join(", ")+(a.length>3?" +"+(a.length-3)+" more":""):(v.oth||v.tyn||"marked on diagram");
 return v.rect==="yes"?{s:1,t:"Defects: "+h+" · Rectified"}:{s:2,t:"Defects: "+h+" · Not yet rectified"}},
@@ -3268,7 +3268,53 @@ if(!wr(a)){er.textContent="Could not save in this browser. Remove old reports or
 reset();reload();okm.textContent="Report saved to the log below."});
 /* sample reports are added once per browser */
 try{if(!localStorage.getItem("fm_vseedtc2")){wr(rd().concat(sampleRecs()));localStorage.setItem("fm_vseedtc2","1");reload()}}catch(e){}
-refresh();repaint()
+refresh();repaint();
+/* read uploaded report files and build a downloadable report log */
+(function(){
+var NM=function(t){return String(t||"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim()};
+var KEYS=IT.map(NM);
+function cells(line){var o=[],c="",q=false;for(var i=0;i<line.length;i++){var ch=line[i];if(q){if(ch==='"'){if(line[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===","||ch==="\t"||ch===";"){o.push(c.trim());c=""}else c+=ch}o.push(c.trim());return o}
+function stat(t){t=String(t||"").toLowerCase();if(/n\/a|not applicable|\bna\b/.test(t))return"na";if(/not ok|defect|fail|\u2717|\u2718|\u2715|\u2716|\bx\b|\bbad\b|\bno\b/.test(t))return"def";if(/\bok\b|\u2713|\u2714|pass|\byes\b|good|satisfactory|\btick\b/.test(t))return"ok";return""}
+function pdate(t){var m=/(\d{4})-(\d{2})-(\d{2})/.exec(t);if(m)return m[0];m=/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/.exec(t);if(m){var y=+m[3];if(y<100)y+=2000;return y+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2)}return""}
+var FL={who:["name","check carried out by","checked by","driver","carried out by"],date:["date"],reg:["registration","vehicle registration number","vehicle registration","reg","reg no"],mi:["mileage","odometer"],oth:["other defect issue","other defect","other issue"],tyn:["tyre wheel defect notes","tyre notes"],rect:["problem s rectified","problems rectified","rectified"],rep:["issues reported to","reported to"],def:["defect report"],nil:["nil defect"]};
+function fkey(h){h=NM(h);for(var k in FL)if(FL[k].indexOf(h)>=0)return k;return""}
+function yn(t){t=String(t||"").toLowerCase();return/^\s*(y|yes|true|1|ok)/.test(t)?"yes":/^\s*(n|no|false|0)/.test(t)?"no":""}
+function recs(text){var lines=String(text).replace(/\r/g,"").split("\n").filter(function(l){return l.trim()}),out=[];if(!lines.length)return out;
+var h=cells(lines[0]),hit=h.filter(function(c){return KEYS.indexOf(NM(c))>=0}).length;
+if(hit>=5&&lines.length>1){for(var r=1;r<lines.length;r++){var c=cells(lines[r]),o={a:[],f:{}};h.forEach(function(x,j){var k=KEYS.indexOf(NM(x));if(k>=0)o.a[k]=stat(c[j]);else{var f=fkey(x);if(f)o.f[f]=c[j]}});out.push(o)}return out}
+var o2={a:[],f:{}};lines.forEach(function(l){var nl=NM(l),c=cells(l),hasItem=false;
+for(var i=0;i<KEYS.length;i++){var p=nl.indexOf(KEYS[i]);if(p>=0&&(o2.a[i]===undefined||!o2.a[i])){var rest=l.toLowerCase();var ix=rest.indexOf(IT[i].toLowerCase().split(" ")[0]);var tail=ix>=0?l.slice(ix+IT[i].length):l;o2.a[i]=stat(tail)||stat(c.slice(1).join(" "));hasItem=true;break}}
+if(!hasItem){var m=/^\s*([^:=,\t]+?)\s*[:=,\t]\s*(.*)$/.exec(l);if(m){var f=fkey(m[1]);if(f)o2.f[f]=m[2]}}});
+if(!o2.f.reg){var rg=/\b([A-Z]{2}\d{2}\s?[A-Z]{3})\b/i.exec(text);if(rg)o2.f.reg=rg[1]}
+out.push(o2);return out}
+function toRec(o,fn){var reg=norm(String(o.f.reg||""));if(!/^[A-Z0-9]{2,8}$/.test(reg))return{err:"no registration found"};
+var A=[],found=0;for(var i=0;i<IT.length;i++){A.push(o.a[i]||"");if(o.a[i])found++}
+if(!found)return{err:"no checklist answers found"};
+var oth=(o.f.oth||"").trim(),tyn=(o.f.tyn||"").trim(),de=derive(A,{},oth,tyn),mi=parseInt(String(o.f.mi||"").replace(/[^0-9]/g,""),10),
+v={who:(o.f.who||"").trim(),mi:isNaN(mi)?"":mi,mis:isNaN(mi)?"":mi.toLocaleString("en-GB")+" mi"};
+A.forEach(function(a,i){v["c"+i]=a});var un=A.filter(function(a){return!a}).length;
+v.nd=de.nd;v.dn=de.dn;v.na=de.na;v.tyn=tyn;v.oth=oth;v.nil=de.nil&&un===0;v.mk="";v.mn=0;v.rect=v.nil?"":yn(o.f.rect);v.rep=(o.f.rep||"").trim();v.def=(o.f.def||"").trim();v.sig="";v.src="Imported from "+fn;v.un=un;
+return{rec:{i:"imp"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),r:reg,d:pdate(o.f.date||"")||off(0),v:v,n:"",ok:true,t:""},found:found}}
+function readF(f){return new Promise(function(res){var rd=new FileReader();rd.onload=function(){res(String(rd.result))};rd.onerror=function(){res("")};rd.readAsText(f)})}
+var card=document.createElement("div");card.className="card";card.style.marginTop="18px";
+card.innerHTML='<h3 style="margin-top:0">Read uploaded reports into the report log</h3><p>Upload completed report files (CSV or text). Each file is read and the answer to every question is added to the log, then you can download the whole report log. Items that cannot be found are marked Not found.</p><label class="fdrop"><span class="di"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><span>Choose files to read<small style="display:block;font-weight:400;color:var(--muted)">CSV or text, up to 2 MB each. Photos and scanned paper cards cannot be read automatically; attach them as documents instead.</small></span><input type="file" id="tcim-f" multiple accept=".csv,.txt,text/csv,text/plain"></label><div id="tcim-o" role="status" aria-live="polite" style="margin-top:10px;font-size:14px"></div><p style="margin:14px 0 0"><button type="button" class="btn" id="tcim-d" style="width:auto;padding:11px 22px">Download report log (CSV)</button></p>';
+fc.insertAdjacentElement("afterend",card);
+var dl=null;if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)dl=d}).catch(function(){});
+function cs(v){v=String(v==null?"":v);if(/^[=+@\-]/.test(v)&&isNaN(Number(v)))v="'"+v;return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function logCsv(){var a=rd().slice().sort(function(x,y){return x.d<y.d?-1:1}),H=["Registration","Date","Check carried out by","Mileage"].concat(IT,["Defective items","Other defect / issue","Tyre / wheel defect notes","Marked on diagrams","Nil defect","Problem(s) rectified","Issues reported to","Defect report","Source"]),L=[H.map(cs).join(",")];
+a.forEach(function(x){var v=x.v||{},row=[x.r,x.d,v.who,v.mi];IT.forEach(function(n,i){var t=v["c"+i];row.push(t==="def"?"Defective":t==="ok"?"OK":t==="na"?"N/A":"Not found")});
+row.push(v.dn,v.oth,v.tyn,v.mk,v.nil?"Yes":"No",v.nil?"":v.rect==="yes"?"Yes":v.rect==="no"?"No":"",v.rep,v.def,v.src||"Entered on the form");L.push(row.map(cs).join(","))});
+return"\ufeff"+L.join("\r\n")+"\r\n"}
+$("tcim-d").onclick=function(){var o=$("tcim-o");if(!rd().length){o.textContent="There are no reports in the log yet.";return}
+var name="fleetpride-hgv-report-log-"+off(0)+".csv",t=logCsv();
+if(dl)dl.save({filename:name,data:t}).then(function(){o.textContent="Downloaded "+name}).catch(function(e){if(e&&e.code==="declined")return;o.textContent="Could not save the file."});
+else try{var u=URL.createObjectURL(new Blob([t],{type:"text/csv"})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);o.textContent="Downloaded "+name}catch(e){o.textContent="Downloads are not available in this view."}};
+$("tcim-f").onchange=function(){var fl=[].slice.call(this.files),o=$("tcim-o"),inp=this,msgs=[],all=rd(),added=0;o.textContent="Reading...";
+Promise.all(fl.map(function(f){if(!/\.(csv|txt)$/i.test(f.name)){msgs.push(f.name+": not read (only CSV or text files can be read automatically)");return null}
+if(f.size>2097152){msgs.push(f.name+": not read (over 2 MB)");return null}return readF(f).then(function(t){var rs=recs(t),n=0;rs.slice(0,200).forEach(function(r){var z=toRec(r,f.name);if(z.err){msgs.push(f.name+": skipped a record, "+z.err);return}all.push(z.rec);n++;added++;msgs.push(f.name+": "+z.rec.r+" read, "+z.found+" of "+IT.length+" answers found"+(z.rec.v.un?", "+z.rec.v.un+" marked Not found":""))});if(!rs.length)msgs.push(f.name+": nothing to read")})})).then(function(){
+if(added){if(!wr(all)){o.textContent="Could not save in this browser.";return}reload()}
+o.innerHTML=msgs.map(function(m){return"<div>"+esc(m)+"</div>"}).join("")||"Nothing to read.";inp.value=""})};
+})();
 })();
 (function(){
 var T={mot:["fm_mot","MOT Manager"],ved:["fm_ved","VED Manager"],insurance:["fm_ins","Insurance Manager"],pmi:["fm_pmi","PMI Manager"],brake:["fm_brake","Brake Check"],gate:["fm_gate","Gate Check"],torque:["fm_torque","Torque Check"],loler:["fm_loler","LOLER"],tacho:["fm_tacho","Tachograph Calibrations"],v5:["fm_v5","V5 Log Book"],svc:["fm_svc","Servicing and Repairs"],tyre:["fm_tyre","Tyre Records"],testcard:["fm_testcard2","Test card"]};
@@ -4268,13 +4314,13 @@ var v=x.v||{},T=window.fmTc||{IT:[],VW:[],svg:function(){return""}},q=function(n
 sh=function(t){t=String(t==null?"":t);return t.length>200?t.slice(0,197)+"...":t},
 r=[["Registration",x.r],["Date",fmt(x.d)],["Check carried out by",v.who||""]];
 if(v.mi!==undefined&&v.mi!==""&&!isNaN(Number(v.mi)))r.push(["Mileage",q(v.mi)+" mi"]);
-r.push(["Checklist",(tot-nd-na)+" of "+tot+" items OK, "+nd+" defective"+(na?", "+na+" not applicable":"")]);
+var okc=0,unc=0;for(var q=0;q<tot;q++){if(v["c"+q]==="ok")okc++;else if(!v["c"+q])unc++}r.push(["Checklist",okc+" of "+tot+" items OK, "+nd+" defective"+(na?", "+na+" not applicable":"")+(unc?", "+unc+" not found":"")]);if(v.src)r.push(["Source",v.src]);
 if(v.dn)r.push(["Defective items",v.dn]);if(v.oth)r.push(["Other defect / issue",v.oth]);if(v.tyn)r.push(["Tyre / wheel defect notes",v.tyn]);if(v.mk)r.push(["Marked on diagrams",v.mk]);
 if(nil)r.push(["Nil defect","Yes"]);else{r.push(["Problem(s) rectified",rc?"Yes":"No"]);if(v.rep)r.push(["Issues reported to",v.rep]);if(v.def)r.push(["Defect report",v.def])}
 if(x.n)r.push(["Notes",x.n]);
 var pr=r.map(function(z){var t=sh(z[1]);if(t!==String(z[1]))cut=true;return[z[0],t]});if(cut)pr.push(["Note","Long text is shortened here. View or print the record for the full report."]);
 var h="",fg=(T.VW||[]).filter(function(w){return v.m&&Array.isArray(v.m[w[0]])&&v.m[w[0]].length});
-if(T.IT.length)h+='<div class="tcv"><h4>Checklist</h4><ul class="tcvl">'+T.IT.map(function(n,i){var a=v["c"+i];return'<li class="'+(a==="def"?"d":a==="na"?"n":"o")+'"><i aria-hidden="true">'+(a==="def"?"✗":a==="na"?"n/a":"✓")+'</i><span class="vh">'+(a==="def"?"Defective: ":a==="na"?"Not applicable: ":"OK: ")+'</span>'+esc(n)+'</li>'}).join("")+'</ul></div>';
+if(T.IT.length)h+='<div class="tcv"><h4>Checklist</h4><ul class="tcvl">'+T.IT.map(function(n,i){var a=v["c"+i];return'<li class="'+(a==="def"?"d":a?(a==="na"?"n":"o"):"n")+'"><i aria-hidden="true">'+(a==="def"?"✗":a==="na"?"n/a":a?"✓":"?")+'</i><span class="vh">'+(a==="def"?"Defective: ":a==="na"?"Not applicable: ":a?"OK: ":"Not found: ")+'</span>'+esc(n)+'</li>'}).join("")+'</ul></div>';
 if(fg.length)h+='<div class="tcv"><h4>Marked defects</h4><div class="tcvg">'+fg.map(function(w){var a=v.m[w[0]];return'<figure class="tcvf"><figcaption>'+esc(w[1])+' &middot; '+a.length+' marked</figcaption>'+T.svg(w[0],a)+'</figure>'}).join("")+'</div></div>';
 var ph=/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(v.sig||"")?'<div class="sg"><span>Driver’s signature</span><img alt="Driver signature" src="'+v.sig+'"></div>':"";
 return{head:"HGV inspection",badge:{t:nil?"NIL DEFECT":rc?"RECTIFIED":"DEFECTS",k:nil?"ok":rc?"warn":"bad"},rows:r,prow:pr,sig:v.sig||"",html:h,phtml:ph}}},
