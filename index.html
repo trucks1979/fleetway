@@ -1399,6 +1399,32 @@ footer .legal{margin-top:12px;padding-top:10px;font-size:12px}
 #why h2,#benefits h2,#levels h2,#standard h2,#training h2,#news h2,.isos h2,#join .cta h2{font-size:28px!important;line-height:1.2}
 @media(max-width:820px){#why h2,#benefits h2,#levels h2,#standard h2,#training h2,#news h2,.isos h2,#join .cta h2{font-size:22px!important}}
 .top nav a[href="#login"],.top nav a[href="#members"]{display:none!important}
+#welcome{display:none;position:fixed;inset:0;z-index:60;overflow:auto;background:linear-gradient(135deg,#0a3a33 0%,#0f5a4e 55%,#157a68 100%);color:#fff;padding:calc(28px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#welcome.on{display:flex;align-items:center;justify-content:center}
+#welcome:before{content:"";position:absolute;right:-140px;top:-160px;width:520px;height:520px;border-radius:50%;background:rgba(52,179,159,.22);pointer-events:none}
+#welcome:after{content:"";position:absolute;left:-120px;bottom:-180px;width:420px;height:420px;border-radius:50%;background:rgba(255,181,58,.10);pointer-events:none}
+#welcome .wcin{position:relative;z-index:1;width:100%;max-width:1040px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;align-items:center}
+#welcome .wclogo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;margin-bottom:26px}
+#welcome .wclogo i{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#1a8070,#34b39f);font-style:normal;font-size:20px}
+#welcome .wceye{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ffc65c;margin:0 0 8px}
+#welcome h1{font-size:46px;line-height:1.08;margin:0 0 14px;color:#fff;text-wrap:balance}
+#welcome .wcp{font-size:18px;line-height:1.5;margin:0 0 22px;color:#d6efe9;max-width:480px}
+#welcome ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px}
+#welcome li{display:flex;align-items:center;gap:10px;color:#eaf7f3;font-size:16px}
+#welcome li:before{content:"✓";display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.16);font-size:13px;font-weight:800}
+#welcome .wcc{font-size:14px;color:#b7ddd4}
+#welcome .wcopts{display:grid;gap:14px}
+#welcome .wco{display:block;text-decoration:none;color:#14352f;background:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .15s,box-shadow .15s}
+#welcome .wco:hover,#welcome .wco:focus-visible{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.26)}
+#welcome .wco:focus-visible{outline:3px solid #ffc65c;outline-offset:2px}
+#welcome .wco b{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:19px;margin-bottom:3px}
+#welcome .wco b:after{content:"→";font-size:20px;color:#157a68}
+#welcome .wco span{display:block;font-size:15px;color:#4c6761}
+#welcome .wco.pri{background:#ffb53a}
+#welcome .wco.pri b:after{color:#14352f}#welcome .wco.pri span{color:#4a3a14}
+#welcome .wcs{margin:14px 2px 0;font-size:14px;color:#c4e4dc}#welcome .wcs a{color:#fff;font-weight:700}
+@media(max-width:820px){#welcome.on{align-items:flex-start}#welcome .wcin{grid-template-columns:1fr;gap:24px}#welcome h1{font-size:34px}#welcome .wcp{font-size:16px}#welcome .wclogo{margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){#welcome .wco{transition:none}}
 </style>
 </head>
 <body>
@@ -2119,6 +2145,19 @@ body.mkmode>footer{margin-top:auto}
 <div class="legal">© 2026 Fleetpride. All rights reserved · Privacy · Cookies · Accessibility<span id="pwai" hidden> · <button type="button" id="pwab" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer">Install app</button><span id="pwat" hidden style="display:block;margin-top:6px"></span></span></div>
 </div></footer>
 
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wct"><div class="wcin">
+<div><div class="wclogo"><i>✓</i>Fleetpride</div>
+<p class="wceye">Welcome</p>
+<h1 id="wct">Welcome to Fleetpride</h1>
+<p class="wcp">The recognition scheme for companies that run their vehicles to a higher standard. Log in to your members area, or take a look around first.</p>
+<ul><li>Five pillars and 35 clear requirements</li><li>12 practical fleet tools for your team</li><li>Recognition that lasts 12 months</li></ul>
+<p class="wcc">Questions? Call 0300 555 0142, Mon–Fri 8.30am–5pm.</p></div>
+<div><div class="wcopts">
+<a class="wco pri" id="wcl" href="#login"><b>Member login</b><span>Your fleet tools, training and records.</span></a>
+<a class="wco" id="wce" href="#"><b>Explore Fleetpride</b><span>See how the Standard works and what it costs.</span></a>
+<a class="wco" id="wcr" href="#register-interest"><b>Register your interest</b><span>Tell us about your fleet and start the conversation.</span></a>
+</div><p class="wcs">New to Fleetpride? <a href="#signup">Create an account</a></p></div>
+</div></div>
 <div id="auth" role="dialog" aria-modal="true" aria-label="Account"><div class="ab">
 <div class="top2"><a class="logo" href="#"><i>✓</i><span>Fleetpride</span></a><button class="x" id="ax">✕ Close</button></div>
 <div class="ac">
@@ -4095,6 +4134,24 @@ was=pg}
 window.addEventListener("hashchange",route);route();
 })();
 </script>
+<script>(function(){
+var W=document.getElementById("welcome");if(!W)return;
+var seen=false;
+function gs(){try{return sessionStorage.getItem("fm_welcome")==="1"}catch(e){return seen}}
+function ss(){seen=true;try{sessionStorage.setItem("fm_welcome","1")}catch(e){}}
+function member(){try{var m=JSON.parse(localStorage.getItem("fm_member")||"null");return!!(m&&typeof m==="object"&&m.email)}catch(e){return false}}
+var from=null;
+function route(){var on=location.hash.slice(1)==="welcome";
+if(on&&!W.classList.contains("on")){from=document.activeElement;W.scrollTop=0;var f=document.getElementById("wcl");if(f)setTimeout(function(){try{f.focus({preventScroll:true})}catch(e){}},30)}
+W.classList.toggle("on",on);
+if(on){document.body.style.overflow="hidden"}else if(!document.getElementById("auth").classList.contains("on")){document.body.style.overflow=""}}
+function go(h){ss();location.replace(location.pathname+location.search+h)}
+[["wcl","#login"],["wce","#"],["wcr","#register-interest"]].forEach(function(p){var a=document.getElementById(p[0]);a.addEventListener("click",function(e){e.preventDefault();go(p[1])})});
+var su=W.querySelector('a[href="#signup"]');if(su)su.addEventListener("click",function(e){e.preventDefault();go("#signup")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&W.classList.contains("on"))go("#")});
+window.addEventListener("hashchange",function(){if(location.hash.slice(1)!=="welcome")ss();route()});
+if(!location.hash.slice(1)&&!gs()&&!member()){location.replace(location.pathname+location.search+"#welcome")}
+route()})();</script>
 <script>(function(){
 var host=location.hostname,okHost=!/claudeusercontent|claude\.ai/.test(host);
 var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
