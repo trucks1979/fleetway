@@ -1674,6 +1674,15 @@ body.mkmode :is(.top,header.main,#mkview,footer) .wrap{max-width:none!important;
 #ved .vpg:empty{display:none}
 #ved .vpg .vpn{font-weight:700;color:var(--muted);font-size:14px}
 @media(max-width:560px){#ved #vl{grid-template-columns:minmax(0,1fr)}#ved #vl .btn{grid-column:1;grid-row:auto;margin-top:8px;width:100%}#ved .vbar .vbtn{margin-left:0}}
+.fpg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+.fpg:empty{display:none}
+.fpg .fpn{font-weight:700;color:var(--muted);font-size:14px;text-align:center;flex:1 1 auto}
+.fpg .fpb{font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--brand);background:var(--surface);color:var(--brand);cursor:pointer}
+.fpg .fpb:hover:not(:disabled){background:color-mix(in srgb,var(--brand) 10%,var(--surface))}
+.fpg .fpb:disabled{opacity:.45;cursor:default}
+.fpg .fpb:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fpg+.note{margin-top:12px}
+@media(max-width:560px){.fpg{justify-content:center}.fpg .fpn{order:-1;flex-basis:100%}.fpg .fpb{flex:1}}
 </style>
 </head>
 <body>
@@ -2454,6 +2463,11 @@ body.mkmode>footer{margin-top:auto}
 </form>
 </div></div></div>
 <script>
+window.fmPg={clamp:function(p,n){var m=Math.max(1,Math.ceil(n/5));return Math.min(Math.max(p,0),m-1)},
+html:function(n,p){if(n<=5)return"";var m=Math.ceil(n/5),a=p*5+1,b=Math.min(n,p*5+5);return'<button type="button" class="fpb" data-fpg="-1"'+(p<=0?" disabled":"")+'>\u2190 Previous 5</button><span class="fpn">Showing '+a+"\u2013"+b+" of "+n+" \u00b7 Page "+(p+1)+" of "+m+'</span><button type="button" class="fpb" data-fpg="1"'+(p>=m-1?" disabled":"")+'>Next 5 \u2192</button>'},
+mount:function(list,n,p,go){var el=list.nextElementSibling;if(!el||!el.classList.contains("fpg")){el=document.createElement("div");el.className="fpg";list.parentNode.insertBefore(el,list.nextSibling);el.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-fpg]");if(b&&!b.disabled&&el._go)el._go(+b.getAttribute("data-fpg"))})}el._go=go;el.innerHTML=this.html(n,p)}};
+</script>
+<script>
 var T=[
 {n:"Fleetpride",d:"The foundation: show you have core safety and compliance in place.",l:["Documented fleet policies","Annual driver licence checks","Daily vehicle check process","Incident logging"],c:"#8fd9c8"},
 {n:"Fleetpride Plus",d:"Industry leadership: proactive management, independently audited and verified.",l:["Everything in Fleetpride","Driver CPD training plan","Fuel and emissions monitoring","On-site independent audit","Zero-emission transition plan"],c:"#f2c94c"}];
@@ -2609,13 +2623,13 @@ function st(n){return n<0?["Expired","#c0392b"]:n<=30?["Renewal due","#b9770e"]:
 function pill(n){var s=st(n);return '<span class="pill" style="color:'+s[1]+'">'+s[0]+'</span>'}
 function norm(v){return v.toUpperCase().replace(/\s/g,"")}
 function gbp(n){return "£"+n.toLocaleString("en-GB",{maximumFractionDigits:0})}
-function add(p){L=L.filter(function(x){return x.r!==p.r});L.push(p);save();render()}
+var IPG=0;function add(p){L=L.filter(function(x){return x.r!==p.r});L.push(p);IPG=0;save();render()}
 function render(){
-L.sort(function(a,b){return a.d<b.d?-1:1});
+L.sort(function(a,b){return a.d<b.d?-1:1});IPG=fmPg.clamp(IPG,L.length);
 var c=[0,0,0],tot=0;L.forEach(function(x){var n=days(x.d);c[n<0?2:n<=30?1:0]++;tot+=x.a||0});
 $("isum").innerHTML=L.length?pill(90)+" "+c[0]+" &nbsp; "+pill(10)+" "+c[1]+" &nbsp; "+pill(-1)+" "+c[2]+(tot?' &nbsp; <b style="font-size:14px">Total annual premiums: '+gbp(tot)+'</b>':""):"";
-$("ilist").innerHTML=L.length?L.map(function(x){var n=days(x.d),t=n<0?"Expired "+Math.abs(n)+" days ago":n===0?"Renews today":n+" days to renewal";
-return '<div class="trow"><span class="plate">'+esc(x.r)+'</span><span class="nm">'+esc(x.i||"Insurer not set")+' · '+esc(x.c)+'<small>'+(x.p?"Policy "+esc(x.p)+" · ":"")+'Renews '+fmt(x.d)+' · '+t+(x.a?" · "+gbp(x.a)+"/yr":"")+'</small></span>'+pill(n)+'<button data-r="'+esc(x.r)+'">Remove</button></div>'}).join(""):'<p style="color:var(--muted)">No policies yet. Add one above or load the sample fleet.</p>'}
+$("ilist").innerHTML=L.length?L.slice(IPG*5,IPG*5+5).map(function(x){var n=days(x.d),t=n<0?"Expired "+Math.abs(n)+" days ago":n===0?"Renews today":n+" days to renewal";
+return '<div class="trow"><span class="plate">'+esc(x.r)+'</span><span class="nm">'+esc(x.i||"Insurer not set")+' · '+esc(x.c)+'<small>'+(x.p?"Policy "+esc(x.p)+" · ":"")+'Renews '+fmt(x.d)+' · '+t+(x.a?" · "+gbp(x.a)+"/yr":"")+'</small></span>'+pill(n)+'<button data-r="'+esc(x.r)+'">Remove</button></div>'}).join(""):'<p style="color:var(--muted)">No policies yet. Add one above or load the sample fleet.</p>';fmPg.mount($("ilist"),L.length,IPG,function(d){IPG+=d;render()})}
 $("ilist").onclick=function(e){var r=e.target.getAttribute("data-r");if(r){L=L.filter(function(x){return x.r!==r});save();render()}};
 $("if").onsubmit=function(e){e.preventDefault();var r=norm($("ir").value),d=$("id").value,a=parseFloat($("ia").value);
 if(!/^[A-Z0-9]{2,8}$/.test(r)){$("ie").textContent="Enter a valid registration";return}
@@ -2644,7 +2658,7 @@ window.addEventListener("hashchange",fr);fr();
 var K="fm_mileage",S={v:[],m:{}},$=function(i){return document.getElementById(i)},root=$("mlroot");if(!root)return;
 function esc(x){return String(x).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
 function ym(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
-var cur=ym(new Date()),armed={};
+var cur=ym(new Date()),armed={},MP=0;
 function shift(k,n){var p=k.split("-");return ym(new Date(+p[0],+p[1]-1+n,1))}
 function lab(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,1).toLocaleDateString("en-GB",{month:"long",year:"numeric"})}
 function sh(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,1).toLocaleDateString("en-GB",{month:"short"})}
@@ -2668,7 +2682,7 @@ function render(){var h='<div class="mlh"><div class="mlnav"><button type="butto
 '<div class="mlst"><div><small>Fleet miles</small><b id="mlt">0</b></div><div><small>Vehicles recorded</small><b id="mlr">0</b></div><div><small>Average per vehicle</small><b id="mla">-</b></div><div><small>Change on last month</small><b id="mlc">-</b></div></div>';
 h+='<h3 class="mlh2">Fuel and emissions this month</h3><div class="mlst s2"><div><small>Fuel used (litres)</small><b id="mf_fl">0</b></div><div><small>Fuel economy (mpg)</small><b id="mf_mpg">-</b></div><div><small>CO2 (kg)</small><b id="mf_co2">0</b></div><div><small>CO2 per mile (g)</small><b id="mf_cpm">-</b></div><div><small>CH4 (g)</small><b id="mf_ch4">0</b></div><div><small>N2O (g)</small><b id="mf_n2o">0</b></div><div><small>PM (g)</small><b id="mf_pm">0</b></div><div><small>NOx (g)</small><b id="mf_nox">0</b></div></div>';
 if(!S.v.length)h+='<div class="mlv" style="display:block"><b>No vehicles yet.</b> Add a registration below to start tracking.</div>';
-S.v.forEach(function(r){h+=card(r)});
+MP=fmPg.clamp(MP,S.v.length);S.v.slice(MP*5,MP*5+5).forEach(function(r){h+=card(r)});if(S.v.length>5)h+='<div class="fpg">'+fmPg.html(S.v.length,MP)+'</div>';
 h+='<form class="mladd" id="mlf" novalidate><div><label for="mlreg">Add a vehicle (registration)</label><input id="mlreg" maxlength="10" autocomplete="off" placeholder="For example, LK21 TRN"><div class="err" id="mle"></div></div><button class="btn" type="submit" style="margin:0 0 22px">Add vehicle</button></form>'+
 '<div class="mlt"><h3>Fleet miles, last six months</h3><div class="mlbars" id="mlbars"></div></div>'+
 '<p class="mlnote">Enter CO2 in kilograms and CH4, N2O, PM and NOx in grams, for example from your fuel card or telematics reports. Fuel economy is in UK miles per gallon. Saved in this browser only. Each month starts from last month&rsquo;s end reading unless you enter your own.</p>';
@@ -2690,6 +2704,7 @@ $("mlbars").innerHTML=cols.map(function(c){return'<div class="'+(c[0]===cur?"cur
 function setv(r,f,v){if(!S.m[cur])S.m[cur]={};if(!S.m[cur][r])S.m[cur][r]={};S.m[cur][r][f]=v;save()}
 root.addEventListener("input",function(e){var t=e.target,f=t.getAttribute&&t.getAttribute("data-k");if(!f)return;var r=t.closest(".mlv").getAttribute("data-r");var v=t.value;if(f==="n"){}else if(f==="o"||f==="c"){v=v===""?"":Math.max(0,Math.floor(+v))}else{v=v===""?"":Math.max(0,Math.round(+v*100)/100)}setv(r,f,v);refresh()});
 root.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("button");if(!t)return;
+if(t.hasAttribute("data-fpg")){if(!t.disabled){MP+=+t.getAttribute("data-fpg");render()}return}
 if(t.hasAttribute("data-nav")){var n=+t.getAttribute("data-nav");cur=n?shift(cur,n):ym(new Date());render()}
 else if(t.hasAttribute("data-rm")){var r=t.getAttribute("data-rm");if(armed[r]){S.v=S.v.filter(function(x){return x!==r});Object.keys(S.m).forEach(function(k){delete S.m[k][r]});armed={};save();render()}else{armed={};armed[r]=1;t.textContent="Click again to remove "+r}}
 else if(t.hasAttribute("data-clear")){if(armed.all){S={v:[],m:{}};armed={};save();render()}else{armed={all:1};t.textContent="Click again to clear everything"}}
@@ -2697,7 +2712,7 @@ else if(t.hasAttribute("data-demo")){demo();render()}});
 root.addEventListener("submit",function(e){if(e.target.id!=="mlf")return;e.preventDefault();var r=$("mlreg").value.toUpperCase().replace(/\s+/g," ").trim();
 if(r.length<2){$("mle").textContent="Enter a registration number.";return}
 if(S.v.indexOf(r)>=0){$("mle").textContent=r+" is already in the list.";return}
-S.v.push(r);save();render();var i=$("o_"+r);if(i)i.focus()});
+S.v.push(r);MP=Math.floor((S.v.length-1)/5);save();render();var i=$("o_"+r);if(i)i.focus()});
 function demo(){var base={"LK21 TRN":[142300,5200],"BD70 XFH":[88650,3100],"YX19 DAF":[203400,7600],"MH22 VWC":[41200,1900]};
 Object.keys(base).forEach(function(r){if(S.v.indexOf(r)<0)S.v.push(r)});
 for(var i=5;i>=0;i--){var k=shift(ym(new Date()),-i);S.m[k]=S.m[k]||{};Object.keys(base).forEach(function(r){var o=base[r][0],mm=Math.round(base[r][1]*(0.85+((i*37+r.length*11)%30)/100));if(i===0&&r==="MH22 VWC")return;var fl=Math.round(mm/(r==="YX19 DAF"?8.2:r==="LK21 TRN"?9.6:r==="BD70 XFH"?24:32)*4.546);S.m[k][r]={o:o,c:o+mm,n:"",fl:fl,co2:Math.round(fl*2.51),ch4:Math.round(fl*.1),n2o:Math.round(fl*.15),pm:Math.round(mm*.02),nox:Math.round(mm*1.8)};base[r][0]=o+mm})}
@@ -2716,13 +2731,13 @@ function nxt(x){var d=new Date(x.l+"T00:00:00");d.setDate(d.getDate()+x.w*7);ret
 function st(n){return n<0?["Overdue","#c0392b"]:n<=7?["Due soon","#b9770e"]:["In date","#1e8449"]}
 function pill(n){var s=st(n);return '<span class="pill" style="color:'+s[1]+'">'+s[0]+'</span>'}
 function norm(v){return v.toUpperCase().replace(/\s/g,"")}
-function add(p){L=L.filter(function(x){return x.r!==p.r});L.push(p);save();render()}
+var PPG=0;function add(p){L=L.filter(function(x){return x.r!==p.r});L.push(p);PPG=0;save();render()}
 function render(){
-L.sort(function(a,b){return nxt(a)<nxt(b)?-1:1});
+L.sort(function(a,b){return nxt(a)<nxt(b)?-1:1});PPG=fmPg.clamp(PPG,L.length);
 var c=[0,0,0];L.forEach(function(x){var n=days(nxt(x));c[n<0?2:n<=7?1:0]++});
 $("psum").innerHTML=L.length?pill(30)+" "+c[0]+" &nbsp; "+pill(3)+" "+c[1]+" &nbsp; "+pill(-1)+" "+c[2]:"";
-$("plist").innerHTML=L.length?L.map(function(x){var nd=nxt(x),n=days(nd),t=n<0?Math.abs(n)+" days overdue":n===0?"due today":n+" days left";
-return '<div class="trow"><span class="plate">'+esc(x.r)+'</span><span class="nm">'+esc(x.n||"Vehicle")+' · every '+x.w+' weeks<small>Last inspected '+fmt(x.l)+' · Next due '+fmt(nd)+' · '+t+(x.t?' · '+esc(x.t):"")+(x.h?' · '+x.h+' logged':"")+'</small></span>'+pill(n)+'<button data-g="'+esc(x.r)+'">Log inspection</button><button data-r="'+esc(x.r)+'">Remove</button></div>'}).join(""):'<p style="color:var(--muted)">No vehicles yet. Add one above or load the sample fleet.</p>'}
+$("plist").innerHTML=L.length?L.slice(PPG*5,PPG*5+5).map(function(x){var nd=nxt(x),n=days(nd),t=n<0?Math.abs(n)+" days overdue":n===0?"due today":n+" days left";
+return '<div class="trow"><span class="plate">'+esc(x.r)+'</span><span class="nm">'+esc(x.n||"Vehicle")+' · every '+x.w+' weeks<small>Last inspected '+fmt(x.l)+' · Next due '+fmt(nd)+' · '+t+(x.t?' · '+esc(x.t):"")+(x.h?' · '+x.h+' logged':"")+'</small></span>'+pill(n)+'<button data-g="'+esc(x.r)+'">Log inspection</button><button data-r="'+esc(x.r)+'">Remove</button></div>'}).join(""):'<p style="color:var(--muted)">No vehicles yet. Add one above or load the sample fleet.</p>';fmPg.mount($("plist"),L.length,PPG,function(d){PPG+=d;render()})}
 $("plist").onclick=function(e){var r=e.target.getAttribute("data-r"),g=e.target.getAttribute("data-g");
 if(r){L=L.filter(function(x){return x.r!==r})}else if(g){L.forEach(function(x){if(x.r===g){x.l=iso(new Date());x.h=(x.h||0)+1}})}else return;save();render()};
 $("pf").onsubmit=function(e){e.preventDefault();var r=norm($("pr").value),l=$("pl").value;
@@ -2852,7 +2867,7 @@ return{s:n<0?2:n<=30?1:0,t:v.goal+" · "+v.pg+"% complete · Target "+fmt(v.tg)+
 sample:[["A. Hughes",-60,{goal:"Reduce harsh braking",ar:"Safety",pg:60,tg:off(30),rv:"Line manager"}],["M. Patel",-120,{goal:"Achieve ADR certificate",ar:"Career progression",pg:20,tg:off(-10),rv:"Transport manager"}],["J. Okoye",-90,{goal:"Improve fuel economy by 5%",ar:"Efficiency and fuel",pg:100,tg:off(-5),rv:"Line manager"}],["S. Clarke",-15,{goal:"Complete customer service course",ar:"Customer service",pg:35,tg:off(120),rv:"Line manager"}]]}
 ];
 C.forEach(function(c){
-var K="fm_"+c.id,L=[],only=false,F=c.fields,el=$(c.id).querySelector(".wrap");
+var K="fm_"+c.id,L=[],only=false,PGg=0,PAGED=["brake","gate","torque","loler","tacho","v5","svc","tyre"].indexOf(c.id)>=0,F=c.fields,el=$(c.id).querySelector(".wrap");
 try{L=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){L=[]}if(!Array.isArray(L))L=[];
 function save(){try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}}
 function fid(k){return c.id+"-"+k}
@@ -2873,8 +2888,8 @@ function render(){
 var a=L.slice().sort(function(x,y){return x.d===y.d?(x.i<y.i?1:-1):(x.d<y.d?1:-1)});
 var cn=[0,0,0];a.forEach(function(x){cn[stat(x).s]++});var f=cn[2],p=cn[0];
 el.querySelector(".sum").innerHTML=a.length?pill(0)+" "+p+(c.st?" &nbsp; "+pill(1)+" "+cn[1]:"")+" &nbsp; "+pill(2)+" "+f+(c.noRate?"":' &nbsp; <b style="font-size:14px">Pass rate '+Math.round(p/a.length*100)+"%</b>")+(c.sx?" &nbsp; "+c.sx(a):""):"";
-var v=only?a.filter(function(x){return stat(x).s>0}):a;
-el.querySelector(".list").innerHTML=v.length?v.slice(0,40).map(row).join(""):'<p style="color:var(--muted)">'+(a.length?"No failed checks.":"No checks recorded yet. Add one above or load sample records.")+"</p>"}
+var v=only?a.filter(function(x){return stat(x).s>0}):a;PGg=PAGED?fmPg.clamp(PGg,v.length):0;
+el.querySelector(".list").innerHTML=v.length?(PAGED?v.slice(PGg*5,PGg*5+5):v.slice(0,40)).map(row).join(""):'<p style="color:var(--muted)">'+(a.length?"No failed checks.":"No checks recorded yet. Add one above or load sample records.")+"</p>";if(PAGED)fmPg.mount(el.querySelector(".list"),v.length,PGg,function(d){PGg+=d;render()})}
 el.querySelector("form").onsubmit=function(e){e.preventDefault();
 var er=el.querySelector(".err"),r=c.dr?$(fid("r")).value.trim():norm($(fid("r")).value),d=$(fid("d")).value,v={},bad="";
 if(c.dr?r.length<2:!/^[A-Z0-9]{2,8}$/.test(r))bad=c.dr?"Enter the driver name":"Enter a valid registration";else if(!d)bad="Choose the date";
@@ -2882,13 +2897,13 @@ F.forEach(function(f){if(bad)return;var n=$(fid(f.k));
 if(f.t==="check"){v[f.k]=n.checked;return}
 if(f.t==="number"){if(f.opt&&n.value===""){v[f.k]="";return}var x=parseFloat(n.value);if(isNaN(x)||x<0||x>(f.max||1e5))bad="Enter a valid value for "+f.l;else v[f.k]=x}else{v[f.k]=n.value.trim();if(f.t==="date"&&!f.opt&&!v[f.k])bad="Choose "+f.l}});
 if(bad){er.textContent=bad;return}
-er.textContent="";mk(r,d,v,$(fid("n")).value.trim());save();render();
+er.textContent="";mk(r,d,v,$(fid("n")).value.trim());save();PGg=0;render();
 el.querySelector("form").reset();$(fid("d")).value=off(0)};
 window["fmRl_"+c.id]=window[c.id==="eyes"?"fmEyesReload":c.id==="health"?"fmHealthReload":"fmRl_"+c.id]=function(){try{L=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){L=[]}if(!Array.isArray(L))L=[];render()};
 el.onclick=function(e){var x=e.target.getAttribute("data-x"),a=e.target.getAttribute("data-a");
 if(x){L=L.filter(function(r){return r.i!==x});save();render()}
-else if(a==="demo"){c.sample.forEach(function(s){mk(norm(s[0]),off(s[1]),s[2],s[3])});save();render()}
-else if(a==="only"){only=e.target.checked;render()}};
+else if(a==="demo"){c.sample.forEach(function(s){mk(norm(s[0]),off(s[1]),s[2],s[3])});save();PGg=0;render()}
+else if(a==="only"){only=e.target.checked;PGg=0;render()}};
 render()});
 })();
 (function(){var was=false,IDS=["eyes","health","licence","induction","pdp"];
