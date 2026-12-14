@@ -1,0 +1,80 @@
+name: Deploy live MOT lookup
+
+# Deploys worker/mot-proxy.js to Cloudflare Workers and points the site at it.
+# One-time setup: add a repository secret CLOUDFLARE_API_TOKEN (see worker/README.md).
+# The DVSA secrets (MOT_CLIENT_ID, MOT_CLIENT_SECRET, MOT_TOKEN_URL, MOT_API_KEY) are reused.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "worker/**"
+      - ".github/workflows/deploy-mot-proxy.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-mot-proxy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the secrets are set
+        id: chk
+        env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          A: ${{ secrets.MOT_CLIENT_ID }}
+          B: ${{ secrets.MOT_CLIENT_SECRET }}
+          C: ${{ secrets.MOT_TOKEN_URL }}
+          D: ${{ secrets.MOT_API_KEY }}
+        run: |
+          ok=true
+          for n in CF A B C D; do
+            if [ -z "${!n}" ]; then ok=false; fi
+          done
+          if [ -z "$CF" ]; then echo "::warning::Add the CLOUDFLARE_API_TOKEN repository secret, then run this workflow again."; fi
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy the Worker
+        if: steps.chk.outputs.ok == 'true'
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          command: deploy
+          secrets: |
+            MOT_CLIENT_ID
+            MOT_CLIENT_SECRET
+            MOT_TOKEN_URL
+            MOT_API_KEY
+        env:
+          MOT_CLIENT_ID: ${{ secrets.MOT_CLIENT_ID }}
+          MOT_CLIENT_SECRET: ${{ secrets.MOT_CLIENT_SECRET }}
+          MOT_TOKEN_URL: ${{ secrets.MOT_TOKEN_URL }}
+          MOT_API_KEY: ${{ secrets.MOT_API_KEY }}
+
+      - name: Point the site at the Worker
+        if: steps.chk.outputs.ok == 'true' && steps.deploy.outputs.deployment-url != ''
+        env:
+          URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          url = os.environ["URL"].rstrip("/")
+          s = open("index.html", encoding="utf8").read()
+          s2 = re.sub(r'var MOT_API_URL="[^"]*";', 'var MOT_API_URL="%s";' % url, s, count=1)
+          if s2 == s:
+              print("MOT_API_URL already set or not found")
+          open("index.html", "w", encoding="utf8").write(s2)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || (git commit -m "Switch on live MOT lookups" && git pull --rebase -q origin main && git push -q origin main)

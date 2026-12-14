@@ -1,5 +1,17 @@
 # Live MOT lookup (optional)
 
+## Easiest: let GitHub deploy it
+
+1. Create a free Cloudflare account (cloudflare.com).
+2. In Cloudflare: My Profile, API Tokens, Create Token, use the **Edit Cloudflare Workers** template. Copy the token.
+3. In this repository: Settings, Secrets and variables, Actions, New repository secret. Name it `CLOUDFLARE_API_TOKEN` and paste the token. If you have more than one Cloudflare account, also add `CLOUDFLARE_ACCOUNT_ID`.
+4. In Cloudflare, open Workers & Pages once so your `workers.dev` address is created.
+5. In this repository: Actions, "Deploy live MOT lookup", Run workflow.
+
+It reuses your existing DVSA secrets, deploys the Worker and writes its address into `index.html` for you. The manual steps below are only needed if you prefer to do it yourself.
+
+## Manual deploy
+
 Without this, the MOT checker only finds vehicles listed in `mot/fleet.txt`
 (refreshed nightly by the GitHub Action). Deploying this small Cloudflare Worker
 lets visitors look up **any** UK registration live, with the DVSA credentials
