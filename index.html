@@ -1676,13 +1676,13 @@ body.mkmode :is(.top,header.main,#mkview,footer) .wrap{max-width:none!important;
 @media(max-width:560px){#ved #vl{grid-template-columns:minmax(0,1fr)}#ved #vl .btn{grid-column:1;grid-row:auto;margin-top:8px;width:100%}#ved .vbar .vbtn{margin-left:0}}
 .fpg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
 .fpg:empty{display:none}
-.fpg .fpn{font-weight:700;color:var(--muted);font-size:14px;text-align:center;flex:1 1 auto}
-.fpg .fpb{font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--brand);background:var(--surface);color:var(--brand);cursor:pointer}
-.fpg .fpb:hover:not(:disabled){background:color-mix(in srgb,var(--brand) 10%,var(--surface))}
-.fpg .fpb:disabled{opacity:.45;cursor:default}
-.fpg .fpb:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fpg .fgn{font-weight:700;color:var(--muted);font-size:14px;text-align:center;flex:1 1 auto}
+.fpg .fgb{font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--brand);background:var(--surface);color:var(--brand);cursor:pointer}
+.fpg .fgb:hover:not(:disabled){background:color-mix(in srgb,var(--brand) 10%,var(--surface))}
+.fpg .fgb:disabled{opacity:.45;cursor:default}
+.fpg .fgb:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fpg+.note{margin-top:12px}
-@media(max-width:560px){.fpg{justify-content:center}.fpg .fpn{order:-1;flex-basis:100%}.fpg .fpb{flex:1}}
+@media(max-width:560px){.fpg{justify-content:center}.fpg .fgn{order:-1;flex-basis:100%}.fpg .fgb{flex:1}}
 .lsq{display:block;width:100%;max-width:440px;box-sizing:border-box;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);margin:0 0 12px}
 .lsq:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 body:is(.membermode,.fleetmode,.fmgrmode,.drvhomemode,.tmmode,.tsmode,.trainmode,.offmode,.mkmode,.dcmode,.nwnmode,.acmode,.drivermode) header.main nav.links a[href="#fleetpride-standard"]{position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23111' stop-opacity='0'/%3E%3Cstop offset='.16' stop-color='%23111' stop-opacity='.92'/%3E%3Cstop offset='.84' stop-color='%23111' stop-opacity='.92'/%3E%3Cstop offset='1' stop-color='%23111' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-linecap='round'%3E%3Cpath d='M0 39C45 42 90 33 140 36S190 40 200 33' stroke-width='5'/%3E%3Cpath d='M0 46C50 47 95 40 145 42S192 45 200 40' stroke-width='3.5' stroke-dasharray='18 3 9 2 24 4'/%3E%3C/g%3E%3C/svg%3E") center bottom/100% 100% no-repeat,linear-gradient(180deg,#fff08a,#ffd21f)!important;color:#141414!important;font-weight:800!important;padding:8px 18px 13px!important;border:2px solid #141414;box-shadow:0 6px 18px rgba(255,190,0,.5);transform:rotate(-1.5deg);transition:transform .15s,box-shadow .15s}
@@ -1703,7 +1703,7 @@ body.whymode :is(.top,header.main,#whyview,footer) .wrap{max-width:none!importan
 <div class="top"><div class="wrap"><span>📞 0300 555 0142 · Mon–Fri 8.30am–5pm</span><nav><a href="#">Help</a><a href="#">Contact</a><a href="#login">Member login</a></nav></div></div>
 <header class="main"><div class="wrap">
 <a class="logo" href="#"><i>✓</i><span>Fleetpride<small>Excellence Scheme</small></span></a><a class="nwhd" href="#members" aria-label="Northway Haulage members area"><svg viewBox="0 0 64 64" role="img" aria-label="Northway Haulage logo"><rect width="64" height="64" rx="15" fill="#0a1d3d"/><rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="#f5a13a" stroke-width="2.5"/><path d="M17 43V20l30 23V20" fill="none" stroke="#f5a13a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52h8M28 52h8M42 52h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span class="nwhw"><b>NORTHWAY</b><span>HAULAGE</span></span></a>
-<nav class="links"><a href="#why-join">Why Fleetpride</a><a href="#fleetpride-standard">The Fleetpride Standard</a><a href="#fleet-manager" id="nfl" hidden>Fleet Management</a><a href="#drivers" id="ndr" hidden>Driver Records</a><a href="#about-us">About us</a></nav>
+<nav class="links"><a href="#why-join">Why Fleetpride</a><a href="#fleetpride-standard">View The New Fleetpride Standard Here</a><a href="#fleet-manager" id="nfl" hidden>Fleet Management</a><a href="#drivers" id="ndr" hidden>Driver Records</a><a href="#about-us">About us</a></nav>
 <span style="display:flex;gap:10px;align-items:center"><a class="btn wh" href="#login"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1500"/><circle cx="16" cy="16" r="12.6" fill="none" stroke="#5b4a1f" stroke-width="1"/><circle cx="16" cy="16" r="10" fill="#ffe7b8"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#1b1500" stroke-width="1"/><g fill="#1b1500"><circle cx="22.2" cy="16" r="1.4"/><circle cx="20.4" cy="20.4" r="1.4"/><circle cx="16" cy="22.2" r="1.4"/><circle cx="11.6" cy="20.4" r="1.4"/><circle cx="9.8" cy="16" r="1.4"/><circle cx="11.6" cy="11.6" r="1.4"/><circle cx="16" cy="9.8" r="1.4"/><circle cx="20.4" cy="11.6" r="1.4"/><circle cx="16" cy="16" r="3.3"/></g><circle cx="16" cy="16" r="1.2" fill="#ffe7b8"/></svg>Log in</a><a class="btn wh" href="#signup"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1500"/><circle cx="16" cy="16" r="12.6" fill="none" stroke="#5b4a1f" stroke-width="1"/><circle cx="16" cy="16" r="10" fill="#ffe7b8"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#1b1500" stroke-width="1"/><g fill="#1b1500"><circle cx="22.2" cy="16" r="1.4"/><circle cx="20.4" cy="20.4" r="1.4"/><circle cx="16" cy="22.2" r="1.4"/><circle cx="11.6" cy="20.4" r="1.4"/><circle cx="9.8" cy="16" r="1.4"/><circle cx="11.6" cy="11.6" r="1.4"/><circle cx="16" cy="9.8" r="1.4"/><circle cx="20.4" cy="11.6" r="1.4"/><circle cx="16" cy="16" r="3.3"/></g><circle cx="16" cy="16" r="1.2" fill="#ffe7b8"/></svg>Join now</a></span></div></header>
 <div id="demobn" role="region" aria-label="Demo account"><div class="dbi">
 <a class="dbl" href="#welcome" aria-label="Open the welcome page"><svg viewBox="0 0 64 64" role="img" aria-label="Northway Haulage logo"><rect width="64" height="64" rx="15" fill="#0a1d3d"/><rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="#f5a13a" stroke-width="2.5"/><path d="M17 43V20l30 23V20" fill="none" stroke="#f5a13a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52h8M28 52h8M42 52h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><div class="dbw"><b>NORTHWAY</b><span>HAULAGE</span></div></a>
@@ -2478,7 +2478,7 @@ body.mkmode>footer{margin-top:auto}
 </div></div></div>
 <script>
 window.fmPg={clamp:function(p,n){var m=Math.max(1,Math.ceil(n/5));return Math.min(Math.max(p,0),m-1)},
-html:function(n,p){if(n<=5)return"";var m=Math.ceil(n/5),a=p*5+1,b=Math.min(n,p*5+5);return'<button type="button" class="fpb" data-fpg="-1"'+(p<=0?" disabled":"")+'>\u2190 Previous 5</button><span class="fpn">Showing '+a+"\u2013"+b+" of "+n+" \u00b7 Page "+(p+1)+" of "+m+'</span><button type="button" class="fpb" data-fpg="1"'+(p>=m-1?" disabled":"")+'>Next 5 \u2192</button>'},
+html:function(n,p){if(n<=5)return"";var m=Math.ceil(n/5),a=p*5+1,b=Math.min(n,p*5+5);return'<button type="button" class="fgb" data-fpg="-1"'+(p<=0?" disabled":"")+'>\u2190 Previous 5</button><span class="fgn">Showing '+a+"\u2013"+b+" of "+n+" \u00b7 Page "+(p+1)+" of "+m+'</span><button type="button" class="fgb" data-fpg="1"'+(p>=m-1?" disabled":"")+'>Next 5 \u2192</button>'},
 mount:function(list,n,p,go){var el=list.nextElementSibling;if(!el||!el.classList.contains("fpg")){el=document.createElement("div");el.className="fpg";list.parentNode.insertBefore(el,list.nextSibling);el.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-fpg]");if(b&&!b.disabled&&el._go)el._go(+b.getAttribute("data-fpg"))})}el._go=go;el.innerHTML=this.html(n,p)}};
 </script>
 <script>
@@ -4391,6 +4391,63 @@ html body header.main nav.links a.fpw-pre[href="#fleetpride-standard"]::before,h
 html body header.main nav.links a.fpw-in[href="#fleetpride-standard"]{animation:fpwin .75s cubic-bezier(.2,.8,.2,1) both}
 @keyframes fpwin{from{clip-path:inset(-8px 100% -8px 0)}to{clip-path:inset(-8px -12px -8px -12px)}}
 @media(prefers-reduced-motion:reduce){.fpfx{display:none}}
+/* phone contrast fixes: darker accent text, darker badge fills, brighter text on dark banners */
+@media(max-width:760px){
+#why .more,.cl .more{color:color-mix(in srgb,var(--c) 52%,#0c1a17)!important}
+#lvview .lvk em,#lvview .lvc .bd i{color:color-mix(in srgb,var(--lc) 52%,#0c1a17)!important}
+#lvview .lvk b.n,#lvview .lvc .bd{background:color-mix(in srgb,var(--lc) 58%,#0c1a17)!important}
+#whyview .wyd b{color:color-mix(in srgb,var(--c) 52%,#0c1a17)!important}
+#whyview .wyrow .n{background:color-mix(in srgb,var(--c) 58%,#0c1a17)!important}
+#fpsview .reql .aim b{color:color-mix(in srgb,var(--c) 50%,#0c1a17)!important;filter:none!important}
+#fpsview .fpn,#fpsview .fsn,#fpsview .rc{background:color-mix(in srgb,var(--c) 58%,#0c1a17)!important}
+#fpsview .fpr a.on span{background:color-mix(in srgb,var(--c) 58%,#0c1a17)!important}
+.libd .lx{background:color-mix(in srgb,var(--c) 58%,#0c1a17)!important}
+#offview .ofh strong{color:color-mix(in srgb,var(--oc) 50%,#0c1a17)!important}
+#offview .ofi{background:color-mix(in srgb,var(--oc) 58%,#0c1a17)!important}
+.isob,.isob i{color:color-mix(in srgb,var(--c) 55%,#0c1a17)!important}
+.nwnt{color:color-mix(in srgb,var(--c,#15386b) 55%,#0c1a17)!important}
+#fl .nww span{color:#a35b00!important}
+.nwhw span,.nwtm .nwhw span{color:#ffd27a!important}
+#demobn .dbw span,#demobn .dbt h2 a i,#demobn .dbc em{color:#ffc46b!important}
+#offview .ofsh{color:#a85d00!important}
+.logo i,#welcome .wclogo i{background:linear-gradient(135deg,#126b5b,#1f8a78)!important}
+#welcome .wceye,#welcome .wcdl dt,#welcome .wcdh .wceye{color:#ffd98a!important}
+#welcome .wcc{color:#e6f6f1!important}
+#welcome .wcs{color:#e1f2ed!important}
+#welcome .wcp,#welcome .wcdp{color:#f4fcf9!important}
+#lvview .lvh p,#lvview .lvcta p,#regview .rgs p,#regview .rgs li{color:#f6fdfb!important}
+#regview .rgs a{color:#ffeac2!important}
+.mb .lead{color:#fff!important}
+#driverview .fmenu a.on{background:color-mix(in srgb,var(--brand) 82%,#06201b)!important;color:#fff!important}
+.pad .ph,#oh-ph,span.ph{color:#56625d!important}
+}
+/* phone contrast fixes, second pass */
+@media(max-width:760px){
+.pill[style*="#b9770e" i]{color:#7d4f00!important}
+.pill[style*="#1e8449" i]{color:#116033!important}
+.pill[style*="#6f6a78" i]{color:#504b59!important}
+.pill[style*="#c0392b" i]{color:#9c2518!important}
+.mstat div{color:#3c4845!important}
+.hgvs small,.drvs small{color:#f0faf7!important}
+.maccb small{color:#effaf6!important}
+.ty{box-shadow:inset 0 0 0 99px rgba(0,0,0,.24)!important}
+.nwhw span,.nwtm .nwhw span{color:#ffe6ac!important}
+#welcome .wceye,#welcome .wcdl dt,#welcome .wcdh .wceye{color:#fff0c9!important}
+#regview .rgs a{color:#fff4dc!important}
+.logo i,#welcome .wclogo i{background:linear-gradient(135deg,#0e5d4f,#17715f)!important}
+.libd .lb .btn,.libd .btn{background:color-mix(in srgb,var(--brand) 84%,#06201b)!important;color:#fff!important}
+}
+/* phone contrast fixes, third pass */
+@media(max-width:760px){
+.maccb{box-shadow:inset 0 0 0 999px rgba(0,0,0,.16)!important}
+.nwhr i,.nwne,p.nwne{color:#ffd48f!important}
+.tsc h3,h3.mlh2{color:#9f3d14!important}
+.fpsh p,.hgvh p,.drvh p,.tmh p,.on>.wrap>p.lead{color:#f2fbf8!important}
+th small{color:#4a4553!important}
+body.mkmode td strong,body.mkmode td a{color:#14695a!important}
+header.main nav.links a.on{background:color-mix(in srgb,var(--brand) 82%,#06201b)!important;color:#fff!important}
+.nwtm .nwhw span,.nwhw span{color:#fff1cc!important}
+}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
