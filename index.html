@@ -4889,6 +4889,28 @@ html body.fpsmode header.main nav.links{display:none!important}
 .mdvg .chr .plate{font-size:11px;letter-spacing:1px;padding:3px 5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}
 .mdvg .chr em{font-size:12px}
 @media(max-width:1100px){.mdvg{grid-template-columns:1fr}}
+
+/* contractor detail */
+.dcv .clnk{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.dcv .csub{display:block!important;margin-top:2px}.dcv .cst{color:#c98a00;font-style:normal}
+.dcv .cdec{margin:0 0 8px}.dcv .cdech{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 6px}.dcv .cdech h2{margin:0 auto 0 0;font-size:22px;color:var(--ink)!important}
+.dcv .cdecp{margin:6px 0 12px;color:var(--muted);line-height:1.5}.dcv .cdecf{display:flex;gap:10px;flex-wrap:wrap}.dcv .cdecf input{flex:1 1 260px;min-width:0;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--surface);color:inherit}
+.dcv .cmsg{margin:10px 0 0;min-height:1.2em;font-weight:700;color:var(--brand)}.dcv .cmsg.bad{color:#b3261e}
+.dcv .cdh{margin:34px 0 6px;font-size:clamp(22px,3vw,28px);color:var(--ink)!important}.dcv .cdp{margin:0 0 14px;color:var(--muted)}
+.dcv .cdocs{display:grid;gap:10px}
+.dcv .cdoc{display:grid;grid-template-columns:minmax(0,1.3fr) auto auto;gap:10px 16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.dcv .cdn b{display:block}.dcv .cdn small{display:block;color:var(--muted);overflow-wrap:anywhere}.dcv .cdn .cwhy{color:#8a1c14}
+.dcv .cex{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}.dcv .cex input{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:5px 8px;background:var(--surface);color:inherit}
+.dcv .cda{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.dcv .cdr{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.dcv .cdr[hidden]{display:none!important}.dcv .cdr input{flex:1 1 240px;min-width:0;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--surface);color:inherit}
+.dcv .crvf{margin:0 0 16px}.dcv .crow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;font-weight:700}
+.dcv .cstars{display:flex;gap:2px}.dcv .cstars button{background:none;border:0;font-size:34px;line-height:1;color:#c98a00;cursor:pointer;padding:0 3px}.dcv .cstars button:focus-visible{outline:3px solid var(--brand);border-radius:6px}
+.dcv .crow2{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:12px;margin:0 0 6px}
+.dcv .crvf label{display:block;font-weight:700;font-size:14px;margin:0 0 4px}.dcv .crvf input,.dcv .crvf textarea{width:100%;box-sizing:border-box;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--surface);color:inherit}
+.dcv .crvf .err{color:#b3261e;font-weight:700;min-height:1.2em;margin:8px 0}
+.dcv .crvs{display:grid;gap:10px}.dcv .crv{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.dcv .crv p{margin:8px 0 0;line-height:1.5}
+.dcv .crvh{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.dcv .crvh small{color:var(--muted);margin-right:auto}.dcv .cst.big{font-size:20px;letter-spacing:2px}.dcv .crvh .btn2{padding:4px 10px;font-size:13px}
+@media(max-width:760px){.dcv .cdoc{grid-template-columns:minmax(0,1fr) auto}.dcv .cex{grid-column:1/-1}.dcv .crow2{grid-template-columns:1fr}.dcv .dcst{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -4936,7 +4958,7 @@ function wr(pg,a){try{localStorage.setItem(key(pg),JSON.stringify(a));return tru
 function seed(pg){var fl=key(pg)+"_seed";try{if(localStorage.getItem(fl))return}catch(e){return}
 if(rd(pg)&&rd(pg).length){try{localStorage.setItem(fl,"1")}catch(e){}return}
 var C=PAGES[pg],a=C.seed.map(function(s,i){return{id:"s"+i,title:s[0],cat:s[1],ref:s[2],who:s[3],d1:off(s[4]),d2:off(s[5]),notes:s[6],sample:1}});wr(pg,a);try{localStorage.setItem(fl,"1")}catch(e){}}
-function status(C,r){var n=days(r.d2);if(n===null)return["na",C.st[3]];if(n<0)return["bad",C.st[2]];if(n<=60)return["soon",C.st[1]];return["ok",C.st[0]]}
+function status(C,r){if(C.kind==="contractor"&&r.decision&&r.decision.s==="declined")return["bad","Declined"];var n=days(r.d2);if(n===null)return["na",C.st[3]];if(n<0)return["bad",C.st[2]];if(n<=60)return["soon",C.st[1]];return["ok",C.st[0]]}
 function saveBlob(name,blob,say){var d=window.__dcdl;function fb(){try{var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);say("Downloaded "+name)}catch(e){say("Downloads are not available in this view.")}}
 if(d)d.save({filename:name,data:blob}).then(function(){say("Downloaded "+name)}).catch(function(e){if(!(e&&e.code==="declined"))say("Could not save the file.")});else fb()}
 if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)window.__dcdl=d}).catch(function(){});
@@ -4951,7 +4973,7 @@ function fill(pg){var C=PAGES[pg],v=views[pg],a=rd(pg)||[],q=(v.querySelector(".
 a.forEach(function(r){var s=status(C,r)[0];if(s==="ok")cnt[1]++;else if(s==="soon")cnt[2]++;else if(s==="bad")cnt[3]++});
 v.querySelector(".dcst").innerHTML=cnt.map(function(n,i){return'<div><b>'+n+'</b><span>'+esc(C.stats[i])+'</span></div>'}).join("");
 var rows=a.filter(function(r){return(!cf||r.cat===cf)&&(!q||(r.title+" "+r.ref+" "+r.who+" "+r.cat).toLowerCase().indexOf(q)>-1)}).sort(function(x,y){return(x.d2||"9").localeCompare(y.d2||"9")});
-v.querySelector("tbody").innerHTML=rows.length?rows.map(function(r){var s=status(C,r);return'<tr data-id="'+esc(r.id)+'"><td class="n"><b>'+esc(r.title)+(r.sample?'<span class="tagx">Example</span>':'')+'</b>'+(r.file?'<small>File attached</small>':'')+'</td><td>'+esc(r.cat)+'</td><td>'+esc(r.ref||"–")+'</td><td>'+esc(r.who||"–")+'</td><td>'+fd(r.d1)+'</td><td>'+fd(r.d2)+'</td><td><span class="pill '+s[0]+'">'+esc(s[1])+'</span></td><td class="dca"><button type="button" class="btn2 vw">View</button><button type="button" class="btn2 dl"'+(r.file?'':' disabled title="No file attached"')+'>Download</button><button type="button" class="btn2 dng rm">Remove</button></td></tr>'}).join(""):'<tr><td colspan="8" class="dcempty">No records match. Use the button above to add one.</td></tr>'}
+v.querySelector("tbody").innerHTML=rows.length?rows.map(function(r){var s=status(C,r);return'<tr data-id="'+esc(r.id)+'"><td class="n"><b>'+ttl(C,r)+(r.sample?'<span class="tagx">Example</span>':'')+'</b>'+(r.file?'<small>File attached</small>':'')+conSub(C,r)+'</td><td>'+esc(r.cat)+'</td><td>'+esc(r.ref||"–")+'</td><td>'+esc(r.who||"–")+'</td><td>'+fd(r.d1)+'</td><td>'+fd(r.d2)+'</td><td><span class="pill '+s[0]+'">'+esc(s[1])+'</span></td><td class="dca"><button type="button" class="btn2 vw">View</button><button type="button" class="btn2 dl"'+(r.file?'':' disabled title="No file attached"')+'>Download</button><button type="button" class="btn2 dng rm">Remove</button></td></tr>'}).join(""):'<tr><td colspan="8" class="dcempty">No records match. Use the button above to add one.</td></tr>'}
 function wire(pg,v){var C=PAGES[pg],f=v.querySelector("form"),err=v.querySelector(".err"),ov=v.querySelector(".dcov"),md=v.querySelector(".dcmd");
 function say(m){err.textContent="";var n=v.querySelector(".dcnote");if(m)n.textContent=m}
 v.querySelector(".q").addEventListener("input",function(){fill(pg)});v.querySelector(".cf").addEventListener("change",function(){fill(pg)});
@@ -4972,16 +4994,87 @@ var a=(rd(pg)||[]).filter(function(x){return x.id!==r.id});wr(pg,a);fill(pg);say
 md.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.classList.contains("mcl"))ov.classList.remove("on");else if(b.classList.contains("mdl")){var r=find(b.getAttribute("data-id"));if(r&&r.file)saveBlob(r.file.name,dataBlob(r.file.data),say)}});
 ov.addEventListener("click",function(e){if(e.target===ov)ov.classList.remove("on")});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")ov.classList.remove("on")})}
-window.fmDvsa=function(){seed("dvsa");return rd("dvsa")||[]};
+var DOCS=["Insurance","Credit Check","References","Quotes","RAMS","Policies & Procedures","Terms and Conditions"];
+function jget(k,d){try{var o=JSON.parse(localStorage.getItem(k)||"null");return o&&typeof o==="object"?o:d}catch(e){return d}}
+function jset(k,o){try{localStorage.setItem(k,JSON.stringify(o));return true}catch(e){return false}}
+function kd(){return key("condocs")}function kr(){return key("conrev")}
+function seedCon(){var fl=key("conx")+"_seed";try{if(localStorage.getItem(fl))return}catch(e){return}
+var d=jget(kd(),{}),rv=jget(kr(),{}),ST=["approved","approved","approved","approved","approved","pending","pending",null,"declined"],
+RV=[[5,"Quick turnaround and a fair price. Paperwork always arrives on time.","Transport manager"],[4,"Good work. Communication could be better when parts are delayed.","Fleet manager"],[3,"Work was fine but two vehicles came back later than agreed.","Workshop supervisor"],[5,"Excellent. We use them for every job.","Fleet manager"],[4,"Reliable and professional.","Transport manager"]];
+PAGES.con.seed.forEach(function(x,i){var id="s"+i,o={};
+DOCS.forEach(function(n,j){var st=ST[(i*3+j)%9];if(!st)return;var e={s:st,sample:1,by:"Fleet manager",at:st==="pending"?"":off(-30-j*5)};if(st==="declined")e.note="Out of date. Request a current copy.";if(n==="Insurance"&&st!=="declined")e.exp=off(i%5===2?20:120+i*15);o[n]=e});d[id]=o;
+if(i%4!==3){var L=[],c=(i%3)+1;for(var k=0;k<c;k++){var q=RV[(i+k)%5];L.push({id:"r"+i+"_"+k,stars:q[0],text:q[1],by:q[2],at:off(-20-k*35),sample:1})}rv[id]=L}});
+jset(kd(),d);jset(kr(),rv);
+var a=rd("con");if(a){a.forEach(function(r){var m=/^s(\d+)$/.exec(r.id||"");if(r.sample&&m&&+m[1]!==9&&!r.decision)r.decision={s:"approved",note:"Approved after document checks.",by:"Fleet manager",at:off(-60)}});wr("con",a)}
+try{localStorage.setItem(fl,"1")}catch(e){}}
+function stars(n){var s="";for(var i=1;i<=5;i++)s+=i<=Math.round(n)?"★":"☆";return s}
+function avgOf(L){if(!L||!L.length)return 0;return L.reduce(function(t,x){return t+x.stars},0)/L.length}
+function dstat(e){if(!e)return["na","Not provided"];if(e.exp&&days(e.exp)<0)return["bad","Expired"];if(e.s==="approved")return e.exp&&days(e.exp)<=60?["soon","Expires soon"]:["ok","Approved"];if(e.s==="declined")return["bad","Declined"];return["soon","Awaiting review"]}
+function ttl(C,r){return C.kind==="contractor"?'<a class="clnk" href="#contractor-'+esc(r.id)+'">'+esc(r.title)+'</a>':esc(r.title)}
+function conSub(C,r){if(C.kind!=="contractor")return"";var o=(jget(kd(),{})[r.id])||{},ok=0;DOCS.forEach(function(n){if(o[n]&&o[n].s==="approved")ok++});var L=(jget(kr(),{})[r.id])||[];
+return'<small class="csub">'+ok+' of '+DOCS.length+' documents approved &middot; '+(L.length?'<span class="cst" aria-label="Rated '+avgOf(L).toFixed(1)+' out of 5">★</span> '+avgOf(L).toFixed(1)+' ('+L.length+')':'No reviews yet')+'</small>'}
+function buildDet(){var v=document.createElement("div");v.className="dcv";v.id="dc_cdet";v.innerHTML='<div class="wrap" style="max-width:1100px;padding-top:36px;padding-bottom:64px"></div>';foot.parentNode.insertBefore(v,foot);views.cdet=v;v._st=0;
+v.addEventListener("click",detClick);v.addEventListener("change",detChange);v.addEventListener("submit",detSubmit);return v}
+function curC(){var v=views.cdet,id=v&&v.getAttribute("data-id");return(rd("con")||[]).filter(function(r){return r.id===id})[0]}
+function detMsg(t,bad){var e=views.cdet.querySelector(".cmsg");if(e){e.textContent=t||"";e.className="cmsg"+(bad?" bad":"")}}
+function saveDocs(id,o){var d=jget(kd(),{});d[id]=o;if(!jset(kd(),d)){detMsg("There is not enough browser storage for that file. Use a smaller file.",1);return false}return true}
+function renderDet(id){var v=views.cdet||buildDet(),w=v.querySelector(".wrap"),y=window.scrollY;v.setAttribute("data-id",id);var r=curC();
+if(!r){w.innerHTML='<a href="#fleet-contractors" class="more" style="margin:0 0 20px">&larr; Back to Contractor Approval</a><div class="card mc"><h2>Contractor not found</h2><p>This contractor is not in your list in this browser. Go back to the list and choose one.</p></div>';return}
+var C=PAGES.con,o=(jget(kd(),{})[id])||{},L=(jget(kr(),{})[id])||[],dc=r.decision,ok=0,aw=0,dcl=0;
+DOCS.forEach(function(n){var e=o[n];if(!e)return;var s=dstat(e)[1];if(e.s==="approved"&&s!=="Expired")ok++;else if(e.s==="pending")aw++;else if(e.s==="declined")dcl++});
+var st=status(C,r),dp=dc?(dc.s==="approved"?["ok","Decision: approved"]:["bad","Decision: declined"]):["na","Awaiting decision"],m=getM()||{};
+var h='<a href="#fleet-contractors" class="more" style="margin:0 0 20px">&larr; Back to Contractor Approval</a>'+
+'<div class="dchd"><small>'+esc(r.cat)+'</small><h1>'+esc(r.title)+'</h1><p>'+esc(C.ref)+': '+esc(r.ref||"–")+' &middot; '+esc(C.who)+': '+esc(r.who||"–")+' &middot; '+esc(C.d1)+': '+fd(r.d1)+' &middot; '+esc(C.d2)+': '+fd(r.d2)+'</p></div>'+
+'<div class="dcst"><div><b>'+ok+' of '+DOCS.length+'</b><span>Documents approved</span></div><div><b>'+aw+'</b><span>Awaiting review</span></div><div><b>'+dcl+'</b><span>Declined</span></div><div><b>'+(L.length?avgOf(L).toFixed(1)+' <i class="cst">★</i>':"None")+'</b><span>'+(L.length?L.length+' review'+(L.length===1?"":"s"):"No reviews yet")+'</span></div></div>'+
+'<div class="card mc cdec"><div class="cdech"><h2>Approval decision</h2><span class="pill '+dp[0]+'">'+dp[1]+'</span><span class="pill '+st[0]+'">'+esc(st[1])+'</span><button type="button" class="btn2" data-a="copy">Copy link</button></div>'+
+(dc?'<p class="cdecp">'+(dc.s==="approved"?"Approved":"Declined")+' by '+esc(dc.by||"a member")+' on '+fd(dc.at)+'.'+(dc.note?' '+esc(dc.note):'')+'</p><button type="button" class="btn2" data-a="reopen">Change decision</button>':
+'<p class="cdecp">Review the documents below, then approve or decline this contractor. Approving sets the approval date to today and the re-approval date to 12 months if they are empty.</p><div class="cdecf"><input class="cdnote" maxlength="200" placeholder="Reason or note (needed to decline)" aria-label="Decision note"><button type="button" class="btn2 pri" data-a="dap">Approve contractor</button><button type="button" class="btn2 dng" data-a="ddc">Decline contractor</button></div>')+'<p class="cmsg" role="status"></p></div>'+
+'<h2 class="cdh">Documents</h2><p class="cdp">Upload each document, then approve or decline it. Files can be PDF, Word, Excel or images up to 1 MB.</p><div class="cdocs">'+
+DOCS.map(function(n,i){var e=o[n],s=dstat(e);return'<div class="cdoc" data-i="'+i+'"><div class="cdn"><b>'+esc(n)+'</b><small>'+(e&&e.file?esc(e.file.name):(e&&e.sample?"Example record, no file":"No file uploaded"))+(e&&e.at?' &middot; '+(e.s==="declined"?"Declined":"Approved")+' '+fd(e.at):'')+'</small>'+(e&&e.note&&e.s==="declined"?'<small class="cwhy">Reason: '+esc(e.note)+'</small>':'')+'</div><span class="pill '+s[0]+'">'+s[1]+'</span>'+
+'<label class="cex">Expires<input type="date" class="cdx" value="'+esc(e&&e.exp||"")+'"></label><div class="cda"><button type="button" class="btn2" data-a="up">'+(e&&e.file?"Replace":"Upload")+'</button><input type="file" class="cdf" hidden accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx"><button type="button" class="btn2" data-a="dl"'+(e&&e.file?'':' disabled')+'>Download</button><button type="button" class="btn2 pri" data-a="ap"'+(e?'':' disabled')+'>Approve</button><button type="button" class="btn2 dng" data-a="dc"'+(e?'':' disabled')+'>Decline</button>'+(e&&e.file?'<button type="button" class="btn2 dng" data-a="rmf">Remove file</button>':'')+'</div>'+
+'<div class="cdr" hidden><input class="cdrn" maxlength="160" placeholder="Why is it declined?" aria-label="Reason for declining '+esc(n)+'"><button type="button" class="btn2 dng" data-a="dcok">Confirm decline</button></div></div>'}).join("")+'</div>'+
+'<h2 class="cdh">Reviews and rating</h2><p class="cdp">Rate this contractor out of 5 stars and leave a comment for other managers in your team.</p>'+
+'<form class="card mc crvf" novalidate><div class="crow"><span id="crl">Your rating</span><div class="cstars" role="radiogroup" aria-labelledby="crl">'+[1,2,3,4,5].map(function(n){return'<button type="button" role="radio" aria-checked="false" aria-label="'+n+' star'+(n===1?"":"s")+'" data-star="'+n+'">☆</button>'}).join("")+'</div></div><div class="crow2"><div><label for="crn">Your name</label><input id="crn" class="crn" maxlength="60" value="'+esc(m.name||"")+'"></div><div class="crc"><label for="crt">Comment</label><textarea id="crt" class="crt" rows="3" maxlength="500" placeholder="How was the quality, price, timekeeping and communication?"></textarea></div></div><p class="err" role="alert"></p><button type="submit" class="btn2 pri">Post review</button></form>'+
+'<div class="crvs">'+(L.length?L.slice().sort(function(a,b){return String(b.at).localeCompare(String(a.at))}).map(function(x){return'<div class="crv"><div class="crvh"><span class="cst big" aria-label="'+x.stars+' out of 5 stars">'+stars(x.stars)+'</span><b>'+esc(x.by||"Member")+'</b><small>'+fd(x.at)+(x.sample?' &middot; Example':'')+'</small><button type="button" class="btn2 dng" data-a="rvd" data-id="'+esc(x.id)+'">Delete</button></div>'+(x.text?'<p>'+esc(x.text)+'</p>':'')+'</div>'}).join(""):'<p class="dcempty">No reviews yet. Be the first to rate this contractor.</p>')+'</div>';
+w.innerHTML=h;v._st=0;window.scrollTo(0,y)}
+function arm(b,t){if(!b.classList.contains("arm")){b.classList.add("arm");var o=b.textContent;b.textContent=t;setTimeout(function(){if(b.isConnected){b.classList.remove("arm");b.textContent=o}},4000);return false}return true}
+function detClick(e){var v=views.cdet,b=e.target.closest("button");if(!b||b.disabled)return;var r=curC();if(!r)return;var id=r.id,a=b.getAttribute("data-a"),row=b.closest(".cdoc"),n=row?DOCS[+row.getAttribute("data-i")]:null,m=getM()||{},by=String(m.name||"A member");
+if(b.hasAttribute("data-star")){var s=+b.getAttribute("data-star");v._st=s;Array.prototype.forEach.call(v.querySelectorAll(".cstars button"),function(x,i){x.textContent=i<s?"★":"☆";x.setAttribute("aria-checked",i+1===s?"true":"false")});return}
+if(a==="copy"){var u=location.href;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(function(){detMsg("Link copied.")}).catch(function(){detMsg("Copy the address from your browser bar: "+u)});else detMsg("Copy the address from your browser bar: "+u);return}
+if(a==="dap"||a==="ddc"){var note=v.querySelector(".cdnote").value.trim();if(a==="ddc"&&!note){detMsg("Enter a reason before declining.",1);return}
+var L=rd("con")||[];L.forEach(function(x){if(x.id===id){x.decision={s:a==="dap"?"approved":"declined",note:note,by:by,at:off(0)};if(a==="dap"){if(!x.d1)x.d1=off(0);if(!x.d2)x.d2=off(365)}}});wr("con",L);renderDet(id);return}
+if(a==="reopen"){var L2=rd("con")||[];L2.forEach(function(x){if(x.id===id)delete x.decision});wr("con",L2);renderDet(id);return}
+if(a==="rvd"){if(!arm(b,"Click again to delete"))return;var rv=jget(kr(),{});rv[id]=(rv[id]||[]).filter(function(x){return x.id!==b.getAttribute("data-id")});jset(kr(),rv);renderDet(id);return}
+if(!row)return;var all=jget(kd(),{}),o=all[id]||{},d=o[n];
+if(a==="up"){row.querySelector(".cdf").click();return}
+if(a==="dl"){if(d&&d.file)saveBlob(d.file.name,dataBlob(d.file.data),function(t){detMsg(t)});return}
+if(a==="ap"){if(!d)return;if(!d.file&&!d.sample){detMsg("Upload a file for "+n+" before approving it.",1);return}d.s="approved";d.by=by;d.at=off(0);delete d.note;o[n]=d;if(saveDocs(id,o))renderDet(id);return}
+if(a==="dc"){var rr=row.querySelector(".cdr");rr.hidden=!rr.hidden;if(!rr.hidden)rr.querySelector("input").focus();return}
+if(a==="dcok"){var t=row.querySelector(".cdrn").value.trim();if(!t){detMsg("Enter a reason before declining.",1);return}d.s="declined";d.by=by;d.at=off(0);d.note=t;o[n]=d;if(saveDocs(id,o))renderDet(id);return}
+if(a==="rmf"){if(!arm(b,"Click again to remove"))return;delete d.file;if(d.s==="approved"&&!d.sample)d.s="pending";o[n]=d;if(saveDocs(id,o))renderDet(id)}}
+function detChange(e){var r=curC();if(!r)return;var t=e.target,row=t.closest(".cdoc");if(!row)return;var n=DOCS[+row.getAttribute("data-i")],o=(jget(kd(),{})[r.id])||{};
+if(t.classList.contains("cdx")){var d=o[n]||{s:"pending",by:"",at:""};d.exp=t.value;o[n]=d;if(saveDocs(r.id,o))renderDet(r.id);return}
+if(t.classList.contains("cdf")){var f=t.files[0];if(!f)return;if(f.size>1048576){detMsg("That file is over 1 MB. Choose a smaller file.",1);t.value="";return}
+var rd2=new FileReader();rd2.onload=function(){var d=o[n]||{};d.file={name:f.name,data:rd2.result};d.s="pending";d.by="";d.at="";delete d.note;delete d.sample;o[n]=d;if(saveDocs(r.id,o)){renderDet(r.id);detMsg("Uploaded "+f.name+". It is now awaiting review.")}};rd2.onerror=function(){detMsg("Could not read that file.",1)};rd2.readAsDataURL(f)}}
+function detSubmit(e){e.preventDefault();var r=curC();if(!r)return;var v=views.cdet,f=e.target,err=f.querySelector(".err");
+if(!v._st){err.textContent="Choose a star rating first.";return}
+var rv=jget(kr(),{}),L=rv[r.id]||[];L.push({id:"u"+Date.now(),stars:v._st,text:f.querySelector(".crt").value.trim(),by:f.querySelector(".crn").value.trim()||"A member",at:off(0)});rv[r.id]=L;
+if(!jset(kr(),rv)){err.textContent="Could not save the review in this browser.";return}renderDet(r.id)}
+var DVX=[["Operator compliance risk score","Operator Compliance Reports","OCRS-2026-Q3","Operator licence OK1234567",-110,25,"Green. Review before the next quarterly score."],["Operator compliance risk score","Operator Compliance Reports","OCRS-2026-Q1","Operator licence OK1234567",-290,-110,"Green. Superseded."],["Operator licence compliance summary","Operator Compliance Reports","OLC-2026-09","Operator licence OK1234567",-40,140,"No outstanding actions."],["Traffic commissioner annual review","Operator Compliance Reports","TCR-2026-02","Operator licence OK1234567",-165,200,"No concerns raised."],
+["MOT history, trailers","Test History Reports","MOT-HIST-TR26","All 12 trailers",-25,150,"Pass rate 96%."],["First time pass rate report","Test History Reports","FTP-2026-10","All 24 vehicles",-50,20,"Pass rate improved by 3 points."],["Prior year test history","Test History Reports","ATH-2025-07","All 24 vehicles",-400,-35,"Archive copy. Replace with the latest report."],["Brake test history","Test History Reports","BTH-2026-08","All 24 vehicles",-60,90,"No brake performance failures."],["Advisory trends report","Test History Reports","ADV-2026-09","All 24 vehicles",-75,45,"Tyre wear is the most common advisory."],
+["Roadside encounter report","Vehicle Encounter Reports","VER-4502210","BD70 XFH",-15,120,"Clear. No action needed."],["Roadside encounter report","Vehicle Encounter Reports","VER-4488031","MH22 VWC",-90,30,"Load security advice given."],["Roadside encounter report","Vehicle Encounter Reports","VER-4361745","KM71 FLT",-200,-15,"Delay in recording the corrective action."],["Roadside encounter report","Vehicle Encounter Reports","VER-4510098","PL69 NHT",-10,200,"Clear."],["Weighbridge check report","Vehicle Encounter Reports","WBR-2026-11","RX22 TRK",-30,75,"Weight within limit."]];
+function topDvsa(){var fl=key("dvsa")+"_x1";try{if(localStorage.getItem(fl))return}catch(e){return}var a=rd("dvsa")||[];DVX.forEach(function(s,i){a.push({id:"x"+i,title:s[0],cat:s[1],ref:s[2],who:s[3],d1:off(s[4]),d2:off(s[5]),notes:s[6],sample:1})});wr("dvsa",a);try{localStorage.setItem(fl,"1")}catch(e){}}
+function seedDvsa(){seed("dvsa");topDvsa()}
+window.fmDvsa=function(){seedDvsa();return rd("dvsa")||[]};
 function mountDvsa(host){var d=build("dvsa"),C=PAGES.dvsa,w=d.querySelector(".wrap"),a=w.querySelector("a.more"),hd=w.querySelector(".dchd");a.remove();hd.remove();w.style.padding="0";w.style.maxWidth="none";
 var h=document.createElement("div");h.className="dvh";h.innerHTML='<h2>DVSA Reports</h2><p>Keep the reports the DVSA holds on your operation: your operator compliance score, the test history of your vehicles and the encounters your vehicles have had at the roadside. Choose a sub category, then add the report and attach the file.</p><div class="dctabs" role="tablist"></div>';
 var tabs=h.querySelector(".dctabs"),cf=d.querySelector(".cf"),fc=d.querySelector(".f-c");
 ["All DVSA reports"].concat(C.cats).forEach(function(n,i){var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.textContent=n;b.setAttribute("aria-selected",i?"false":"true");b.onclick=function(){cf.value=i?n:"";if(i)fc.value=n;Array.prototype.forEach.call(tabs.children,function(x){x.setAttribute("aria-selected",x===b?"true":"false")});fill("dvsa")};tabs.appendChild(b)});
 w.insertBefore(h,w.querySelector(".dcst"));cf.style.display="none";
 d.className="dcv dcsub on";host.querySelector(".wrap").appendChild(d)}
-function route(){var h=location.hash.slice(1),pg=h===PAGES.pol.hash?"pol":h===PAGES.cert.hash?"cert":h===PAGES.aud.hash?"aud":h===PAGES.con.hash?"con":null;
+function route(){var h=location.hash.slice(1),pg=h===PAGES.pol.hash?"pol":h===PAGES.cert.hash?"cert":h===PAGES.aud.hash?"aud":h===PAGES.con.hash?"con":(h.indexOf("contractor-")===0?"cdet":null),cid=h.indexOf("contractor-")===0?h.slice(11):"";
 if(pg){var m=getM();if(!m){window.fmNext=h;location.hash="login";return}
-var v=views[pg]||build(pg);if(pg==="aud"&&!views.dvsa)mountDvsa(v);if(was!==pg){seed(pg);fill(pg);if(pg==="aud"){seed("dvsa");fill("dvsa")}window.scrollTo(0,0)}
+var v=views[pg]||(pg==="cdet"?buildDet():build(pg));if(pg==="aud"&&!views.dvsa)mountDvsa(v);if(pg==="cdet"){seed("con");seedCon();renderDet(cid);window.scrollTo(0,0)}else if(was!==pg){seed(pg);if(pg==="con")seedCon();fill(pg);if(pg==="aud"){seedDvsa();fill("dvsa")}window.scrollTo(0,0)}
 Object.keys(views).forEach(function(k){if(k!=="dvsa")views[k].classList.toggle("on",k===pg)});document.body.classList.add("dcmode")}
 else{document.body.classList.remove("dcmode");Object.keys(views).forEach(function(k){if(k!=="dvsa")views[k].classList.remove("on")})}
 was=pg}
