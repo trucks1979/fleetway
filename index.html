@@ -3736,7 +3736,7 @@ else if(!items.length)h+='<p style="margin:0;color:var(--muted)">Nothing needs a
 else h+=items.slice(0,6).map(function(x){return'<a class="mitem" href="'+x.h+'"><span><b>'+esc(x.t)+'</b> · '+esc(x.r)+'<small>'+when(x.n)+'</small></span><span class="pill" style="color:'+(x.n<0?"#c0392b":"#b9770e")+'">'+(x.n<0?"Overdue":"Due soon")+'</span></a>'}).join("");
 h+='</div>';
 h+='<div class="card mc macc"><h2>Your accreditation</h2><ul class="msteps"><li class="done"><i>✓</i>Account created</li><li class="'+(has?"done":"")+'"><i>'+(has?"✓":"2")+'</i>Add your vehicles and drivers</li><li><i>3</i>Book your assessment</li><li><i>4</i>Receive your Fleetpride accreditation</li></ul><div class="accrow">'+AB.mem+AB.bsm+'</div><div class="maccb"><svg viewBox="0 0 96 96" width="64" height="64" aria-hidden="true"><rect x="3" y="3" width="90" height="90" rx="24" fill="#fff"/><path d="M28 50l15 15 28-31" fill="none" stroke="#157a68" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Fleetpride</b><small>EXCELLENCE SCHEME</small><p>Safer roads. Smarter fleets. Greener journeys.</p></div></div></div>';
-h+='<div class="card mc chcard" id="mmot"></div><div class="card mc chcard" id="mpmi"></div>';
+h+='<div class="mdvg mpg"><div class="card mc chcard" id="mmot"></div><div class="card mc chcard" id="mpmi"></div></div>';
 h+=caCard()+'<div class="card mc chcard" id="mcac"></div>';
 h+='<h2 class="mdvh">DVSA Reports</h2><div class="mdvg"><div class="card mc chcard" id="mdv0"></div><div class="card mc chcard" id="mdv1"></div><div class="card mc chcard" id="mdv2"></div></div>';
 h+='<div class="mgrid">'+(m.admin?'':'<div class="card mc"><h2>Your member discounts</h2>'+[["RAC","10% off fleet breakdown cover"],["Aviva","5% off commercial insurance"],["Pure Gym","10% off gym membership"],["Harvester","15% member discount"]].map(function(d){return'<div class="mitem"><b>'+d[0]+'</b><span>'+d[1]+'</span></div>'}).join("")+'<p style="margin:12px 0 0"><a href="#member-offers" style="color:var(--brand);font-weight:700">See all member benefits →</a></p></div>');
@@ -5022,6 +5022,22 @@ body.membermode .mtiles .mtile:active{transform:translateY(-2px) scale(.985);tra
 body.membermode .mtiles .mtile:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 body.membermode .mtiles .mtile:nth-child(1){--i:0}body.membermode .mtiles .mtile:nth-child(2){--i:1}body.membermode .mtiles .mtile:nth-child(3){--i:2}body.membermode .mtiles .mtile:nth-child(4){--i:3}body.membermode .mtiles .mtile:nth-child(5){--i:4}body.membermode .mtiles .mtile:nth-child(6){--i:5}body.membermode .mtiles .mtile:nth-child(7){--i:6}body.membermode .mtiles .mtile:nth-child(8){--i:7}body.membermode .mtiles .mtile:nth-child(9){--i:8}body.membermode .mtiles .mtile:nth-child(10){--i:9}body.membermode .mtiles .mtile:nth-child(11){--i:10}body.membermode .mtiles .mtile:nth-child(12){--i:11}body.membermode .mtiles .mtile:nth-child(13){--i:12}body.membermode .mtiles .mtile:nth-child(14){--i:13}body.membermode .mtiles .mtile:nth-child(15){--i:14}body.membermode .mtiles .mtile:nth-child(16){--i:15}
 @media(prefers-reduced-motion:reduce){body.membermode .mtiles .mtile,body.membermode .mtiles .mtile .mi2{animation:none!important;transition:none!important}body.membermode .mtiles .mtile::before{display:none}}
+
+.mdvg.mpg{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+.mdvg.mpg .chcard h2,.mdvg.mpg .chcard h3{font-size:17px}
+.mdvg.mpg .chcard{padding:16px 18px}
+.mdvg.mpg .donut{width:120px;height:120px}.mdvg.mpg .donut>div{width:74px;height:74px}.mdvg.mpg .donut b{font-size:22px}
+.mdvg.mpg .chr{padding:3px 0}.mdvg.mpg .chtrack{height:11px}
+@media(max-width:900px){.mdvg.mpg{grid-template-columns:1fr}}
+.mdvg.mpg{align-items:start}
+.mdvg.mpg .chw{grid-template-columns:minmax(0,1fr);gap:10px}
+.mdvg.mpg .chd{flex-direction:row;justify-content:center;gap:22px;flex-wrap:wrap}
+.mdvg.mpg .donut{width:96px;height:96px}.mdvg.mpg .donut>div{width:60px;height:60px}.mdvg.mpg .donut b{font-size:19px}.mdvg.mpg .donut small{font-size:10.5px}
+.mdvg.mpg .chl{font-size:13.5px}
+.mdvg.mpg .chr{grid-template-columns:minmax(0,96px) minmax(30px,1fr) minmax(0,92px);gap:8px}
+.mdvg.mpg .chr .plate{font-size:11px;padding:2px 5px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;box-sizing:border-box}
+.mdvg.mpg .chr em{font-size:12px}
+.mdvg.mpg .chw>div:last-child{max-height:250px;overflow:auto;padding-right:4px}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
