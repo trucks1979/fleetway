@@ -2426,7 +2426,6 @@ body.mkmode>footer{margin-top:auto}
 
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wct"><div class="wcin">
 <div><div class="wclogo"><i>✓</i><span class="wclt"><b>Fleetpride</b><small>Excellence scheme</small></span></div>
-<p class="wceye">Welcome</p>
 <h1 id="wct">Welcome to Fleetpride</h1>
 <p class="wcp">The recognition scheme for companies that run their vehicles to a higher standard. Log in to your members area, or take a look around first.</p>
 <ul><li>Five pillars and 35 clear requirements</li><li>12 practical fleet tools for your team</li><li>Recognition that lasts 12 months</li></ul>
@@ -4638,6 +4637,25 @@ header.main nav.links a.on{background:color-mix(in srgb,var(--brand) 82%,#06201b
 #welcome .wclt small{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
 #welcome .wcin{max-width:none!important;zoom:1!important;padding-inline:clamp(0px,3.5vw,56px)}
 @media(min-width:900px){#welcome .wcin{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;gap:clamp(32px,5vw,90px)!important}#welcome .wcvid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)!important;padding:22px 28px}#welcome .wcvid{grid-template-columns:minmax(0,1fr) auto!important;align-items:center}#welcome .wcvid video{height:min(36vh,340px);width:auto;max-width:100%;justify-self:end}}
+@media(min-width:900px){
+#welcome.on{padding-top:18px!important;padding-bottom:18px!important}
+#welcome .wcin{gap:14px clamp(32px,5vw,90px)!important;margin-block:0!important}
+#welcome .wclogo{margin-bottom:12px!important}
+#welcome h1{font-size:clamp(30px,3.3vw,42px)!important;margin:0 0 8px!important;line-height:1.1!important}
+#welcome .wcp{font-size:16px!important;line-height:1.5!important;margin:0 0 10px!important}
+#welcome .wcin ul{margin:0 0 8px!important;gap:5px!important}
+#welcome .wcin ul li{font-size:14.5px!important}
+#welcome .wcc{margin:0!important;font-size:13px!important}
+#welcome .wcsk{height:64px!important;margin:0 0 -6px!important}
+#welcome .wcsk .wcst{font-size:22px!important}
+#welcome .wcopts{gap:8px!important}
+#welcome .wco{padding:11px 18px!important}
+#welcome .wco span{font-size:13.5px!important}
+#welcome .wcs{margin:8px 0 0!important}
+#welcome .wcvid{padding:14px 22px!important;gap:6px 28px!important}
+#welcome .wcvid video{height:min(32vh,290px)!important}
+#welcome .wcvid h2{font-size:22px!important}
+}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
