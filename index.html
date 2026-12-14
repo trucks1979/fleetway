@@ -2548,7 +2548,7 @@ if(!d){$("te").textContent="Choose the MOT expiry date";return}
 $("te").textContent="";add(r,$("tn").value.trim(),d);$("mf").reset()};
 var MD=null,MP=null;
 function getData(){if(!MP)MP=fetch("mot/data.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){MD=j;return j}).catch(function(){MP=null;return null});return MP}
-var MOT_API_URL="";
+var MOT_API_URL="https://fleetpride-mot.steve-truckle.workers.dev";
 function live(r){var st=function(){return getData().then(function(){return MD?(byReg(r)||null):false})};
 if(!MOT_API_URL)return st();
 return fetch(MOT_API_URL+(MOT_API_URL.indexOf("?")>-1?"&":"?")+"reg="+encodeURIComponent(r)).then(function(x){if(x.status===404)return st();if(!x.ok)throw 0;return x.json()}).then(function(j){return j&&j.reg?j:st()}).catch(function(){return st()})}
