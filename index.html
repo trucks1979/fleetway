@@ -5145,6 +5145,40 @@ html body.benmode #benview:has(.art.on)>.wrap:not(.wrap .wrap):not(#_a):not(#_b)
 #stdview .art[data-n="4"] .sdxc p{margin:0;font-size:15px;line-height:1.5;max-width:none}
 #stdview .art[data-n="4"] .sdxo{margin:0 0 6px;padding-left:22px;display:grid;gap:10px;line-height:1.55}
 html[data-theme="dark"] #stdview .art[data-n="4"] .sdxc b{color:#7fd49a}
+
+/* standard 2-4 in the standard-1 layout */
+#stdview .art.sd1[data-n="2"]{--sd:#2f7fcf}#stdview .art.sd1[data-n="3"]{--sd:#c47500}#stdview .art.sd1[data-n="4"]{--sd:#2f9a55}
+#stdview .art.sd1[data-n="2"] .sd1h{background:linear-gradient(120deg,#0f3a73,#1f64b8 58%,#4c9be6);box-shadow:0 24px 50px -28px rgba(15,58,115,.7)}
+#stdview .art.sd1[data-n="3"] .sd1h{background:linear-gradient(120deg,#6b3300,#a85400 58%,#d38512);box-shadow:0 24px 50px -28px rgba(107,51,0,.7)}
+#stdview .art.sd1[data-n="4"] .sd1h{background:linear-gradient(120deg,#0e4a29,#1d7a43 58%,#3ea565);box-shadow:0 24px 50px -28px rgba(14,74,41,.7)}
+#stdview .art.sd1[data-n="2"] .sd1k{color:#cfe3fb}#stdview .art.sd1[data-n="2"] .sd1h p:not(.lead){color:#e1eefc}
+#stdview .art.sd1[data-n="3"] .sd1k{color:#ffe3b8}#stdview .art.sd1[data-n="3"] .sd1h p:not(.lead){color:#ffefd6}
+#stdview .art.sd1[data-n="4"] .sd1k{color:#c9f0d6}#stdview .art.sd1[data-n="4"] .sd1h p:not(.lead){color:#e0f6e8}
+#stdview .art.sd1.sdx .sd1h{grid-template-columns:minmax(0,1fr) 310px}
+#stdview .art.sd1.sdx.sdxw .sd1h{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#stdview .art.sd1 .sd1m .ipad{margin:0;width:230px;max-width:100%;float:none}
+#stdview .art.sd1 .sd1m .ipadscr img{width:100%;max-width:none;height:auto;border-radius:0;box-shadow:none;margin:0}
+#stdview .art.sd1 .sd1m img.envimg{float:none;width:100%;max-width:100%;margin:0;border-radius:14px;box-shadow:0 18px 34px rgba(5,40,20,.45)}
+#stdview .art.sd1.sdxw .sd1m{padding:14px}
+#stdview .art.sd1 .sdhelp .ttiles{margin:0 0 22px}
+#stdview .art.sd1 .sdxg{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+#stdview .art.sd1 .sdxc{border-radius:18px;padding:20px 22px;box-shadow:none}
+#stdview .art.sd1 .sdxc b{color:var(--ink)!important;font-size:18px}
+#stdview .art.sd1 .sdxc p{color:var(--muted)}
+#stdview .art.sd1[data-n="4"] ul.sdev{grid-template-columns:repeat(3,minmax(0,1fr))}
+#stdview .art.sd1[data-n="4"] .sdhelp.sdb{display:block}
+#stdview .art.sd1[data-n="4"] .sdhelp.sdb>p:has(.btn){display:none}
+@media(max-width:1100px){#stdview .art.sd1[data-n="4"] ul.sdev{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){#stdview .art.sd1.sdx .sd1h,#stdview .art.sd1.sdx.sdxw .sd1h{grid-template-columns:1fr}#stdview .art.sd1 .sd1m .ipad{width:200px}}
+@media(max-width:600px){#stdview .art.sd1[data-n="4"] ul.sdev{grid-template-columns:1fr}}
+
+#stdview .art.sd1 .sd1h p.hl{border:0!important;background:none!important;padding:0!important;color:#fff;font-size:17px;line-height:1.6;margin:0 0 20px;max-width:62ch}
+#stdview .art.sd1 .sdxo{list-style:none;padding:0;margin:0 0 6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:st}
+#stdview .art.sd1 .sdxo>li{counter-increment:st;background:var(--surface,#fff);border:1px solid var(--line);border-radius:18px;padding:18px 20px;font-size:15px;line-height:1.5;color:var(--muted);display:block}
+#stdview .art.sd1 .sdxo>li::before{content:counter(st);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sd);color:#fff;font-weight:800;margin:0 0 12px;position:static;transform:none}
+#stdview .art.sd1 .sdxo>li b{display:block;font-size:17px;color:var(--ink);margin:0 0 4px}
+@media(max-width:1100px){#stdview .art.sd1 .sdxo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#stdview .art.sd1 .sdxo{grid-template-columns:1fr}}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -5874,5 +5908,26 @@ window.addEventListener("hashchange",route);window.addEventListener("storage",fu
 apply();route();setTimeout(nav,300);setTimeout(nav,1200)
 })();
 </script>
+<script>(function(){
+var C={
+2:{k:"Area 2 of 4",chips:["5 requirements","13 fleet tools included","Reminders for every renewal"],cta:["Ready to start?","Begin your accreditation and bring every vehicle record into one place."],btn:[["Start accreditation","#signup",""],["Open Fleet Management","#fleet-manager","o"]],next:["Next area: Drivers","#standard-3"]},
+3:{k:"Area 3 of 4",chips:["5 requirements","5 driver record tools","Records ready for audits"],cta:["Ready to start?","Begin your accreditation and keep every driver record in date."],btn:[["Start accreditation","#signup",""],["Open Driver Records","#drivers","o"]],next:["Next area: Environment","#standard-4"]},
+4:{k:"Area 4 of 4",chips:["5 requirements","Free electric fleet toolkit","Fuel and emissions tracker"],cta:["Ready to start?","Begin your accreditation and start measuring your fleet's impact."],btn:[["Start accreditation","#signup",""],["Read about the electric fleet toolkit","#news-2","o"]],next:["Back to the four areas","#fleetpride-standard"]}};
+[2,3,4].forEach(function(n){var a=document.querySelector('#stdview .art[data-n="'+n+'"]');if(!a||a.classList.contains("sd1"))return;
+var h1=a.querySelector("h1"),hero=a.querySelector(".sdhero"),help=a.querySelector(".sdhelp");if(!h1||!hero||!help)return;
+var lead=hero.querySelector("p.lead"),para=hero.querySelector(".sdt p:not(.lead)"),med=hero.querySelector(".sdm");if(!lead||!para||!med)return;
+var c=C[n];a.classList.add("sd1","sdx");if(n===4)a.classList.add("sdxw");
+var top=document.createElement("div");top.className="sd1h";
+var t=document.createElement("div");t.className="sd1t";t.innerHTML='<span class="sd1k">The Fleetpride Standard &middot; '+c.k+'</span>';
+t.appendChild(h1);t.appendChild(lead);t.appendChild(para);
+var ch=document.createElement("ul");ch.className="sd1chips";ch.innerHTML=c.chips.map(function(x){return"<li>"+x+"</li>"}).join("");t.appendChild(ch);
+var m=document.createElement("div");m.className="sd1m";while(med.firstChild)m.appendChild(med.firstChild);top.appendChild(t);top.appendChild(m);hero.parentNode.replaceChild(top,hero);
+if(n===4){var ev=[].slice.call(a.querySelectorAll("h2")).filter(function(h){return/Evidence/.test(h.textContent)})[0];if(ev&&ev.nextElementSibling&&ev.nextElementSibling.tagName==="UL")ev.nextElementSibling.classList.add("sdev")}
+var old=help.querySelector("p:has(.btn)");if(old)old.remove();
+var cta=document.createElement("div");cta.className="sd1cta";cta.innerHTML='<div><b>'+c.cta[0]+'</b><span>'+c.cta[1]+'</span></div>';
+var bt=document.createElement("div");bt.className="sd1b";
+c.btn.forEach(function(b){var x=document.createElement("a");x.className="btn"+(b[2]?" "+b[2]:"");x.href=b[1];x.textContent=b[0];bt.appendChild(x)});
+var nx=document.createElement("a");nx.className="btn o";nx.href=c.next[1];nx.textContent=c.next[0];bt.appendChild(nx);cta.appendChild(bt);help.appendChild(cta);help.classList.remove("sdb")});
+})()</script>
 </body>
 </html>
