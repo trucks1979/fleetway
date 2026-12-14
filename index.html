@@ -3749,8 +3749,9 @@ tiles.push(["🛡️","Fleet Certificates, Memberships and Insurance","Renewal d
 tiles.push(["🔍","External Audits &amp; Assessments","Audit reports, results and next due dates","#fleet-audits","#2f9a9a"]);
 tiles.push(["🤝","Contractor Approval","Approved contractors and re-approval dates","#fleet-contractors","#c2578a"]);
 tiles.push(["📣","Marketing materials","Certificate, livery, email footer and logo","#member-marketing","#d9a21b"]);
+tiles.push(["📖","Member user guide","Step-by-step help for every section (PDF)","Fleetpride-Member-User-Guide.pdf","#2f9a9a"]);
 var h='<div class="mh"><div><h1>'+(fresh?"Welcome":"Welcome back")+', '+esc(first)+(m.admin?' <span class="pill" style="font-size:14px;vertical-align:middle">Administrator</span>':'')+'</h1><p>'+(function(){var nb=m.admin===true||/northway/i.test(String(m.email||"")+" "+String(m.company||"")),a=nb?"Northway Haulage":"Fleetpride";return fresh?"Your account is ready. Here is your "+a+" members area.":"Your "+a+" members area."})()+'</p></div><div class="mhb">'+(m.admin?'<a class="btn" id="mhadm" href="#admin">&#9881; Admin settings</a>':'')+'<button type="button" class="btn o lo2" style="cursor:pointer;font:inherit;font-weight:700">Log out</button></div></div>';
-h+='<div class="card mc"><h2>Quick access</h2><p class="qa-sub" style="margin:-4px 0 14px;color:var(--muted)">Click on the following section tabs to access.</p><div class="mtiles">'+tiles.filter(function(t){return !(m.admin&&t[1]==="Latest Fleet News")}).map(function(t){return'<a class="mtile" style="--c:'+t[4]+'" href="'+t[3]+'"'+(t[1]==="Create New Account"?' data-acq="1"':"")+'><span class="mi2">'+t[0]+'</span><b>'+t[1]+'</b><small>'+t[2]+'</small></a>'}).join("")+'</div></div>';
+h+='<div class="card mc"><h2>Quick access</h2><p class="qa-sub" style="margin:-4px 0 14px;color:var(--muted)">Click on the following section tabs to access.</p><div class="mtiles">'+tiles.filter(function(t){return !(m.admin&&t[1]==="Latest Fleet News")}).map(function(t){return'<a class="mtile'+(/\.pdf$/i.test(t[3])?' mtg':'')+'" style="--c:'+t[4]+'" href="'+t[3]+'"'+(/\.pdf$/i.test(t[3])?' target="_blank" rel="noopener"':"")+(t[1]==="Create New Account"?' data-acq="1"':"")+'><span class="mi2">'+t[0]+'</span><b>'+t[1]+'</b><small>'+t[2]+'</small></a>'}).join("")+'</div></div>';
 h+='<div class="mgrid"><div class="card mc"><h2>Your fleet at a glance</h2><div class="mstat"><div><b>'+veh+'</b>vehicles tracked</div><div><b>'+items.length+'</b>need attention</div><div><b>'+drv+'</b>driver records</div></div>';
 if(!has)h+='<p style="color:var(--muted);margin:0 0 12px">Nothing tracked yet. Add your first vehicle or driver record to get started.</p><a class="btn" href="#fleet-ved" style="margin-right:8px">Open Fleet Management</a><a class="btn ghost" href="#drivers">Open Driver Records</a>';
 else if(!items.length)h+='<p style="margin:0;color:var(--muted)">Nothing needs attention in the next 30 days. Well done!</p>';
@@ -5179,6 +5180,12 @@ html[data-theme="dark"] #stdview .art[data-n="4"] .sdxc b{color:#7fd49a}
 #stdview .art.sd1 .sdxo>li b{display:block;font-size:17px;color:var(--ink);margin:0 0 4px}
 @media(max-width:1100px){#stdview .art.sd1 .sdxo{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#stdview .art.sd1 .sdxo{grid-template-columns:1fr}}
+
+/* V465 member user guide tile: full-width slim banner */
+body.membermode #mcontent .mtiles .mtile.mtg{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:14px 20px}
+body.membermode #mcontent .mtiles .mtile.mtg .mi2{font-size:30px}
+body.membermode #mcontent .mtiles .mtile.mtg b{margin:0;display:inline;font-size:17px}
+body.membermode #mcontent .mtiles .mtile.mtg small{display:inline;font-size:14px}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */

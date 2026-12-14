@@ -1,5 +1,5 @@
 /* Fleetpride service worker: lets the site install as an app and open offline. */
-const VERSION = 'fleetpride-v2';
+const VERSION = 'fleetpride-v3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -19,7 +19,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;                 // fonts etc. go straight to the network
-  if (req.headers.has('range') || /\.(mp4|webm)$/i.test(url.pathname)) return; // never cache video
+  if (req.headers.has('range') || /\.(mp4|webm|pdf)$/i.test(url.pathname)) return; // never cache video or PDFs
 
   // Pages: network first so updates arrive, cached copy when offline.
   if (req.mode === 'navigate') {
