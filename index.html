@@ -4178,7 +4178,8 @@ if(on&&!W.classList.contains("on")){from=document.activeElement;W.scrollTop=0;va
 W.classList.toggle("on",on);
 if(on){document.body.style.overflow="hidden"}else if(!document.getElementById("auth").classList.contains("on")){document.body.style.overflow=""}}
 function go(h){ss();location.replace(location.pathname+location.search+h)}
-[["wcl","#login"],["wce","#"],["wcr","#register-interest"]].forEach(function(p){var a=document.getElementById(p[0]);a.addEventListener("click",function(e){e.preventDefault();go(p[1])})});
+function demoFill(){if(!window.fmDemoPrefill)return;window.fmDemoPrefill=false;setTimeout(function(){var e=document.getElementById("le"),p=document.getElementById("lp");if(e&&p){e.value="fleet@northwayhaulage.example";p.value="Northway2026!";try{p.focus()}catch(x){}}},60)}
+[["wcl","#login"],["wce","#"],["wcr","#register-interest"]].forEach(function(p){var a=document.getElementById(p[0]);a.addEventListener("click",function(e){e.preventDefault();var d=p[1]==="#login";go(p[1]);if(d)demoFill()})});
 var su=W.querySelector('a[href="#signup"]');if(su)su.addEventListener("click",function(e){e.preventDefault();go("#signup")});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&W.classList.contains("on"))go("#")});
 window.addEventListener("hashchange",function(){if(location.hash.slice(1)!=="welcome")ss();route()});
@@ -4190,8 +4191,9 @@ function gd(){try{return sessionStorage.getItem("fm_demobn")==="1"}catch(e){retu
 function member(){try{var m=JSON.parse(localStorage.getItem("fm_member")||"null");return!!(m&&typeof m==="object"&&m.email)}catch(e){return false}}
 function sync(){B.style.display=(gd()||member())?"none":""}
 document.getElementById("dbx").onclick=function(){dis=true;try{sessionStorage.setItem("fm_demobn","1")}catch(e){}sync()};
-document.getElementById("dbgo").onclick=function(){location.hash="#login";setTimeout(function(){var e=document.getElementById("le"),p=document.getElementById("lp");if(e&&p){e.value="fleet@northwayhaulage.example";p.value="Northway2026!";try{p.focus()}catch(x){}}},60)};
-document.getElementById("demobn").addEventListener("click",function(e){if(e.target.closest("button,a,code"))return;var sel=window.getSelection&&String(window.getSelection());if(sel)return;location.hash="#welcome"});
+document.getElementById("dbgo").onclick=function(){window.fmDemoPrefill=true;location.hash="#welcome"};
+document.querySelectorAll("#demobn a[href=\"#welcome\"]").forEach(function(a){a.addEventListener("click",function(){window.fmDemoPrefill=true})});
+document.getElementById("demobn").addEventListener("click",function(e){if(e.target.closest("button,a,code"))return;var sel=window.getSelection&&String(window.getSelection());if(sel)return;window.fmDemoPrefill=true;location.hash="#welcome"});
 window.addEventListener("hashchange",sync);window.addEventListener("storage",sync);sync()})();</script>
 <script>(function(){
 var host=location.hostname,okHost=!/claudeusercontent|claude\.ai/.test(host);
