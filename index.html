@@ -1537,6 +1537,9 @@ body.nwbrand footer{background:#0a1d3d}
 #fl .lgsk svg{width:58px;height:48px;flex:none;margin-left:-2px;overflow:visible;transform:translate(12px,0)}
 @media(prefers-reduced-motion:no-preference){#fl .lgsk svg{animation:lgbob 1.6s ease-in-out infinite}}
 @keyframes lgbob{0%,100%{transform:translate(12px,0)}50%{transform:translate(12px,5px)}}
+body.membermode :is(.top,header.main,#membersview,footer) .wrap,body.membermode #nwhero .nwh{max-width:none;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+@media(max-width:700px){body.membermode :is(.top,header.main,#membersview,footer) .wrap,body.membermode #nwhero .nwh{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+@media(min-width:1000px){body.membermode #mcontent .mtiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -2176,7 +2179,7 @@ try{navigator.clipboard.writeText(code).then(done,fb)}catch(x){fb()}})})()</scri
 <p style="margin-top:26px"><a class="btn" href="#register-interest">Join now</a> <a class="btn ghost" href="#levels-of-recognition" style="margin-left:6px">Compare recognition levels</a></p>
 </div></div>
 <div id="tsview"><div class="wrap" style="padding-top:36px;padding-bottom:56px"><div id="tscontent"></div></div></div>
-<div id="membersview"><div id="nwhero"><div class="nwh"><div class="nwhl2"><svg viewBox="0 0 64 64" role="img" aria-label="Northway Haulage logo"><rect width="64" height="64" rx="15" fill="#0a1d3d"/><rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="#f5a13a" stroke-width="2.5"/><path d="M17 43V20l30 23V20" fill="none" stroke="#f5a13a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52h8M28 52h8M42 52h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><div class="nwhw"><b>NORTHWAY</b><span>HAULAGE</span></div></div><div class="nwhr"><b>Fleet portal</b><span>Powered by Fleetpride <i aria-hidden="true">✓</i></span></div></div><div class="nwroad" aria-hidden="true"></div></div><div class="wrap" style="padding-top:36px;padding-bottom:56px"><div id="mcontent"></div></div></div>
+<div id="membersview"><div id="nwhero"><div class="nwh"><div class="nwhl2"><svg viewBox="0 0 64 64" role="img" aria-label="Northway Haulage logo"><rect width="64" height="64" rx="15" fill="#0a1d3d"/><rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="#f5a13a" stroke-width="2.5"/><path d="M17 43V20l30 23V20" fill="none" stroke="#f5a13a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52h8M28 52h8M42 52h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><div class="nwhw"><b>NORTHWAY</b><span>HAULAGE</span></div></div><div class="nwhr"><b>Northway Haulage Ltd</b><span>Fleet portal · Powered by Fleetpride <i aria-hidden="true">✓</i></span></div></div><div class="nwroad" aria-hidden="true"></div></div><div class="wrap" style="padding-top:36px;padding-bottom:56px"><div id="mcontent"></div></div></div>
 
 <section id="training" style="padding-top:0"><div class="wrap">
 <h2>Training and toolkits</h2>
@@ -4289,7 +4292,7 @@ window.addEventListener("hashchange",sync);window.addEventListener("storage",syn
 <script>(function(){
 var B=document.body,busy=false;
 function nw(){if(busy)return;busy=true;var on=false;
-try{if(B.classList.contains("membermode")){var m=JSON.parse(localStorage.getItem("fm_member")||"null");on=!!(m&&/northway/i.test(String(m.email||"")+" "+String(m.company||"")))}}catch(e){}
+try{if(B.classList.contains("membermode")){var m=JSON.parse(localStorage.getItem("fm_member")||"null");on=!!(m&&(m.admin===true||/northway/i.test(String(m.email||"")+" "+String(m.company||""))))}}catch(e){}
 if(B.classList.contains("nwbrand")!==on)B.classList.toggle("nwbrand",on);
 busy=false}
 new MutationObserver(nw).observe(B,{attributes:true,attributeFilter:["class"]});
