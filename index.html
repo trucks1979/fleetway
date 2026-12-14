@@ -1216,8 +1216,18 @@ body.drvhomemode>:not(.top):not(header.main):not(#drvhome):not(footer):not(#auth
 #offview .ofhd small{display:inline-block;background:#ffffff26;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
 #offview .ofhd h1{margin:0 0 10px;color:#fff;font-size:clamp(28px,4vw,40px);line-height:1.15}#offview .ofhd p{margin:0;max-width:760px;color:#e3f3ee;font-size:17px;line-height:1.55}
 #offview .ofnote{border:1px dashed var(--line);background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-radius:14px;padding:12px 16px;font-size:14.5px;color:var(--muted);margin:0 0 22px}
-#offview .ofhow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 26px}
-#offview .ofhow div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px}#offview .ofhow b{display:block;color:var(--brand);font-size:15px;margin-bottom:2px}
+#offview .ofhow{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr) 64px minmax(0,1fr);align-items:stretch;gap:0;margin:34px 0 28px}
+#offview .ofst{position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 9%,var(--surface)),var(--surface) 70%);border:1px solid var(--line);border-radius:22px;padding:18px 20px 20px;font-size:15px;line-height:1.45;color:var(--muted);box-shadow:0 10px 26px rgba(20,40,60,.07)}
+#offview .ofst b{display:block;color:var(--ink);font-size:18px;margin:12px 0 4px}
+#offview .ofn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--onbrand);font-weight:800;font-size:19px;box-shadow:0 0 0 5px color-mix(in srgb,var(--brand) 18%,transparent)}
+#offview .ofsi{position:absolute;top:16px;right:18px;width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--brand) 12%,var(--surface));display:grid;place-items:center;color:var(--brand)}
+#offview .ofsi svg{width:26px;height:26px}
+#offview .ofc[hidden]{display:none}
+#offview .ofar{align-self:center;justify-self:center;width:64px;height:54px;overflow:visible;color:#e8890c}
+#offview .ofsh{position:absolute;top:-30px;left:58px;font-family:Caveat,"Segoe Script","Bradley Hand",cursive;font-weight:700;font-size:23px;color:#e8890c;transform:rotate(-4deg);white-space:nowrap;line-height:1}
+#offview .ofsh svg{position:absolute;left:-40px;top:8px;width:40px;height:34px;overflow:visible}
+@media(prefers-reduced-motion:no-preference){#offview .ofar{animation:ofjump 1.8s ease-in-out infinite}#offview .ofar.b{animation-delay:.6s}}
+@keyframes ofjump{0%,100%{transform:translate(0,0)}45%{transform:translate(5px,-6px)}70%{transform:translate(2px,0)}}
 #offview .ofch{font:inherit;font-weight:700;font-size:13px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 11px;margin:0 6px 6px 0}
 #offview .ofch.on{background:var(--brand);border-color:var(--brand);color:var(--onbrand)}
 #offview .ofg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:10px}
@@ -1231,7 +1241,10 @@ body.drvhomemode>:not(.top):not(header.main):not(#drvhome):not(footer):not(#auth
 #offview .ofcp{font:inherit;font-weight:800;font-size:12px;cursor:pointer;border:0;border-radius:999px;padding:4px 10px;background:var(--brand);color:var(--onbrand);flex:none}
 #offview .ofv{color:var(--muted);font-size:12.5px}
 #offview .ofcta{margin-top:30px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
-@media(max-width:760px){#offview .ofhow{grid-template-columns:1fr}#offview .ofhd{padding:24px 20px}#offview .ofg{grid-template-columns:1fr}}
+@media(max-width:760px){#offview .ofhow{grid-template-columns:minmax(0,1fr);margin-top:40px}#offview .ofar{width:52px;height:46px;transform:rotate(90deg);margin:4px 0}@keyframes ofjump{0%,100%{transform:rotate(90deg) translate(0,0)}45%{transform:rotate(90deg) translate(5px,-6px)}70%{transform:rotate(90deg) translate(2px,0)}}#offview .ofsh{left:66px}#offview .ofhd{padding:24px 20px}#offview .ofg{grid-template-columns:1fr}}
+.dcv .dchd{position:relative}
+@media(min-width:761px){.dcv .dchd .nwtm{right:34px;top:30px}}
+@media(max-width:760px){.dcv .dchd .nwtm{margin:0 0 14px}}
 /* levels page */
 #lvview{display:none}
 body.lvmode>:not(.top):not(header.main):not(#lvview):not(footer):not(#auth):not(script):not(style){display:none!important}
@@ -1538,7 +1551,7 @@ body.nwbrand footer{background:#0a1d3d}
 body.membermode :is(.top,header.main,#membersview,footer) .wrap,body.membermode #nwhero .nwh{max-width:none;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
 @media(max-width:700px){body.membermode :is(.top,header.main,#membersview,footer) .wrap,body.membermode #nwhero .nwh{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
 @media(min-width:1000px){body.membermode #mcontent .mtiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
-body.membermode header.main nav.links a[href="#why-join"],body.membermode header.main nav.links a[href="#about-us"]{display:none!important}
+body.membermode header.main nav.links a[href="#why-join"],body.membermode header.main nav.links a[href="#about-us"],body.fleetmode header.main nav.links a[href="#why-join"],body.fleetmode header.main nav.links a[href="#about-us"],body.fmgrmode header.main nav.links a[href="#why-join"],body.fmgrmode header.main nav.links a[href="#about-us"],body.drvhomemode header.main nav.links a[href="#why-join"],body.drvhomemode header.main nav.links a[href="#about-us"],body.tmmode header.main nav.links a[href="#why-join"],body.tmmode header.main nav.links a[href="#about-us"],body.tsmode header.main nav.links a[href="#why-join"],body.tsmode header.main nav.links a[href="#about-us"],body.trainmode header.main nav.links a[href="#why-join"],body.trainmode header.main nav.links a[href="#about-us"],body.offmode header.main nav.links a[href="#why-join"],body.offmode header.main nav.links a[href="#about-us"],body.mkmode header.main nav.links a[href="#why-join"],body.mkmode header.main nav.links a[href="#about-us"],body.dcmode header.main nav.links a[href="#why-join"],body.dcmode header.main nav.links a[href="#about-us"],body.nwnmode header.main nav.links a[href="#why-join"],body.nwnmode header.main nav.links a[href="#about-us"],body.acmode header.main nav.links a[href="#why-join"],body.acmode header.main nav.links a[href="#about-us"],body.drivermode header.main nav.links a[href="#why-join"],body.drivermode header.main nav.links a[href="#about-us"]{display:none!important}
 #fmgrview .hgvh{padding:18px 28px 16px;gap:12px;border-radius:24px;margin-top:0}
 #fmgrview .hgvh h1{font-size:clamp(25px,3.2vw,32px);margin-bottom:4px}
 #fmgrview .hgvh p{font-size:15px;margin-bottom:12px;line-height:1.4}
@@ -1549,9 +1562,28 @@ body.membermode header.main nav.links a[href="#why-join"],body.membermode header
 #fmgrview .hgvt{max-width:360px;margin-left:auto}
 #fmgrview a.more{margin-bottom:12px!important}
 @media(max-width:760px){#fmgrview .hgvh{padding:14px 14px 12px}#fmgrview .hgvt{max-width:210px;margin:0 auto}#fmgrview .hgvh h1{font-size:24px}#fmgrview .hgvh p{font-size:14px;margin-bottom:10px}#fmgrview .hgvs b{font-size:19px}}
-.macc .accrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 28px;align-items:start}
-.macc .accmem .mkv{margin-bottom:0}
-@media(max-width:560px){.macc .accrow{grid-template-columns:minmax(0,1fr)}}
+.macc .msteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 6px;margin:2px 0 18px}
+.macc .msteps li{position:relative;flex-direction:column;align-items:flex-start;gap:8px;padding:0;font-size:14px;line-height:1.3;font-weight:700;color:var(--ink)}
+.macc .msteps li i{width:32px;height:32px;font-size:14px;background:var(--surface);position:relative;z-index:1}
+.macc .msteps li:not(:last-child):after{content:"";position:absolute;top:15px;left:40px;right:6px;height:2px;border-radius:2px;background:var(--line)}
+.macc .msteps li.done:not(:last-child):after{background:var(--brand)}
+.macc .msteps li.done i{background:var(--brand)}
+.macc .accrow{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 18px}
+.macc .accpan{background:color-mix(in srgb,var(--brand) 6%,var(--surface));border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.macc .accpan h3{margin:0;font-size:15px;color:var(--brand)}
+.macc .accmh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.macc .accstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 16px;margin:0}
+.macc .accstat div{min-width:0}
+.macc .accstat dt{font-size:12.5px;color:var(--muted);margin:0 0 2px}
+.macc .accstat dd{margin:0;font-size:17px;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+.macc .bsmwho{display:flex;align-items:center;gap:12px;margin:10px 0 10px}
+.macc .bsmav{width:42px;height:42px;border-radius:50%;background:var(--brand);color:var(--onbrand);display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.macc .bsmwho b{display:block;font-size:16px}
+.macc .bsmwho small{display:block;color:var(--muted);font-size:13px}
+.macc .acckv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;margin:0;font-size:14.5px;border-top:1px solid var(--line);padding-top:10px}
+.macc .acckv dt{color:var(--muted)}
+.macc .acckv dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:560px){.macc .msteps{grid-template-columns:minmax(0,1fr);gap:12px}.macc .msteps li{flex-direction:row;align-items:center;gap:12px;font-size:15px}.macc .msteps li:after{display:none}.macc .msteps li i{width:28px;height:28px;font-size:13px}}
 #drvhome .drvh{padding:18px 28px 16px;gap:12px;border-radius:24px;margin-top:0}
 #drvhome .drvh h1{font-size:clamp(25px,3.2vw,32px);margin-bottom:4px}
 #drvhome .drvh p{font-size:15px;margin-bottom:12px;line-height:1.4}
@@ -1621,6 +1653,27 @@ body.nwnmode :is(.top,header.main,footer) .wrap{max-width:none!important}
 body.mkmode :is(.top,header.main,#mkview,footer) .wrap{max-width:none!important;padding-left:max(32px,env(safe-area-inset-left,0px))!important;padding-right:max(32px,env(safe-area-inset-right,0px))!important}
 @media(max-width:700px){body.mkmode :is(.top,header.main,#mkview,footer) .wrap{padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important}}
 @media(min-width:1000px){#news .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#ved .vc1{padding:16px 22px 14px}
+#ved .vc1 h3{margin-bottom:2px}
+#ved .vc1>p{margin:0 0 10px;font-size:15px}
+#ved #vl{display:grid;grid-template-columns:minmax(0,320px) auto;justify-content:start;gap:2px 14px;align-items:end}
+#ved #vl label{grid-column:1;margin:0;font-size:13px}
+#ved #vl #vr{grid-column:1;font-size:18px;padding-block:3px}
+#ved #vl .btn{grid-column:2;grid-row:2;margin:0;width:auto;justify-self:start;padding:11px 22px}
+#ved .vc1 .note{margin-top:10px;padding-top:8px;font-size:12.5px}
+#ved .vbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:2px 0 10px}
+#ved .vbar #vcount{font-weight:700;color:var(--muted);font-size:14px}
+#ved .vbar #vmsg{font-size:13px;color:var(--brand);font-weight:700}
+#ved .vbar .vbtn{margin-left:auto}
+#ved .vbtn{font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--brand);background:var(--surface);color:var(--brand);cursor:pointer}
+#ved .vbtn:hover:not(:disabled){background:color-mix(in srgb,var(--brand) 10%,var(--surface))}
+#ved .vbtn:disabled{opacity:.45;cursor:default}
+#ved .vbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#ved .vpg+.note{margin-top:12px}
+#ved .vpg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+#ved .vpg:empty{display:none}
+#ved .vpg .vpn{font-weight:700;color:var(--muted);font-size:14px}
+@media(max-width:560px){#ved #vl{grid-template-columns:minmax(0,1fr)}#ved #vl .btn{grid-column:1;grid-row:auto;margin-top:8px;width:100%}#ved .vbar .vbtn{margin-left:0}}
 </style>
 </head>
 <body>
@@ -1734,11 +1787,11 @@ body.mkmode :is(.top,header.main,#mkview,footer) .wrap{max-width:none!important;
 <h2>VED lookup and monitor</h2>
 <p class="lead">Check vehicle VED status and keep an eye on every renewal date across your fleet.</p>
 <div class="mot">
-<div class="card vc1"><h3 style="margin-top:0">Check vehicle VED</h3><p>Enter a registration to see its Vehicle Excise Duty (VED) status, Every vehicle you check is added to your monitor automatically.</p>
+<div class="card vc1"><h3 style="margin-top:0">Check vehicle VED</h3><p>Enter a registration to see its VED status. Every vehicle you check is added to your monitor automatically.</p>
 <form id="vl" novalidate><label for="vr">Registration number</label><input id="vr" class="plate" placeholder="AB21 CDE" maxlength="9" autocomplete="off"><button class="btn" type="submit">Check VED status</button></form>
 <div id="vo"></div><p class="note" style="text-align:left">Sample data for demonstration. A live version needs the official DVLA Vehicle Enquiry Service API with an API key.</p></div>
 </div>
-<div class="card vc3" style="margin-top:18px"><h3 style="margin-top:0">Your fleet VED monitor</h3><div class="sum" id="vsum"></div><div id="vlist"></div>
+<div class="card vc3" style="margin-top:18px"><h3 style="margin-top:0">Your fleet VED monitor</h3><div class="sum" id="vsum"></div><div class="vbar" id="vbar"><span id="vcount"></span><span id="vmsg" role="status" aria-live="polite"></span><button type="button" class="vbtn" id="vexp">Export list</button></div><div id="vlist"></div><div class="vpg" id="vpg"></div>
 <p class="note" style="text-align:left">Saved in this browser only.</p></div>
 </div></section>
 
@@ -1929,9 +1982,6 @@ if(v.paused&&!v.ended&&!userPaused){go()}},400)})();</script>
 <p class="note" style="text-align:left">Sample page for the Fleetpride concept site. Courses are illustrative.</p></article>
 
 <article class="art" data-n="3"><div class="arth" style="background:linear-gradient(120deg,#d9603a,#ff9d7a)"></div>
-<h1>Toolkits &amp; guides</h1>
-<p class="lead">Templates and checklists to put policies into practice fast.</p>
-<p>Our toolkits turn the Standard into practical documents you can use straight away. Each one comes with a short guide, ready-to-edit templates and examples from accredited fleets.</p>
 <h2>Keeping records</h2>
 <p>Once your documents are in place, use the Fleet Management and Driver Records areas to track vehicles, drivers and renewals in one place.</p>
 </article>
@@ -2146,8 +2196,8 @@ if(v.paused&&!v.ended&&!userPaused){go()}},400)})();</script>
 <script>(function(){function go(){document.body.classList.toggle("lvmode",location.hash.slice(1)==="levels-of-recognition");if(location.hash.slice(1)==="levels-of-recognition")window.scrollTo(0,0)}window.addEventListener("hashchange",go);go()})()</script>
 <div id="offview"><div class="wrap" style="max-width:1100px;padding-top:36px;padding-bottom:64px">
 <a href="#members" class="more" style="margin:0 0 20px">&larr; Back to members area</a>
-<div class="ofhd"><small>Member benefits</small><h1>Member offers and discounts</h1><p>Exclusive savings for accredited Fleetpride members and their teams. Ten offers on food, fuel, travel, health and more. Copy a code, then use it when you pay.</p></div>
-<div class="ofhow"><div><b>1. Choose an offer</b>Browse by category or see all ten.</div><div><b>2. Copy the code</b>Tap Copy code on the offer you want.</div><div><b>3. Save</b>Enter the code online or show it at the till.</div></div>
+<div class="ofhd"><small>Member benefits</small><h1>Member offers and discounts</h1><p>Exclusive savings for accredited Fleetpride members and their teams. Twelve offers on food, fuel, travel, health and more. Copy a code, then use it when you pay.</p></div>
+<div class="ofhow"><div class="ofst"><span class="ofsh" aria-hidden="true">Start here!<svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6C14 4 24 10 28 26"/><path d="M20 22l8 6 3-10"/></svg></span><span class="ofn">1</span><span class="ofsi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg></span><b>Choose an offer</b>Browse by category or see all twelve.</div><svg class="ofar" viewBox="0 0 64 54" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 40C14 12 38 6 56 28" stroke-width="3.4"/><path d="M7 43C18 17 40 12 55 31" stroke-width="1.4" opacity=".45"/><path d="M45 26l12 3-2 13" stroke-width="3.4"/></svg><div class="ofst"><span class="ofn">2</span><span class="ofsi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 013 13.5v-9A1.5 1.5 0 014.5 3h9A1.5 1.5 0 0115 4.5V5"/></svg></span><b>Copy the code</b>Tap Copy code on the offer you want.</div><svg class="ofar b" viewBox="0 0 64 54" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 40C14 12 38 6 56 28" stroke-width="3.4"/><path d="M7 43C18 17 40 12 55 31" stroke-width="1.4" opacity=".45"/><path d="M45 26l12 3-2 13" stroke-width="3.4"/></svg><div class="ofst"><span class="ofn">3</span><span class="ofsi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-7"/></svg></span><b>Save</b>Enter the code online or show it at the till.</div></div>
 <div class="ofchips" role="group" aria-label="Filter offers"><button type="button" class="ofch on" data-f="">All offers</button><button type="button" class="ofch" data-f="Food and drink">Food and drink</button><button type="button" class="ofch" data-f="Fuel and vehicle">Fuel and vehicle</button><button type="button" class="ofch" data-f="Leisure">Leisure</button><button type="button" class="ofch" data-f="Workwear">Workwear</button><button type="button" class="ofch" data-f="Travel">Travel</button><button type="button" class="ofch" data-f="Health and wellbeing">Health and wellbeing</button></div>
 <div class="ofg" id="ofg">
 <article class="ofc" data-cat="Food and drink" style="--oc:#8a3b2e"><div class="ofb"><span class="ofi">C</span><div><b>Costa Coffee</b><small>Food and drink</small></div></div><div class="ofh"><strong>20% off</strong> hot and cold drinks</div><p>Treat your drivers to a proper coffee on the road, in any branch.</p><div class="ofcode"><code>FLEET20</code><button type="button" class="ofcp" data-code="FLEET20">Copy code</button></div><small class="ofv">Sample offer. Valid until 31 March 2027.</small></article>
@@ -2160,6 +2210,10 @@ if(v.paused&&!v.ended&&!userPaused){go()}},400)})();</script>
 <article class="ofc" data-cat="Health and wellbeing" style="--oc:#1a8f7a"><div class="ofb"><span class="ofi">S</span><div><b>Specsavers</b><small>Health and wellbeing</small></div></div><div class="ofh"><strong>Free eyesight check</strong> plus 20% off safety glasses</div><p>Support your driver eyesight checks with a free test and discounted lenses.</p><div class="ofcode"><code>EYES20</code><button type="button" class="ofcp" data-code="EYES20">Copy code</button></div><small class="ofv">Sample offer. Valid until 31 March 2027.</small></article>
 <article class="ofc" data-cat="Health and wellbeing" style="--oc:#d64533"><div class="ofb"><span class="ofi">P</span><div><b>Pure Gym</b><small>Health and wellbeing</small></div></div><div class="ofh"><strong>10% off</strong> gym membership</div><p>Keep drivers fit and well with a discounted monthly membership.</p><div class="ofcode"><code>GYM10</code><button type="button" class="ofcp" data-code="GYM10">Copy code</button></div><small class="ofv">Sample offer. Valid until 31 March 2027.</small></article>
 <article class="ofc" data-cat="Food and drink" style="--oc:#a0522d"><div class="ofb"><span class="ofi">H</span><div><b>Harvester</b><small>Food and drink</small></div></div><div class="ofh"><strong>15% off</strong> your total bill</div><p>Sit-down meals for the team, any day of the week, in any restaurant.</p><div class="ofcode"><code>HARV15</code><button type="button" class="ofcp" data-code="HARV15">Copy code</button></div><small class="ofv">Sample offer. Valid until 31 March 2027.</small></article>
+
+<article class="ofc" data-cat="Travel" style="--oc:#1d7a8c"><div class="ofb"><span class="ofi">E</span><div><b>Enterprise Van Hire</b><small>Travel</small></div></div><div class="ofh"><strong>15% off</strong> short-term van hire</div><p>Cover a busy week or a vehicle off the road with a hire van, booked in minutes.</p><div class="ofcode"><code>HIRE15</code><button type="button" class="ofcp" data-code="HIRE15">Copy code</button></div><small class="ofv">Sample offer. Valid until 31 March 2027.</small></article>
+
+<article class="ofc" data-cat="Leisure" style="--oc:#b0338a"><div class="ofb"><span class="ofi">M</span><div><b>Merlin Entertainments</b><small>Leisure</small></div></div><div class="ofh"><strong>25% off</strong> day tickets</div><p>A day out for your team and their families at theme parks and attractions.</p><div class="ofcode"><code>DAYOUT25</code><button type="button" class="ofcp" data-code="DAYOUT25">Copy code</button></div><small class="ofv">Sample offer. Valid until 31 March 2027.</small></article>
 </div>
 </div></div>
 <script>(function(){function go(){var on=location.hash.slice(1)==="member-offers";document.body.classList.toggle("offmode",on);if(on)window.scrollTo(0,0)}window.addEventListener("hashchange",go);go();
@@ -2494,7 +2548,7 @@ var b=$("ma");if(b&&!inL)b.onclick=function(){add(cur.r,cur.n,cur.d);this.textCo
 load();render();getData().then(sync);window.fmRl_mot=function(){load();render();getData().then(sync)};
 })();
 (function(){
-var K="fm_ved",L=[],$=function(i){return document.getElementById(i)},cur=null;
+var K="fm_ved",L=[],$=function(i){return document.getElementById(i)},cur=null,PG=0,PS=5,dl=null;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
 function load(){try{L=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){L=[]}if(!Array.isArray(L))L=[]}
 function save(){try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}}
@@ -2504,15 +2558,33 @@ function days(s){var t=new Date();t.setHours(0,0,0,0);return Math.round((new Dat
 function st(x){if(x.s)return["SORN","#6b7b76"];var n=days(x.d);return n<0?["Untaxed","#c0392b"]:n<=30?["Due soon","#b9770e"]:["Taxed","#1e8449"]}
 function pill(x){var s=st(x);return '<span class="pill" style="color:'+s[1]+'">'+s[0]+'</span>'}
 function norm(v){return v.toUpperCase().replace(/\s/g,"")}
-function add(r,nm,d,s){L=L.filter(function(x){return x.r!==r});L.push({r:r,n:nm,d:d,s:!!s});save();render()}
+function add(r,nm,d,s){L=L.filter(function(x){return x.r!==r});L.push({r:r,n:nm,d:d,s:!!s});save();PG=0;render()}
+function pager(pages){var n=L.length,a=n?PG*PS+1:0,b=Math.min(n,PG*PS+PS);
+$("vcount").textContent=n?"Showing "+a+"\u2013"+b+" of "+n+" vehicle"+(n===1?"":"s"):"";
+$("vexp").hidden=!n;
+$("vpg").innerHTML=n>PS?'<button type="button" class="vbtn" data-p="-1"'+(PG<=0?" disabled":"")+'>\u2190 Previous 5</button><span class="vpn">Page '+(PG+1)+" of "+pages+'</span><button type="button" class="vbtn" data-p="1"'+(PG>=pages-1?" disabled":"")+'>Next 5 \u2192</button>':""}
+function vcell(v){v=v==null?"":String(v);if(/^[=+@\-]/.test(v)&&isNaN(Number(v)))v="'"+v;return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function vcsv(){var rows=[["Registration","Vehicle","VED due date","Status","Days left"]];
+L.forEach(function(x){var n=days(x.d);rows.push([x.r,x.n||"Vehicle",x.s?"":x.d,st(x)[0],x.s?"":n])});
+return rows.map(function(r){return r.map(vcell).join(",")}).join("\r\n")+"\r\n"}
+function vsay(m){var e=$("vmsg");e.textContent=m;if(m)setTimeout(function(){if(e.textContent===m)e.textContent=""},4000)}
+function vexport(){if(!L.length){vsay("Nothing to export yet.");return}
+var fn="fleetpride-ved-"+iso(new Date())+".csv",data=vcsv();
+if(dl){dl.save({filename:fn,data:data}).then(function(){vsay("Exported "+L.length+" vehicle"+(L.length===1?"":"s")+".")}).catch(function(e){if(e&&e.code==="declined")return;vsay("Could not save the file.")});return}
+try{var b=new Blob(["\ufeff"+data],{type:"text/csv;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);vsay("Exported "+L.length+" vehicle"+(L.length===1?"":"s")+".")}catch(e){vsay("Export is not available in this view.")}}
+
 function render(){
 L.sort(function(a,b){return a.s!==b.s?(a.s?1:-1):(a.d<b.d?-1:1)});
 var c={Taxed:0,"Due soon":0,Untaxed:0,SORN:0};L.forEach(function(x){c[st(x)[0]]++});
 $("vsum").innerHTML=L.length?["Taxed","Due soon","Untaxed","SORN"].map(function(k){return '<div class="vt vt-'+k.replace(" ","").toLowerCase()+'"><b>'+c[k]+'</b><span>'+k+'</span></div>'}).join(""):"";
-$("vlist").innerHTML=L.length?L.map(function(x){var n=days(x.d),t=x.s?"Declared off the road":(n<0?"VED expired "+fmt(new Date(x.d+"T00:00:00"))+" · "+Math.abs(n)+" days ago":"VED due "+fmt(new Date(x.d+"T00:00:00"))+" · "+(n===0?"today":n+" days left"));
+var pages=Math.max(1,Math.ceil(L.length/PS));if(PG>=pages)PG=pages-1;if(PG<0)PG=0;pager(pages);var VS=L.slice(PG*PS,PG*PS+PS);
+$("vlist").innerHTML=L.length?VS.map(function(x){var n=days(x.d),t=x.s?"Declared off the road":(n<0?"VED expired "+fmt(new Date(x.d+"T00:00:00"))+" · "+Math.abs(n)+" days ago":"VED due "+fmt(new Date(x.d+"T00:00:00"))+" · "+(n===0?"today":n+" days left"));
 return '<div class="trow vs-'+st(x)[0].replace(" ","").toLowerCase()+'"><span class="plate">'+esc(x.r)+'</span><span class="nm">'+esc(x.n||"Vehicle")+'<small>'+t+'</small></span>'+pill(x)+'<button data-t="'+esc(x.r)+'">'+(x.s?"Back on road":"Mark SORN")+'</button><button data-r="'+esc(x.r)+'">Remove</button></div>'}).join(""):'<div class="vempty"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 32V16h22v16M28 22h8l6 6v4H28"/><circle cx="14" cy="34" r="4"/><circle cx="34" cy="34" r="4"/></svg><b>No vehicles in your monitor yet</b><span>Add a vehicle above, or load the sample fleet to see how it works.</span></div>'}
 $("vlist").onclick=function(e){var r=e.target.getAttribute("data-r"),t=e.target.getAttribute("data-t");
 if(r){L=L.filter(function(x){return x.r!==r})}else if(t){L.forEach(function(x){if(x.r===t)x.s=!x.s})}else return;save();render()};
+$("vexp").onclick=vexport;
+$("vpg").onclick=function(e){var b=e.target.closest("button[data-p]");if(!b||b.disabled)return;PG+=Number(b.getAttribute("data-p"));render();var c=$("vbar");if(c&&c.scrollIntoView)c.scrollIntoView({block:"nearest"})};
+if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)dl=d}).catch(function(){});
 $("vl").onsubmit=function(e){e.preventDefault();var r=norm($("vr").value);
 if(!/^[A-Z0-9]{2,8}$/.test(r)){$("vo").innerHTML='<div class="err">Enter a valid registration, e.g. AB21 CDE</div>';return}
 var h=0,i;for(i=0;i<r.length;i++)h=(h*31+r.charCodeAt(i))>>>0;
@@ -3597,9 +3669,9 @@ caWr(a);render()});
 function accrInfo(m){var k="fm_accr_"+String(m.email||m.name||"").toLowerCase(),o=null;try{o=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}
 if(o&&o.no&&o.exp)return o;var h=0,t=String(m.email||m.name||"x").toLowerCase();for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;
 var d=new Date();d.setDate(d.getDate()+200+h%160);o={no:"FPM-"+(1000+h%9000),exp:iso(d),veh:6+h%19};try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}return o}
-function accrBox(m){var BSM='<h3 style="margin:16px 0 6px;font-size:16px">Your Business Support Manager</h3><dl class="mkv"><dt>Name</dt><dd>Hannah Whitfield</dd><dt>Role</dt><dd>Fleetpride Business Support Manager</dd><dt>Phone</dt><dd>0300 555 0145</dd><dt>Email</dt><dd>business.support@fleetpride.example</dd><dt>Hours</dt><dd>Mon-Fri 8.30am-5pm</dd></dl>';
+function accrBox(m){var BSM='<div class="accpan accbsm"><h3>Your Business Support Manager</h3><div class="bsmwho"><span class="bsmav" aria-hidden="true">HW</span><div><b>Hannah Whitfield</b><small>Fleetpride Business Support Manager</small></div></div><dl class="acckv"><dt>Phone</dt><dd>0300 555 0145</dd><dt>Email</dt><dd>business.support@fleetpride.example</dd><dt>Hours</dt><dd>Mon-Fri 8.30am-5pm</dd></dl></div>';
 if(m.admin)return{mem:BSM,bsm:""};var o=accrInfo(m),n=days(o.exp),st=n<0?["Expired","#c0392b"]:n<=60?["Renews in "+n+" days","#b9770e"]:["Active","#1e8449"];
-return{mem:'<h3 style="margin:0 0 6px;font-size:16px">Fleet membership</h3><dl class="mkv"><dt>Membership number</dt><dd>'+esc(o.no)+'</dd><dt>Expiry date</dt><dd>'+new Date(o.exp+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+' <span class="pill" style="color:'+st[1]+';margin-left:6px">'+st[0]+'</span></dd><dt>Vehicles on membership</dt><dd>'+o.veh+'</dd></dl>',bsm:BSM}}
+return{mem:'<div class="accpan accmemb"><div class="accmh"><h3>Fleet membership</h3><span class="pill" style="color:'+st[1]+'">'+st[0]+'</span></div><dl class="accstat"><div><dt>Membership number</dt><dd>'+esc(o.no)+'</dd></div><div><dt>Expiry date</dt><dd>'+new Date(o.exp+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+'</dd></div><div><dt>Vehicles on membership</dt><dd>'+o.veh+'</dd></div></dl></div>',bsm:BSM}}
 function render(){var m=getMem();if(!m)return;if(!m.admin){var sx=false;acRd().forEach(function(z){if(z.email===String(m.email).toLowerCase()&&z.suspended)sx=true});if(sx){logout();return}}caSeed(false);acSeed();var first=nameOf(m).split(" ")[0],fresh=!!m.fresh;var AB=accrBox(m);
 var KS={mot:"fm_mot",ved:"fm_ved",ins:"fm_ins",pmi:"fm_pmi"},regs={},items=[];
 rd(KS.mot).forEach(function(x){regs[x.r]=1;var n=days(x.d);if(n<=30)items.push({n:n,t:"MOT",r:x.r,h:"#fleet-mot"})});
@@ -3620,7 +3692,7 @@ if(!has)h+='<p style="color:var(--muted);margin:0 0 12px">Nothing tracked yet. A
 else if(!items.length)h+='<p style="margin:0;color:var(--muted)">Nothing needs attention in the next 30 days. Well done!</p>';
 else h+=items.slice(0,6).map(function(x){return'<a class="mitem" href="'+x.h+'"><span><b>'+esc(x.t)+'</b> · '+esc(x.r)+'<small>'+when(x.n)+'</small></span><span class="pill" style="color:'+(x.n<0?"#c0392b":"#b9770e")+'">'+(x.n<0?"Overdue":"Due soon")+'</span></a>'}).join("");
 h+='</div>';
-h+='<div class="card mc macc"><h2>Your accreditation</h2><div class="accrow"><ul class="msteps"><li class="done"><i>✓</i>Account created</li><li class="'+(has?"done":"")+'"><i>'+(has?"✓":"2")+'</i>Add your vehicles and drivers</li><li><i>3</i>Book your assessment</li><li><i>4</i>Receive your Fleetpride</li></ul><div class="accmem">'+AB.mem+'</div></div>'+AB.bsm+'<div class="maccb"><svg viewBox="0 0 96 96" width="64" height="64" aria-hidden="true"><rect x="3" y="3" width="90" height="90" rx="24" fill="#fff"/><path d="M28 50l15 15 28-31" fill="none" stroke="#157a68" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Fleetpride</b><small>EXCELLENCE SCHEME</small><p>Safer roads. Smarter fleets. Greener journeys.</p></div></div></div>';
+h+='<div class="card mc macc"><h2>Your accreditation</h2><ul class="msteps"><li class="done"><i>✓</i>Account created</li><li class="'+(has?"done":"")+'"><i>'+(has?"✓":"2")+'</i>Add your vehicles and drivers</li><li><i>3</i>Book your assessment</li><li><i>4</i>Receive your Fleetpride accreditation</li></ul><div class="accrow">'+AB.mem+AB.bsm+'</div><div class="maccb"><svg viewBox="0 0 96 96" width="64" height="64" aria-hidden="true"><rect x="3" y="3" width="90" height="90" rx="24" fill="#fff"/><path d="M28 50l15 15 28-31" fill="none" stroke="#157a68" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Fleetpride</b><small>EXCELLENCE SCHEME</small><p>Safer roads. Smarter fleets. Greener journeys.</p></div></div></div>';
 h+='<div class="card mc chcard" id="mmot"></div><div class="card mc chcard" id="mpmi"></div>';
 h+=caCard()+'<div class="card mc chcard" id="mcac"></div>';
 h+='<div class="mgrid">'+(m.admin?'':'<div class="card mc"><h2>Your member discounts</h2>'+[["RAC","10% off fleet breakdown cover"],["Aviva","5% off commercial insurance"],["Pure Gym","10% off gym membership"],["Harvester","15% member discount"]].map(function(d){return'<div class="mitem"><b>'+d[0]+'</b><span>'+d[1]+'</span></div>'}).join("")+'<p style="margin:12px 0 0"><a href="#member-offers" style="color:var(--brand);font-weight:700">See all member benefits →</a></p></div>');
@@ -4309,7 +4381,7 @@ if(d)d.save({filename:name,data:blob}).then(function(){say("Downloaded "+name)})
 if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)window.__dcdl=d}).catch(function(){});
 function dataBlob(u){var p=u.split(","),mt=(p[0].match(/:(.*?);/)||[])[1]||"application/octet-stream",b=atob(p[1]),n=b.length,x=new Uint8Array(n);while(n--)x[n]=b.charCodeAt(n);return new Blob([x],{type:mt})}
 function build(pg){var C=PAGES[pg],v=document.createElement("div");v.className="dcv";v.id="dc_"+pg;
-v.innerHTML='<div class="wrap" style="max-width:1400px;padding-top:36px;padding-bottom:64px"><a href="#members" class="more" style="margin:0 0 20px">&larr; Back to members area</a><div class="dchd"><small>Members only</small><h1>'+esc(C.title)+'</h1><p>'+esc(C.lead)+'</p></div><div class="dcst"></div>'+
+v.innerHTML='<div class="wrap" style="max-width:1400px;padding-top:36px;padding-bottom:64px"><a href="#members" class="more" style="margin:0 0 20px">&larr; Back to members area</a><div class="dchd"><div class="nwtm" role="img" aria-label="Northway Haulage"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="15" fill="#0a1d3d"/><rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="#f5a13a" stroke-width="2.5"/><path d="M17 43V20l30 23V20" fill="none" stroke="#f5a13a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52h8M28 52h8M42 52h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span class="nwhw"><b>NORTHWAY</b><span>HAULAGE</span></span></div><small>Members only</small><h1>'+esc(C.title)+'</h1><p>'+esc(C.lead)+'</p></div><div class="dcst"></div>'+
 '<div class="dcbar"><input type="search" class="q" placeholder="Search by name, reference or provider" aria-label="Search"><select class="cf" aria-label="Category"><option value="">All categories</option>'+C.cats.map(function(c){return'<option>'+esc(c)+'</option>'}).join("")+'</select><span class="sp"></span><button type="button" class="btn2 pri addb">+ '+esc(C.add)+'</button></div>'+
 '<form class="card mc dcform" novalidate><h2 style="margin:0 0 12px">'+esc(C.add)+'</h2><div class="g"><div class="full"><label>Name</label><input class="f-t" maxlength="120"></div><div><label>Category</label><select class="f-c">'+C.cats.map(function(c){return'<option>'+esc(c)+'</option>'}).join("")+'</select></div><div><label>'+esc(C.ref)+'</label><input class="f-r" maxlength="40"></div><div><label>'+esc(C.who)+'</label><input class="f-w" maxlength="80"></div><div><label>'+esc(C.d1)+'</label><input type="date" class="f-1"></div><div><label>'+esc(C.d2)+'</label><input type="date" class="f-2"></div><div><label>Attach a file (optional, up to 1 MB)</label><input type="file" class="f-f" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"></div><div class="full"><label>Notes</label><textarea class="f-n" rows="2" maxlength="400"></textarea></div></div><p class="err" role="alert"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button type="submit" class="btn2 pri">Save</button><button type="button" class="btn2 canc">Cancel</button></div></form>'+
 '<div class="dctw"><table class="dct"><thead><tr><th>Name</th><th>Category</th><th>'+esc(C.ref)+'</th><th>'+esc(C.who)+'</th><th>'+esc(C.d1)+'</th><th>'+esc(C.d2)+'</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div><p class="dcnote">'+""+'</p></div><div class="dcov"><div class="dcmd" role="dialog" aria-modal="true"></div></div>';
