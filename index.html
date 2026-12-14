@@ -4182,7 +4182,6 @@ function go(h){ss();location.replace(location.pathname+location.search+h)}
 var su=W.querySelector('a[href="#signup"]');if(su)su.addEventListener("click",function(e){e.preventDefault();go("#signup")});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&W.classList.contains("on"))go("#")});
 window.addEventListener("hashchange",function(){if(location.hash.slice(1)!=="welcome")ss();route()});
-if(!location.hash.slice(1)&&!gs()&&!member()){location.replace(location.pathname+location.search+"#welcome")}
 route()})();</script>
 <script>(function(){
 var B=document.getElementById("demobn");if(!B)return;
