@@ -1475,12 +1475,48 @@ footer .legal{margin-top:12px;padding-top:10px;font-size:12px}
 #fl .btn{padding:11px 20px;font-size:16px}
 #fl .note{margin:8px 0 0}
 @media(max-width:700px){#auth:not(:has(#fs:not([hidden]))) .ac{padding:18px 18px}}
+body.nwbrand{--bg:#eef3fa;--brand:#15386b;--brand-d:#0c2347;--line:#d5deee;--hero:#0a1d3d;--head:#0a1d3d;--accent:#f5a13a}
+#nwhero,.nwhd{display:none}
+body.nwbrand #nwhero{display:block}
+body.nwbrand .nwhd{display:flex}
+body.nwbrand header.main .logo{display:none}
+body.nwbrand .top{background:#0a1d3d!important}
+body.nwbrand header.main{box-shadow:0 2px 16px rgba(10,29,61,.12)}
+.nwhd{align-items:center;gap:10px;text-decoration:none;color:inherit}
+.nwhd svg{width:40px;height:40px;flex:none}
+.nwhw{line-height:1.05}.nwhw b{display:block;font-size:19px;font-weight:800;letter-spacing:.12em;color:#0c2347}
+.nwhw span{display:block;font-size:11px;font-weight:800;letter-spacing:.34em;color:#d9821a;margin-top:3px}
+#nwhero{background:linear-gradient(110deg,#0a1d3d 0%,#15386b 62%,#1c4a85 100%);color:#fff;position:relative;overflow:hidden}
+#nwhero:before{content:"";position:absolute;right:-70px;top:-110px;width:340px;height:340px;border-radius:50%;background:rgba(245,161,58,.15)}
+#nwhero .nwh{position:relative;max-width:1120px;margin:0 auto;padding:22px 20px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#nwhero .nwhl2{display:flex;align-items:center;gap:14px}
+#nwhero .nwhl2 svg{width:64px;height:64px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
+#nwhero .nwhw b{font-size:28px;color:#fff}#nwhero .nwhw span{font-size:14px;color:#f5a13a}
+#nwhero .nwhr{text-align:right}#nwhero .nwhr b{display:block;font-size:18px}#nwhero .nwhr span{font-size:13px;color:#c9d8f0}#nwhero .nwhr i{font-style:normal;color:#f5a13a}
+#nwhero .nwroad{height:6px;background:repeating-linear-gradient(90deg,#f5a13a 0 38px,transparent 38px 62px);opacity:.9}
+body.nwbrand #membersview{background:transparent}
+body.nwbrand #membersview .wrap{padding-top:28px!important}
+body.nwbrand #mcontent h1{color:#0c2347}
+body.nwbrand #mcontent h2,body.nwbrand #mcontent h3{color:#15386b}
+body.nwbrand #mcontent .card.mc{border-color:#d5deee;box-shadow:0 8px 26px rgba(10,29,61,.08)}
+body.nwbrand #mcontent a.mtile{--c:#15386b!important;background:#eaf0fa!important;border-top-color:#15386b}
+body.nwbrand #mcontent a.mtile:nth-child(even){--c:#f5a13a!important;background:#fff4e2!important;border-top-color:#f5a13a}
+body.nwbrand #mcontent .mstat{background:#e8eef8}
+body.nwbrand #mcontent .mstat b{color:#15386b}
+body.nwbrand #mcontent .btn:not(.o){background:#f5a13a;color:#1a1204}
+body.nwbrand #mcontent .btn.o{border-color:#15386b;color:#15386b}
+body.nwbrand #mcontent .macc li.done:before,body.nwbrand #mcontent .msteps li.done:before{background:#15386b}
+body.nwbrand #mcontent a{color:#15386b}
+body.nwbrand #mcontent a.mtile,body.nwbrand #mcontent .btn{color:inherit}
+body.nwbrand #mcontent a.mtile{color:#0c2347}
+body.nwbrand footer{background:#0a1d3d}
+@media(max-width:700px){#nwhero .nwh{padding:16px 16px 20px}#nwhero .nwhl2 svg{width:52px;height:52px}#nwhero .nwhw b{font-size:22px}#nwhero .nwhr{text-align:left}.nwhd .nwhw span{display:none}}
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap"><span>📞 0300 555 0142 · Mon–Fri 8.30am–5pm</span><nav><a href="#">Help</a><a href="#">Contact</a><a href="#login">Member login</a></nav></div></div>
 <header class="main"><div class="wrap">
-<a class="logo" href="#"><i>✓</i><span>Fleetpride<small>Excellence Scheme</small></span></a>
+<a class="logo" href="#"><i>✓</i><span>Fleetpride<small>Excellence Scheme</small></span></a><a class="nwhd" href="#members" aria-label="Northway Haulage members area"><svg viewBox="0 0 64 64" role="img" aria-label="Northway Haulage logo"><rect width="64" height="64" rx="15" fill="#0a1d3d"/><rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="#f5a13a" stroke-width="2.5"/><path d="M17 43V20l30 23V20" fill="none" stroke="#f5a13a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52h8M28 52h8M42 52h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span class="nwhw"><b>NORTHWAY</b><span>HAULAGE</span></span></a>
 <nav class="links"><a href="#why-join">Why Fleetpride</a><a href="#fleetpride-standard">The Fleetpride Standard</a><a href="#fleet-manager" id="nfl" hidden>Fleet Management</a><a href="#drivers" id="ndr" hidden>Driver Records</a><a href="#about-us">About us</a></nav>
 <span style="display:flex;gap:10px;align-items:center"><a class="btn wh" href="#login"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1500"/><circle cx="16" cy="16" r="12.6" fill="none" stroke="#5b4a1f" stroke-width="1"/><circle cx="16" cy="16" r="10" fill="#ffe7b8"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#1b1500" stroke-width="1"/><g fill="#1b1500"><circle cx="22.2" cy="16" r="1.4"/><circle cx="20.4" cy="20.4" r="1.4"/><circle cx="16" cy="22.2" r="1.4"/><circle cx="11.6" cy="20.4" r="1.4"/><circle cx="9.8" cy="16" r="1.4"/><circle cx="11.6" cy="11.6" r="1.4"/><circle cx="16" cy="9.8" r="1.4"/><circle cx="20.4" cy="11.6" r="1.4"/><circle cx="16" cy="16" r="3.3"/></g><circle cx="16" cy="16" r="1.2" fill="#ffe7b8"/></svg>Log in</a><a class="btn wh" href="#signup"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1500"/><circle cx="16" cy="16" r="12.6" fill="none" stroke="#5b4a1f" stroke-width="1"/><circle cx="16" cy="16" r="10" fill="#ffe7b8"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#1b1500" stroke-width="1"/><g fill="#1b1500"><circle cx="22.2" cy="16" r="1.4"/><circle cx="20.4" cy="20.4" r="1.4"/><circle cx="16" cy="22.2" r="1.4"/><circle cx="11.6" cy="20.4" r="1.4"/><circle cx="9.8" cy="16" r="1.4"/><circle cx="11.6" cy="11.6" r="1.4"/><circle cx="16" cy="9.8" r="1.4"/><circle cx="20.4" cy="11.6" r="1.4"/><circle cx="16" cy="16" r="3.3"/></g><circle cx="16" cy="16" r="1.2" fill="#ffe7b8"/></svg>Join now</a></span></div></header>
 <div id="demobn" role="region" aria-label="Demo account"><div class="dbi">
@@ -2114,7 +2150,7 @@ try{navigator.clipboard.writeText(code).then(done,fb)}catch(x){fb()}})})()</scri
 <p style="margin-top:26px"><a class="btn" href="#register-interest">Join now</a> <a class="btn ghost" href="#levels-of-recognition" style="margin-left:6px">Compare recognition levels</a></p>
 </div></div>
 <div id="tsview"><div class="wrap" style="padding-top:36px;padding-bottom:56px"><div id="tscontent"></div></div></div>
-<div id="membersview"><div class="wrap" style="padding-top:36px;padding-bottom:56px"><div id="mcontent"></div></div></div>
+<div id="membersview"><div id="nwhero"><div class="nwh"><div class="nwhl2"><svg viewBox="0 0 64 64" role="img" aria-label="Northway Haulage logo"><rect width="64" height="64" rx="15" fill="#0a1d3d"/><rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="#f5a13a" stroke-width="2.5"/><path d="M17 43V20l30 23V20" fill="none" stroke="#f5a13a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52h8M28 52h8M42 52h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><div class="nwhw"><b>NORTHWAY</b><span>HAULAGE</span></div></div><div class="nwhr"><b>Fleet portal</b><span>Powered by Fleetpride <i aria-hidden="true">✓</i></span></div></div><div class="nwroad" aria-hidden="true"></div></div><div class="wrap" style="padding-top:36px;padding-bottom:56px"><div id="mcontent"></div></div></div>
 
 <section id="training" style="padding-top:0"><div class="wrap">
 <h2>Training and toolkits</h2>
@@ -4219,6 +4255,14 @@ document.getElementById("dbgo").onclick=function(){window.fmDemoPrefill=true;loc
 document.querySelectorAll("#demobn a[href=\"#welcome\"]").forEach(function(a){a.addEventListener("click",function(){window.fmDemoPrefill=true})});
 document.getElementById("demobn").addEventListener("click",function(e){if(e.target.closest("button,a,code"))return;var sel=window.getSelection&&String(window.getSelection());if(sel)return;window.fmDemoPrefill=true;location.hash="#welcome"});
 window.addEventListener("hashchange",sync);window.addEventListener("storage",sync);sync()})();</script>
+<script>(function(){
+var B=document.body,busy=false;
+function nw(){if(busy)return;busy=true;var on=false;
+try{if(B.classList.contains("membermode")){var m=JSON.parse(localStorage.getItem("fm_member")||"null");on=!!(m&&/northway/i.test(String(m.email||"")+" "+String(m.company||"")))}}catch(e){}
+if(B.classList.contains("nwbrand")!==on)B.classList.toggle("nwbrand",on);
+busy=false}
+new MutationObserver(nw).observe(B,{attributes:true,attributeFilter:["class"]});
+window.addEventListener("hashchange",nw);window.addEventListener("storage",nw);nw()})();</script>
 <script>(function(){
 var host=location.hostname,okHost=!/claudeusercontent|claude\.ai/.test(host);
 var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
