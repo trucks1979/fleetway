@@ -2524,13 +2524,13 @@ function days(s){var t=new Date();t.setHours(0,0,0,0);return Math.round((new Dat
 function st(n){return n<0?["Expired","#c0392b"]:n<=30?["Due soon","#b9770e"]:["Valid","#1e8449"]}
 function pill(n){var s=st(n);return '<span class="pill" style="color:'+s[1]+'">'+s[0]+'</span>'}
 function norm(v){return v.toUpperCase().replace(/\s/g,"")}
-function add(r,nm,d){L=L.filter(function(x){return x.r!==r});L.push({r:r,n:nm,d:d});save();render()}
+var TPG=0;function add(r,nm,d){L=L.filter(function(x){return x.r!==r});L.push({r:r,n:nm,d:d});TPG=0;save();render()}
 function render(){
-L.sort(function(a,b){return a.d<b.d?-1:1});
+L.sort(function(a,b){return a.d<b.d?-1:1});TPG=fmPg.clamp(TPG,L.length);
 var c=[0,0,0];L.forEach(function(x){var n=days(x.d);c[n<0?2:n<=30?1:0]++});
 $("ts").innerHTML=L.length?pill(100)+' '+c[0]+' &nbsp; '+pill(10)+' '+c[1]+' &nbsp; '+pill(-1)+' '+c[2]:"";
-$("tl2").innerHTML=L.length?L.map(function(x){var n=days(x.d),t=n<0?Math.abs(n)+" days overdue":n===0?"expires today":n+" days left";
-return '<div class="trow"><span class="plate">'+esc(x.r)+'</span><span class="nm">'+esc(x.n||"Vehicle")+'<small>Expires '+fmt(new Date(x.d+"T00:00:00"))+' · '+t+'</small></span>'+pill(n)+'<button data-r="'+esc(x.r)+'">Remove</button></div>'}).join(""):'<p style="color:var(--muted)">No vehicles yet. Add one above or load the sample fleet.</p>'}
+$("tl2").innerHTML=L.length?L.slice(TPG*5,TPG*5+5).map(function(x){var n=days(x.d),t=n<0?Math.abs(n)+" days overdue":n===0?"expires today":n+" days left";
+return '<div class="trow"><span class="plate">'+esc(x.r)+'</span><span class="nm">'+esc(x.n||"Vehicle")+'<small>Expires '+fmt(new Date(x.d+"T00:00:00"))+' · '+t+'</small></span>'+pill(n)+'<button data-r="'+esc(x.r)+'">Remove</button></div>'}).join(""):'<p style="color:var(--muted)">No vehicles yet. Add one above or load the sample fleet.</p>';fmPg.mount($("tl2"),L.length,TPG,function(d){TPG+=d;render()})}
 $("tl2").onclick=function(e){var r=e.target.getAttribute("data-r");if(r){L=L.filter(function(x){return x.r!==r});save();render()}};
 $("mf").onsubmit=function(e){e.preventDefault();var r=norm($("tr").value),d=$("td2").value;
 if(!/^[A-Z0-9]{2,8}$/.test(r)){$("te").textContent="Enter a valid registration";return}
