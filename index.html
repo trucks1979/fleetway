@@ -1511,6 +1511,19 @@ body.nwbrand #mcontent a.mtile,body.nwbrand #mcontent .btn{color:inherit}
 body.nwbrand #mcontent a.mtile{color:#0c2347}
 body.nwbrand footer{background:#0a1d3d}
 @media(max-width:700px){#nwhero .nwh{padding:16px 16px 20px}#nwhero .nwhl2 svg{width:52px;height:52px}#nwhero .nwhw b{font-size:22px}#nwhero .nwhr{text-align:left}.nwhd .nwhw span{display:none}}
+#welcome.on{align-items:flex-start;justify-content:center}
+#welcome .wcin{margin-block:auto}
+#welcome .wcdemo{grid-column:1/-1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:20px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-rows:auto 1fr auto;gap:6px 36px;align-items:start}
+#welcome .wcdh{display:flex;align-items:center;gap:14px;grid-column:1}
+#welcome .wcdh svg{width:54px;height:54px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.3))}
+#welcome .wcdh .wceye{margin:0 0 2px;font-size:12px}
+#welcome .wcdh h2{margin:0;font-size:24px;line-height:1.1;color:#fff}
+#welcome .wcdp{grid-column:1;margin:8px 0 0;font-size:15px;line-height:1.5;color:#d6efe9}
+#welcome .wcdl{grid-column:2;grid-row:1/span 2;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+#welcome .wcdl dt{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffc65c}
+#welcome .wcdl dd{margin:2px 0 0;font-size:15px;line-height:1.4;color:#fff}
+#welcome .wcdn{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:#b7ddd4}
+@media(max-width:760px){#welcome .wcdemo{grid-template-columns:minmax(0,1fr);padding:18px;gap:10px}#welcome .wcdp,#welcome .wcdl{grid-column:1;grid-row:auto}#welcome .wcdl{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -2248,6 +2261,10 @@ body.mkmode>footer{margin-top:auto}
 <a class="wco" id="wce" href="#"><b>Explore Fleetpride</b><span>See how the Standard works and what it costs.</span></a>
 <a class="wco" id="wcr" href="#register-interest"><b>Register your interest</b><span>Tell us about your fleet and start the conversation.</span></a>
 </div><p class="wcs">New to Fleetpride? <a href="#signup">Create an account</a></p></div>
+<section class="wcdemo" aria-labelledby="wcdt"><div class="wcdh"><svg viewBox="0 0 64 64" role="img" aria-label="Northway Haulage logo"><rect width="64" height="64" rx="15" fill="#0a1d3d"/><rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="#f5a13a" stroke-width="2.5"/><path d="M17 43V20l30 23V20" fill="none" stroke="#f5a13a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52h8M28 52h8M42 52h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><div><p class="wceye">The demo company</p><h2 id="wct2"><span id="wcdt">Northway Haulage Ltd</span></h2></div></div>
+<p class="wcdp">A made-up regional haulage and distribution firm, set up so you can try Fleetpride with realistic records. Log in as its manager, Sarah Mitchell, to see the tools as a member would use them.</p>
+<dl class="wcdl"><div><dt>Fleet</dt><dd>24 vehicles on membership, 10 loaded into the fleet tools</dd></div><div><dt>Vehicle mix</dt><dd>Trucks, vans and trailers, with tail lifts and cranes</dd></div><div><dt>Drivers</dt><dd>55 driver records</dd></div><div><dt>Workshop</dt><dd>In-house workshop plus partner garages</dd></div><div><dt>Team</dt><dd>Transport Manager, Workshop Manager and Fleet Admin</dd></div><div><dt>Status</dt><dd>Active Fleetpride member</dd></div></dl>
+<p class="wcdn">Everything here is invented. Nothing you do is sent or stored on a server.</p></section>
 </div></div>
 <div id="auth" role="dialog" aria-modal="true" aria-label="Account"><div class="ab">
 <div class="top2"><a class="logo" href="#"><i>✓</i><span>Fleetpride</span></a><button class="x" id="ax">✕ Close</button></div>
