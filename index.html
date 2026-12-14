@@ -3735,7 +3735,7 @@ tiles.push(["🛡️","Fleet Certificates, Memberships and Insurance","Renewal d
 tiles.push(["🔍","External Audits &amp; Assessments","Audit reports, results and next due dates","#fleet-audits","#2f9a9a"]);
 tiles.push(["🤝","Contractor Approval","Approved contractors and re-approval dates","#fleet-contractors","#c2578a"]);
 tiles.push(["📣","Marketing materials","Certificate, livery, email footer and logo","#member-marketing","#d9a21b"]);
-var h='<div class="mh"><div><h1>'+(fresh?"Welcome":"Welcome back")+', '+esc(first)+(m.admin?' <span class="pill" style="font-size:14px;vertical-align:middle">Administrator</span>':'')+'</h1><p>'+(function(){var nb=m.admin===true||/northway/i.test(String(m.email||"")+" "+String(m.company||"")),a=nb?"Northway Haulage":"Fleetpride";return fresh?"Your account is ready. Here is your "+a+" members area.":"Your "+a+" members area."})()+'</p></div><button type="button" class="btn o lo2" style="cursor:pointer;font:inherit;font-weight:700">Log out</button></div>';
+var h='<div class="mh"><div><h1>'+(fresh?"Welcome":"Welcome back")+', '+esc(first)+(m.admin?' <span class="pill" style="font-size:14px;vertical-align:middle">Administrator</span>':'')+'</h1><p>'+(function(){var nb=m.admin===true||/northway/i.test(String(m.email||"")+" "+String(m.company||"")),a=nb?"Northway Haulage":"Fleetpride";return fresh?"Your account is ready. Here is your "+a+" members area.":"Your "+a+" members area."})()+'</p></div><div class="mhb">'+(m.admin?'<a class="btn" id="mhadm" href="#admin">&#9881; Admin settings</a>':'')+'<button type="button" class="btn o lo2" style="cursor:pointer;font:inherit;font-weight:700">Log out</button></div></div>';
 h+='<div class="card mc"><h2>Quick access</h2><p class="qa-sub" style="margin:-4px 0 14px;color:var(--muted)">Click on the following section tabs to access.</p><div class="mtiles">'+tiles.filter(function(t){return !(m.admin&&t[1]==="Latest Fleet News")}).map(function(t){return'<a class="mtile" style="--c:'+t[4]+'" href="'+t[3]+'"'+(t[1]==="Create New Account"?' data-acq="1"':"")+'><span class="mi2">'+t[0]+'</span><b>'+t[1]+'</b><small>'+t[2]+'</small></a>'}).join("")+'</div></div>';
 h+='<div class="mgrid"><div class="card mc"><h2>Your fleet at a glance</h2><div class="mstat"><div><b>'+veh+'</b>vehicles tracked</div><div><b>'+items.length+'</b>need attention</div><div><b>'+drv+'</b>driver records</div></div>';
 if(!has)h+='<p style="color:var(--muted);margin:0 0 12px">Nothing tracked yet. Add your first vehicle or driver record to get started.</p><a class="btn" href="#fleet-ved" style="margin-right:8px">Open Fleet Management</a><a class="btn ghost" href="#drivers">Open Driver Records</a>';
@@ -5113,6 +5113,11 @@ body.admmode>footer{margin-top:auto}
 @media(prefers-reduced-motion:reduce){#admview .sw2 i,#admview .sw2 i::after{transition:none}}
 @media(max-width:560px){#admview .admr{align-items:flex-start;flex-direction:column;gap:6px}}
 #nad.on{background:rgba(255,255,255,.18)}
+
+.mhb{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mhb .btn{margin:0}
+header.main nav.links #nad{order:-1;font-weight:800;background:#fff0cf;color:#5a3a00;border-radius:999px;padding:8px 16px}
+header.main nav.links #nad.on{background:#f5a13a;color:#1b1500}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
