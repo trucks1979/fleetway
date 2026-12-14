@@ -4380,6 +4380,17 @@ body.dcmode>footer{margin-top:auto}
 #demobn .dbi{max-width:none;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
 @media(max-width:700px){#demobn .dbi{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
 body:is(.membermode,.fleetmode,.fmgrmode,.drvhomemode,.drivermode,.tmmode,.tsmode,.trainmode,.offmode,.mkmode,.dcmode,.nwnmode,.acmode) header.main #hm a.btn.wh[href="#members"]{display:none!important}
+header.main{position:relative}
+.fpfx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:6}
+.fpfx .fpt{position:absolute;left:0;height:10px;width:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='11'%3E%3Cpath d='M1 10.5L7 1l6 9.5' fill='none' stroke='%23141414' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x left center,linear-gradient(#14141455,#14141455) left bottom/100% 2px no-repeat;opacity:.85;transition:opacity 1.2s ease}
+.fpfx .fpt.rest{opacity:.38}
+.fpfx .fpw{position:absolute;left:0;top:0;width:36px;height:36px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));transition:opacity .3s ease;will-change:transform}
+.fpfx .fpw.gone{opacity:0}
+html body header.main nav.links a.fpw-pre[href="#fleetpride-standard"]{background:none!important;border-color:transparent!important;box-shadow:none!important;color:transparent!important}
+html body header.main nav.links a.fpw-pre[href="#fleetpride-standard"]::before,html body header.main nav.links a.fpw-pre[href="#fleetpride-standard"]::after{opacity:0}
+html body header.main nav.links a.fpw-in[href="#fleetpride-standard"]{animation:fpwin .75s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fpwin{from{clip-path:inset(-8px 100% -8px 0)}to{clip-path:inset(-8px -12px -8px -12px)}}
+@media(prefers-reduced-motion:reduce){.fpfx{display:none}}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -4515,5 +4526,31 @@ tip.textContent=!okHost?"Installing works from the live Fleetpride site address.
 :"To install: open your browser menu and choose Install Fleetpride (or Add to Home screen). In Chrome or Edge you can also use the install icon in the address bar.";
 });
 })();</script>
+<script>
+(function(){
+var MODES="body:is(.membermode,.fleetmode,.fmgrmode,.drvhomemode,.drivermode,.tmmode,.tsmode,.trainmode,.offmode,.mkmode,.dcmode,.nwnmode,.acmode)",played=false,running=false;
+try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)played=true}catch(e){}
+var WHEEL='<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="#141414"/><circle cx="20" cy="20" r="17" fill="none" stroke="#3b3b3b" stroke-width="3" stroke-dasharray="5 3.2"/><circle cx="20" cy="20" r="12" fill="#ffd21f" stroke="#141414" stroke-width="1.5"/><g stroke="#141414" stroke-width="2.2" stroke-linecap="round"><path d="M20 9v22M9 20h22M12.2 12.2l15.6 15.6M27.8 12.2L12.2 27.8"/></g><circle cx="20" cy="20" r="3" fill="#141414"/></svg>';
+function lk(){return document.querySelector('header.main nav.links a[href="#fleetpride-standard"]')}
+function check(){if(played||running)return;var a=lk();if(!a||!a.offsetWidth||!document.body.matches(MODES))return;start(a)}
+function start(a){running=true;a.classList.add("fpw-pre");
+var hd=document.querySelector("header.main"),fx=document.createElement("div");fx.className="fpfx";fx.setAttribute("aria-hidden","true");
+var tr=document.createElement("div");tr.className="fpt";var wh=document.createElement("div");wh.className="fpw";wh.innerHTML=WHEEL;fx.appendChild(tr);fx.appendChild(wh);hd.appendChild(fx);
+function done(){a.classList.remove("fpw-pre");a.classList.add("fpw-in");wh.classList.add("gone");tr.classList.add("rest");played=true;running=false;setTimeout(function(){a.classList.remove("fpw-in");if(wh.parentNode)wh.parentNode.removeChild(wh)},900)}
+requestAnimationFrame(function(){requestAnimationFrame(function(){
+if(!a.offsetWidth){a.classList.remove("fpw-pre");if(fx.parentNode)fx.parentNode.removeChild(fx);running=false;return}
+var hr=hd.getBoundingClientRect(),ar=a.getBoundingClientRect(),R=18,gy=hr.height-1,x1=ar.left-hr.left+22,x0=-R*2;
+tr.style.top=(gy-10)+"px";wh.style.top=(gy-2*R)+"px";
+var dist=x1-x0,dur=Math.max(1700,Math.min(3200,dist*2.2)),t0=null;
+function frame(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3),x=x0+dist*e;
+wh.style.transform="translateX("+(x-R)+"px) rotate("+((x-x0)/R*57.2958)+"deg)";
+tr.style.width=Math.max(0,x)+"px";
+if(k<1)requestAnimationFrame(frame);else done()}
+requestAnimationFrame(frame)})})}
+new MutationObserver(check).observe(document.body,{attributes:true,attributeFilter:["class"]});
+window.addEventListener("hashchange",function(){setTimeout(check,60)});
+check();setTimeout(check,400);
+})();
+</script>
 </body>
 </html>
