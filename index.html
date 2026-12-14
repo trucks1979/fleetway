@@ -2548,6 +2548,10 @@ if(!d){$("te").textContent="Choose the MOT expiry date";return}
 $("te").textContent="";add(r,$("tn").value.trim(),d);$("mf").reset()};
 var MD=null,MP=null;
 function getData(){if(!MP)MP=fetch("mot/data.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){MD=j;return j}).catch(function(){MP=null;return null});return MP}
+var MOT_API_URL="";
+function live(r){var st=function(){return getData().then(function(){return MD?(byReg(r)||null):false})};
+if(!MOT_API_URL)return st();
+return fetch(MOT_API_URL+(MOT_API_URL.indexOf("?")>-1?"&":"?")+"reg="+encodeURIComponent(r)).then(function(x){if(x.status===404)return st();if(!x.ok)throw 0;return x.json()}).then(function(j){return j&&j.reg?j:st()}).catch(function(){return st()})}
 function byReg(r){var a=(MD&&MD.vehicles)||[];for(var i=0;i<a.length;i++)if(a[i].reg===r)return a[i];return null}
 function cap(s){return String(s||"").toLowerCase().replace(/(^|[\s-])[a-z]/g,function(c){return c.toUpperCase()})}
 function vname(v){return v.name||(cap(v.make)+" "+cap(v.model)).trim()}
@@ -2559,10 +2563,9 @@ function res(t){if(t.result==="PASSED"){var a=0;(t.defects||[]).forEach(function
 $("ml").onsubmit=function(e){e.preventDefault();var r=norm($("mr").value);
 if(!/^[A-Z0-9]{2,8}$/.test(r)){$("mo").innerHTML='<div class="err">Enter a valid registration, e.g. AB21 CDE</div>';return}
 $("mo").innerHTML='<p style="color:var(--muted)">Checking…</p>';
-getData().then(function(){
-if(!MD){$("mo").innerHTML='<div class="err">The MOT data could not be loaded. Check your connection and try again.</div>';return}
-var v=byReg(r);
-if(!v){$("mo").innerHTML='<div class="err">'+esc(r)+' is not in the fleet list yet. Add it to <code>mot/fleet.txt</code> in the GitHub repository; its MOT history appears here a few minutes after saving.</div>';return}
+live(r).then(function(v){
+if(v===false){$("mo").innerHTML='<div class="err">The MOT data could not be loaded. Check your connection and try again.</div>';return}
+if(!v){$("mo").innerHTML='<div class="err">No MOT record was found for '+esc(r)+'. Check the registration and try again.'+(MOT_API_URL?'':' Live lookups are not switched on for this site yet, so only vehicles in the fleet list can be shown.')+'</div>';return}
 var n=v.expiry?days(v.expiry):-1,t0=(v.tests||[])[0];cur={r:r,n:vname(v),d:v.expiry};
 var hist=(v.tests||[]).slice(0,5).map(function(t){return "<li><span>"+fmt(new Date(t.date+"T00:00:00"))+(t.miles?" · "+Number(t.miles).toLocaleString("en-GB")+" "+(t.unit==="KM"?"km":"miles"):"")+"</span><b>"+res(t)+"</b></li>"}).join("")||"<li><span>No MOT tests recorded yet</span></li>";
 var df=t0&&t0.defects&&t0.defects.length?'<b>Notes from the latest test</b><ul class="hist">'+t0.defects.map(function(d){return "<li><span>"+esc(d.text)+"</span><b>"+esc(cap(d.type))+"</b></li>"}).join("")+"</ul>":"";
