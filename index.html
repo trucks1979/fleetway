@@ -1685,6 +1685,18 @@ body.mkmode :is(.top,header.main,#mkview,footer) .wrap{max-width:none!important;
 @media(max-width:560px){.fpg{justify-content:center}.fpg .fpn{order:-1;flex-basis:100%}.fpg .fpb{flex:1}}
 .lsq{display:block;width:100%;max-width:440px;box-sizing:border-box;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);margin:0 0 12px}
 .lsq:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body:is(.membermode,.fleetmode,.fmgrmode,.drvhomemode,.tmmode,.tsmode,.trainmode,.offmode,.mkmode,.dcmode,.nwnmode,.acmode,.drivermode) header.main nav.links a[href="#fleetpride-standard"]{position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23111' stop-opacity='0'/%3E%3Cstop offset='.16' stop-color='%23111' stop-opacity='.92'/%3E%3Cstop offset='.84' stop-color='%23111' stop-opacity='.92'/%3E%3Cstop offset='1' stop-color='%23111' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-linecap='round'%3E%3Cpath d='M0 39C45 42 90 33 140 36S190 40 200 33' stroke-width='5'/%3E%3Cpath d='M0 46C50 47 95 40 145 42S192 45 200 40' stroke-width='3.5' stroke-dasharray='18 3 9 2 24 4'/%3E%3C/g%3E%3C/svg%3E") center bottom/100% 100% no-repeat,linear-gradient(180deg,#fff08a,#ffd21f)!important;color:#141414!important;font-weight:800!important;padding:8px 18px 13px!important;border:2px solid #141414;box-shadow:0 6px 18px rgba(255,190,0,.5);transform:rotate(-1.5deg);transition:transform .15s,box-shadow .15s}
+body:is(.membermode,.fleetmode,.fmgrmode,.drvhomemode,.tmmode,.tsmode,.trainmode,.offmode,.mkmode,.dcmode,.nwnmode,.acmode,.drivermode) header.main nav.links a[href="#fleetpride-standard"]::after{content:"\2192";margin-left:7px;font-weight:900}
+body:is(.membermode,.fleetmode,.fmgrmode,.drvhomemode,.tmmode,.tsmode,.trainmode,.offmode,.mkmode,.dcmode,.nwnmode,.acmode,.drivermode) header.main nav.links a[href="#fleetpride-standard"]:hover{transform:rotate(0) translateY(-2px);box-shadow:0 10px 22px rgba(255,190,0,.6)}
+body:is(.membermode,.fleetmode,.fmgrmode,.drvhomemode,.tmmode,.tsmode,.trainmode,.offmode,.mkmode,.dcmode,.nwnmode,.acmode,.drivermode) header.main nav.links a[href="#fleetpride-standard"]:focus-visible{outline:3px solid #141414;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){body:is(.membermode,.fleetmode,.fmgrmode,.drvhomemode,.tmmode,.tsmode,.trainmode,.offmode,.mkmode,.dcmode,.nwnmode,.acmode,.drivermode) header.main nav.links a[href="#fleetpride-standard"]{transition:none;transform:none}}
+body.lvmode :is(.top,header.main,#lvview,footer) .wrap{max-width:none!important;padding-left:max(32px,env(safe-area-inset-left,0px))!important;padding-right:max(32px,env(safe-area-inset-right,0px))!important}
+@media(max-width:700px){body.lvmode :is(.top,header.main,#lvview,footer) .wrap{padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important}}
+body.regmode :is(.top,header.main,#regview,footer) .wrap{max-width:none!important;padding-left:max(32px,env(safe-area-inset-left,0px))!important;padding-right:max(32px,env(safe-area-inset-right,0px))!important}
+@media(max-width:700px){body.regmode :is(.top,header.main,#regview,footer) .wrap{padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important}}
+body.whymode :is(.top,header.main,#whyview,footer) .wrap{max-width:none!important;padding-left:max(32px,env(safe-area-inset-left,0px))!important;padding-right:max(32px,env(safe-area-inset-right,0px))!important}
+@media(max-width:700px){body.whymode :is(.top,header.main,#whyview,footer) .wrap{padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important}}
+#whyview video,#regview video,#lvview video{display:block;width:100%;max-width:960px;margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body>
@@ -4363,6 +4375,11 @@ body.dcmode>footer{margin-top:auto}
 .dcv .dcmd dt{color:var(--muted);font-weight:700;font-size:14px}.dcv .dcmd dd{margin:0;overflow-wrap:anywhere}
 .dcv .dcmd .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 @media(max-width:860px){.dcv .dcst{grid-template-columns:repeat(2,minmax(0,1fr))}.dcv .dcform .g{grid-template-columns:1fr}.dcv .dchd{padding:22px 20px}}
+.wrap:not(.wrap .wrap):not(#_a):not(#_b){max-width:none!important;padding-left:max(32px,env(safe-area-inset-left,0px))!important;padding-right:max(32px,env(safe-area-inset-right,0px))!important}
+@media(max-width:700px){.wrap:not(.wrap .wrap):not(#_a):not(#_b){padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important}}
+#demobn .dbi{max-width:none;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+@media(max-width:700px){#demobn .dbi{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+body:is(.membermode,.fleetmode,.fmgrmode,.drvhomemode,.drivermode,.tmmode,.tsmode,.trainmode,.offmode,.mkmode,.dcmode,.nwnmode,.acmode) header.main #hm a.btn.wh[href="#members"]{display:none!important}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
