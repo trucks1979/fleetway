@@ -5714,6 +5714,11 @@ body.membermode #mcontent .mtiles .mtile.mtg small{display:inline;font-size:14px
 .dmrv{margin-top:14px;padding:16px;border:1.5px solid var(--brand);border-radius:14px;background:var(--surface)}
 .dmrv h4{margin:0 0 6px;font-size:17px;color:var(--head)}
 #xprint .dmrv{display:none}
+.dm .dmex{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.dm .dmexl{flex:0 0 100%;font-size:13px;font-weight:700;color:var(--muted)}
+.dm .dmexb{max-width:100%;padding:6px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;line-height:1.3;text-align:left;cursor:pointer}
+.dm .dmexb:hover{border-color:var(--brand);color:var(--brand)}
+.dm .dmexb:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 35%,transparent);outline-offset:2px}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -6566,7 +6571,7 @@ card.innerHTML=LOGO+'<div class="dmt">UK HGV Driver Eyesight &amp; Medical Decla
 +'<div class="tcnil" id="dm-bar"><small id="dm-bt">Answer every question above.</small></div></fieldset>'
 +'<fieldset><legend>Driver legal declaration and undertaking</legend><p class="tcsub">I confirm that:</p>'+UD.map(function(t,i){return'<label class="ck2 dmu"><input type="checkbox" name="dm-ud" value="'+i+'"> <span>'+(i+1)+'. '+esc(t)+'</span></label>'}).join("")
 +pad("dm-ds","Driver signature")+'<div class="fg"><div><label for="dm-dd">Date signed</label><input id="dm-dd" type="date"></div></div></fieldset>'
-+'<fieldset><legend>Corrective action</legend><p class="tcsub">Optional. Record what needs to happen as a result of this check, for example a referral, retest or medical review.</p><label for="dm-ca">Corrective action required</label><textarea id="dm-ca" rows="3" maxlength="500"></textarea><div class="fg"><div><label for="dm-cao">Responsible person</label><input id="dm-cao" maxlength="60"></div><div><label for="dm-cad">Action due by</label><input id="dm-cad" type="date"></div></div><p class="tcsub">The transport manager reviews this checklist after it is saved, then approves and signs it from the list. There is no manager signature on this form.</p></fieldset>'
++'<fieldset><legend>Corrective action</legend><p class="tcsub">Optional. Record what needs to happen as a result of this check, for example a referral, retest or medical review.</p><label for="dm-ca">Corrective action required</label><textarea id="dm-ca" rows="3" maxlength="500" placeholder="e.g. Book an optician appointment and provide the result within 14 days"></textarea><div class="dmex" id="dm-ex" role="group" aria-label="Example corrective actions"><span class="dmexl">Examples. Tap one to add it:</span></div><div class="fg"><div><label for="dm-cao">Responsible person</label><input id="dm-cao" maxlength="60"></div><div><label for="dm-cad">Action due by</label><input id="dm-cad" type="date"></div></div><p class="tcsub">The transport manager reviews this checklist after it is saved, then approves and signs it from the list. There is no manager signature on this form.</p></fieldset>'
 +'<div class="err" role="alert"></div><p class="tcok" role="status" aria-live="polite"></p>'
 +'<button class="btn" type="submit" style="width:auto;padding:11px 22px">Save declaration</button></form>'
 +'';
@@ -6592,6 +6597,7 @@ cv.addEventListener("pointermove",function(e){if(!cur)return;cur.push(pos(e));re
 cv.addEventListener("pointerup",function(){cur=null});cv.addEventListener("pointercancel",function(){cur=null});
 window.addEventListener("resize",function(){if(cv.offsetWidth)repaint()});
 return{n:function(){return SG.length},clear:function(){SG=[];repaint()},repaint:repaint,png:function(){if(!SG.length)return"";var c=document.createElement("canvas");c.width=600;c.height=150;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,600,150);stroke(x,600,150);return c.toDataURL("image/png")}}}
+(function(){var E=["Book an optician appointment and provide the result to the transport manager within 14 days.", "Retest number plate reading at 20 metres with the corrected lenses before next driving duty.", "Refer driver to GP for review. Stand down from HGV duties until fitness to drive is confirmed.", "Arrange a DVLA D4 medical examination and notify the DVLA of the condition.", "Driver to carry a spare pair of glasses and wear them at all times when driving. Check at next spot check.", "Review medication with GP or pharmacist and confirm it is safe to drive.", "Reduce driving hours and schedule rest breaks while sleep apnoea assessment is arranged.", "No action needed. Rechecked and cleared by the transport manager."],h=$("dm-ex"),ta=$("dm-ca");E.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="dmexb";b.textContent=t;b.onclick=function(){var v=ta.value.trim();ta.value=v?(v.indexOf(t)>=0?v:v+"\n"+t):t;ta.focus()};h.appendChild(b)})})();
 ["dm-as","dm-ds"].forEach(function(id){P[id]=mk(id)});
 form.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-clr]");if(b){P[b.getAttribute("data-clr")].clear()}});
 function val(n){var r=form.querySelector('input[name="'+n+'"]:checked');return r?r.value:""}
