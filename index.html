@@ -8496,7 +8496,7 @@ var nid=ids().filter(function(i){return before.indexOf(i)<0})[0];if(!nid)return;
 putM(nid,f).then(function(){var a=att();a[nid]={name:f.name,size:f.size,type:f.type};setAtt(a);deco()}).catch(function(){form.querySelector(".err").textContent="The record was saved but the file could not be stored in this browser."})});
 /* show the attachment on each row */
 function deco(){var a=att();[].slice.call(wrap.querySelectorAll(".xrac[data-id]")).forEach(function(x){var id=x.getAttribute("data-id"),row=x.closest(".trow"),m=a[id];if(!row)return;var old=row.querySelector(".v5att");if(!m){if(old)old.remove();return}
-if(old)return;var nm=row.querySelector(".nm");if(!nm)return;var s=document.createElement("span");s.className="v5att";s.innerHTML='<span class="v5pill">Document attached</span> <span class="v5fn">'+esc(m.name)+' · '+fsz(m.size)+'</span> <button type="button" class="v5dl" data-v5="'+esc(id)+'">Download</button>';nm.appendChild(s)})}
+if(old)return;var nm=row.querySelector(".nm");if(!nm)return;var s=document.createElement("span");s.className="v5att";s.innerHTML='<span class="v5pill">Uploaded record</span> <span class="v5fn">'+esc(m.name)+' · '+fsz(m.size)+'</span> <button type="button" class="v5dl" data-v5="'+esc(id)+'">Download</button>';nm.appendChild(s)})}
 new MutationObserver(function(){if(!wrap.querySelector(".v5att")||wrap.querySelector(".xrac[data-id]")){deco()}setup()}).observe(wrap,{childList:true,subtree:true});
 deco();
 wrap.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-v5]");if(b){var id=b.getAttribute("data-v5"),m=att()[id];if(!m)return;getM(id).then(function(bl){if(!bl)return;if(dl){dl.save({filename:m.name,data:bl}).catch(function(){})}else{var u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=m.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}});return}
@@ -8692,5 +8692,15 @@ var go=function(){load()};
 try{if(!localStorage.getItem("fm_vseedlodoc")){localStorage.setItem("fm_vseedlodoc","1");seed().then(go).catch(go)}else go()}catch(e){go()}
 })();
 },700)},0)</script>
+<script>setTimeout(function(){setTimeout(function(){
+(function(){try{if(localStorage.getItem("fm_vseedv5doc"))return;
+var R;try{R=JSON.parse(localStorage.getItem("fm_v5")||"[]")}catch(e){R=[]}if(!Array.isArray(R)||!R.length)return;
+localStorage.setItem("fm_vseedv5doc","1");
+var pick=R.filter(function(r,k){return k%3!==2});
+function img(r){return new Promise(function(ok){var c=document.createElement("canvas");c.width=420;c.height=300;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,420,300);x.strokeStyle="#9db3ae";x.lineWidth=2;x.strokeRect(8,8,404,284);x.fillStyle="#0f5a4e";x.font="bold 18px sans-serif";x.fillText("V5C registration certificate",24,44);x.fillStyle="#16302b";x.font="15px sans-serif";["Registration: "+r.r,"Registered keeper: "+((r.v||{}).kp||"Northway Haulage Ltd"),"Status: "+((r.v||{}).stt||"V5C held"),"Held at: "+((r.v||{}).loc||"Head office")].forEach(function(l,i){x.fillText(l,24,84+i*28)});x.fillStyle="#5b6b68";x.font="11px sans-serif";x.fillText("Sample scan (demo data)",24,284);c.toBlob(ok,"image/png")})}
+function mdb(){return new Promise(function(ok,no){var q=indexedDB.open("fm_v5_files",1);q.onupgradeneeded=function(){q.result.createObjectStore("f")};q.onsuccess=function(){ok(q.result)};q.onerror=function(){no(q.error)}})}
+Promise.all(pick.map(function(r){return img(r).then(function(b){return mdb().then(function(d){return new Promise(function(ok,no){var t=d.transaction("f","readwrite");t.objectStore("f").put(b,r.i);t.oncomplete=function(){ok({id:r.i,name:"v5c-scan-"+r.r+".png",size:b.size,type:"image/png"})};t.onerror=function(){no(t.error)}})})})})).then(function(a){var m;try{m=JSON.parse(localStorage.getItem("fm_v5_att")||"{}")}catch(e){m={}}a.forEach(function(x){m[x.id]={name:x.name,size:x.size,type:x.type}});localStorage.setItem("fm_v5_att",JSON.stringify(m));
+var w=document.querySelector("#v5 .wrap");if(w){var n=document.createElement("span");n.hidden=true;w.appendChild(n);n.remove()}}).catch(function(){})}catch(e){}})();
+},900)},0)</script>
 </body>
 </html>
