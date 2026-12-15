@@ -1701,7 +1701,7 @@ body.whymode :is(.top,header.main,#whyview,footer) .wrap{max-width:none!importan
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap"><span>📞 0300 555 0142 · Mon–Fri 8.30am–5pm</span><nav><a href="#">Help</a><a href="#">Contact</a><a href="#login">Member login</a></nav></div></div>
+<div class="top"><div class="wrap"><span>📞 0300 555 0142 · Mon–Fri 8.30am–5pm</span><nav><a href="mailto:hello@fleetpride.co.uk">Help</a><a href="mailto:hello@fleetpride.co.uk">Contact</a><a href="#login">Member login</a></nav></div></div>
 <header class="main"><div class="wrap">
 <a class="logo" href="#"><i>✓</i><span>Fleetpride<small>Excellence Scheme</small></span></a><a class="nwhd" href="#members" aria-label="Northway Haulage members area"><svg viewBox="0 0 64 64" role="img" aria-label="Northway Haulage logo"><rect width="64" height="64" rx="15" fill="#0a1d3d"/><rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="#f5a13a" stroke-width="2.5"/><path d="M17 43V20l30 23V20" fill="none" stroke="#f5a13a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52h8M28 52h8M42 52h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span class="nwhw"><b>NORTHWAY</b><span>HAULAGE</span></span></a>
 <nav class="links"><a href="#why-join">Why Fleetpride</a><a href="#fleetpride-standard">View The New Fleetpride Standard Here</a><a href="#fleet-manager" id="nfl" hidden>Fleet Management</a><a href="#drivers" id="ndr" hidden>Driver Records</a><a href="#admin" id="nad" hidden>Admin</a><a href="#about-us">About us</a></nav>
@@ -2452,14 +2452,14 @@ body.mkmode>footer{margin-top:auto}
 <div class="grid">
 <div><div class="logo" style="color:#fff"><i>✓</i>Fleetpride</div><p style="max-width:340px">An independent recognition scheme for responsible fleet operators. This is a concept design.</p></div>
 <div><h4>Scheme</h4><a href="#why-join">Why Fleetpride</a><a href="#levels">Accreditation</a><a href="#fleetpride-standard">The Fleetpride Standard</a><a href="#fees">Fees</a><a href="#about-us">About us</a><a href="#register-interest">Register your interest</a></div>
-<div><h4>Contact</h4><a href="#">0300 555 0142</a><a href="#">hello@fleetpride.co.uk</a></div>
+<div><h4>Contact</h4><a href="tel:03005550142">0300 555 0142</a><a href="mailto:hello@fleetpride.co.uk">hello@fleetpride.co.uk</a></div>
 </div>
 <div class="legal">© 2026 Fleetpride. All rights reserved · Privacy · Cookies · Accessibility<span id="pwai" hidden> · <button type="button" id="pwab" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer">Install app</button><span id="pwat" hidden style="display:block;margin-top:6px"></span></span></div>
 </div></footer>
 
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wct"><div class="wcin">
 <div><div class="wclogo"><i>✓</i><span class="wclt"><b>Fleetpride</b><small>Excellence scheme</small></span></div>
-<h1 id="wct">Welcome to Fleetpride</h1>
+<h2 id="wct">Welcome to Fleetpride</h2>
 <p class="wcp">The recognition scheme for companies that run their vehicles to a higher standard. Log in to your members area, or take a look around first.</p>
 <ul><li>Five pillars and 35 clear requirements</li><li>12 practical fleet tools for your team</li><li>Recognition that lasts 12 months</li></ul>
 <p class="wcc">Questions? Call 0300 555 0142, Mon–Fri 8.30am–5pm.</p></div>
@@ -6079,6 +6079,11 @@ body.trainmode:has(#trainview .art.on[data-n="4"]) :is(.top,header.main,#trainvi
 #news .news .body,#news .body{padding:12px 16px!important}
 #news .body h3{margin:4px 0!important;font-size:16px!important}#news .body p{margin:0 0 4px!important;font-size:13.5px!important;line-height:1.4!important}
 #news{padding-top:24px!important;padding-bottom:24px!important}#news h2{margin-bottom:4px!important}#news .lead{margin:0 0 10px!important}
+#welcome #wct{font-size:46px;line-height:1.08;margin:0 0 14px;color:#fff;text-wrap:balance;font-weight:800}@media(max-width:820px){#welcome #wct{font-size:34px}}
+html:has(#auth.on) :is(.wcbtn,.wctip){display:none!important}
+.logo small,.wclt small,.nwhw span,.dbw span,#mcontent small{font-size:max(11px,.83em)!important}
+.logo small,.wclt small{font-size:11px!important}
+.nww span{font-size:11px!important}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -8771,5 +8776,6 @@ try{if(!localStorage.getItem("fm_vseedbkdoc")){localStorage.setItem("fm_vseedbkd
 })();
 },750)},0)</script>
 <script>(function(){var w=document.querySelector("#pmi .wrap");if(!w)return;function hd(){[].slice.call(w.querySelectorAll("h3")).forEach(function(h){if(/^PMI documents$/i.test(h.textContent.trim())){var c=h.closest(".card");if(c&&c.style.display!=="none")c.style.display="none"}})}hd();setTimeout(hd,600);setTimeout(hd,2500);new MutationObserver(hd).observe(w,{childList:true,subtree:true})})();</script>
+<script>setTimeout(function(){function fix(){var v=document.querySelectorAll("h1");var has=false;v.forEach(function(h){if(h.offsetParent!==null&&!h.closest("#welcome")&&h.getAttribute("role")!=="presentation")has=true});document.querySelectorAll("[data-h1fix]").forEach(function(e){if(e.offsetParent===null){e.removeAttribute("role");e.removeAttribute("aria-level");e.removeAttribute("data-h1fix")}});if(has)return;var c=[].slice.call(document.querySelectorAll("h2,h3")).filter(function(e){return e.offsetParent!==null&&!e.closest("#welcome,#auth,footer,header")&&e.textContent.trim().length>2});if(c[0]&&!c[0].hasAttribute("data-h1fix")){c[0].setAttribute("role","heading");c[0].setAttribute("aria-level","1");c[0].setAttribute("data-h1fix","1")}}window.addEventListener("hashchange",function(){setTimeout(fix,300)});setTimeout(fix,600);setTimeout(fix,1500)},900)</script>
 </body>
 </html>
