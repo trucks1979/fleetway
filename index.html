@@ -5765,6 +5765,7 @@ body.membermode #mcontent .mtiles .mtile.mtg small{display:inline;font-size:14px
 .dm .pdo{padding:12px 0;border-bottom:1px solid var(--line)}
 .dm .pdoh{display:block;margin-bottom:8px;font-size:14.5px;color:var(--ink)}
 .dm .pdo .ck2{margin-top:10px}
+.dcxp{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -6134,6 +6135,29 @@ function actPdf(r){saveB(pdfBlob(actLines(r)),actName(r))}
 function pack(r){var fl=r.rf||[];Promise.all(fl.map(function(f){return getF(f.id).then(function(x){return x&&x.blob?x.blob.arrayBuffer().then(function(b){return{name:f.name,data:new Uint8Array(b)}}):null})})).then(function(a){var files=a.filter(Boolean).map(function(f,i){return{name:(/^infringement/i.test(f.name)?"":"Infringement_report"+(a.length>1?"_"+(i+1):"")+"_")+safe(f.name),data:f.data}});
 return pdfBlob(actLines(r)).arrayBuffer().then(function(b){files.push({name:actName(r),data:new Uint8Array(b)});saveB(zip(files),"Infringement_pack_"+safe(PF(r.drv))+"_"+stamp()+".zip")})}).catch(function(e){try{console.error("pack",e&&e.stack||e)}catch(x){}note("The pack could not be created. Try again.","bad")})}
 function packBtns(r){var rf=(r.rf||[]).length,c=(r.ca||[]).length;if(!rf&&!c)return"";return'<p style="margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px">'+(rf?'<button type="button" class="dcb sm" data-a="zip" data-id="'+esc(r.i)+'">Download report and actions (ZIP)</button>':"")+'<button type="button" class="dcb '+(rf?"ghost ":"")+'sm" data-a="pdf" data-id="'+esc(r.i)+'">Download corrective actions (PDF)</button></p>'}
+function note0(){}
+
+var DLC=null;if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)DLC=d}).catch(function(){});
+function xnote(t,c){var m=$("dcdxm");if(m){m.textContent=t;m.className="dcmsg "+(c||"")}}
+function csvc(v){v=v==null?"":String(v);if(/^[=+@\-]/.test(v)&&isNaN(Number(v)))v="'"+v;return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function csvt(rows){return rows.map(function(r){return r.map(csvc).join(",")}).join("\r\n")+"\r\n"}
+function exportAll(){if(!L.length){xnote("There are no records to export yet.","bad");return}
+var btn=$("dcdall");btn.disabled=true;xnote("Building the export. Large downloads can take a moment…","");
+var recs=L.slice().sort(function(a,b){return a.up<b.up?1:-1}),files=[],used={};
+function uniq(p){var q=p,n=1;while(used[q]){n++;var m=/^(.*?)(\.[A-Za-z0-9]+)?$/.exec(p);q=m[1]+"_"+n+(m[2]||"")}used[q]=1;return q}
+var rr=[["Driver","File name","Size (bytes)","Uploaded","Period from","Period to","Notes","SHA-256","Infringement report","Report files","Corrective actions","Open actions","Folder in this export"]],aa=[["Driver","File name","Action","Owner","Due date","Status","Overdue"]];
+var chain=Promise.resolve();
+recs.forEach(function(r){var dir="Records/"+safe(PF(r.drv))+"/"+safe(r.up.slice(0,10)+"_"+r.name)+"/";
+rr.push([r.drv,r.name,r.size,r.up,r.from,r.to,r.note,r.sha,r.rq==="yes"?"Required":r.rq==="no"?"Not required":"Not assessed",(r.rf||[]).map(function(f){return f.name}).join("; "),(r.ca||[]).length,openActs(r).length,dir]);
+(r.ca||[]).forEach(function(a){aa.push([r.drv,r.name,a.t,a.own,a.due,a.st,a.st!=="Done"&&a.due&&a.due<today()?"Yes":"No"])});
+chain=chain.then(function(){return getF(r.i)}).then(function(x){if(x&&x.blob)return x.blob.arrayBuffer().then(function(b){files.push({name:uniq(dir+"Original_"+safe(r.name)),data:new Uint8Array(b)})})}).catch(function(){})
+.then(function(){return Promise.all((r.rf||[]).map(function(f){return getF(f.id).then(function(x){return x&&x.blob?x.blob.arrayBuffer().then(function(b){files.push({name:uniq(dir+"Infringement_report_"+safe(f.name)),data:new Uint8Array(b)})}):null}).catch(function(){})}))})
+.then(function(){if((r.ca||[]).length||r.rq)return pdfBlob(actLines(r)).arrayBuffer().then(function(b){files.push({name:uniq(dir+"Corrective_actions.pdf"),data:new Uint8Array(b)})})})});
+chain.then(function(){files.unshift({name:"Corrective_actions.csv",data:u8(csvt(aa))});files.unshift({name:"Records.csv",data:u8(csvt(rr))});
+files.push({name:"README.txt",data:u8("Fleetpride driver card downloads export\r\nExported "+ft(new Date().toISOString())+"\r\n"+recs.length+" record"+(recs.length>1?"s":"")+".\r\n\r\nRecords.csv lists every download. Corrective_actions.csv lists every corrective action. The Records folder holds the original files, infringement reports and corrective action PDFs, grouped by driver.\r\n\r\nThis export contains personal data: handle it under UK GDPR.\r\n")});
+var blob=zip(files),fn="Fleetpride_driver_downloads_export_"+stamp()+".zip";
+if(DLC)return DLC.save({filename:fn,data:blob}).then(function(){xnote("Exported "+recs.length+" record"+(recs.length>1?"s":"")+".","ok")}).catch(function(e){if(e&&e.code==="declined"){xnote("","");return}xnote("The export could not be saved.","bad")});
+saveB(blob,fn);xnote("Exported "+recs.length+" record"+(recs.length>1?"s":"")+".","ok")}).catch(function(e){try{console.error("export",e&&e.stack||e)}catch(x){}xnote("The export could not be created. Try again.","bad")}).then(function(){btn.disabled=false})}
 function note(t,c){var m=$("dcdm");if(m){m.textContent=t;m.className="dcmsg "+(c||"")}}
 
 function build(){
@@ -6143,7 +6167,7 @@ wrap.innerHTML='<h2>Driver card downloads</h2><p class="lead">Upload raw driver 
 '<label class="dcl" style="margin-top:14px">Notes (optional)<input id="dcdnt" type="text" maxlength="200" placeholder="e.g. Routine 28 day download"></label>'+
 '<div class="dcdrop" id="dcdrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><div><b id="dcdfn">Drop the raw download here, or tap to choose it</b><small>Driver card files such as .ddd, .c1b, .v1b, .tgd or .esm. Up to 60 MB.</small></div><input id="dcdfile" type="file" aria-label="Choose the raw driver card download"></div>'+
 '<p style="margin:16px 0 0"><button class="dcb" type="submit" id="dcdgo">Upload download</button></p><p class="dcmsg" id="dcdm" role="status" aria-live="polite"></p></form></div>'+
-'<div class="dcc"><h3>Downloads</h3><p>Open a download to see its details, attach an infringement report or add corrective actions.</p><div class="dcsum" id="dcdsum"></div>'+
+'<div class="dcc"><h3>Downloads</h3><p>Open a download to see its details, attach an infringement report or add corrective actions.</p><div class="dcsum" id="dcdsum"></div><p class="dcxp"><button type="button" class="dcb sm" id="dcdall">Export all records (ZIP)</button><span class="dcmsg" id="dcdxm" role="status" aria-live="polite"></span></p>'+
 '<div class="dcfl"><label>Driver<select id="dcdfl"></select></label><label>Show<select id="dcdst"><option value="all">All downloads</option><option value="rep">Infringement report outstanding</option><option value="open">Open corrective actions</option><option value="done">Complete (nothing outstanding)</option></select></label></div><div id="dcdlist"></div></div>';
 var fi=$("dcdfile"),dr=$("dcdrop");
 fi.addEventListener("change",function(){setFile(fi.files&&fi.files[0])});
@@ -6153,6 +6177,7 @@ $("dcdd").addEventListener("change",function(){$("dcdnw").hidden=this.value!=="_
 $("dcdform").addEventListener("submit",function(e){e.preventDefault();upload()});
 $("dcdfl").addEventListener("change",function(){OP=null;render()});
 $("dcdst").addEventListener("change",function(){OP=null;render()});
+$("dcdall").addEventListener("click",exportAll);
 $("dcdlist").addEventListener("click",onClick);
 $("dcdlist").addEventListener("change",onChange);
 $("dcdlist").addEventListener("submit",onSubmit);
