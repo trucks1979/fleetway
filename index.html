@@ -5729,6 +5729,10 @@ body.membermode #mcontent .mtiles .mtile.mtg small{display:inline;font-size:14px
 .dm .lcol{margin:10px 0 4px;padding-left:22px;font-size:14px;line-height:1.45;color:var(--ink)}
 .dm .lcol li{margin:4px 0}
 .dm .lcdt{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.dm .lcpr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.7fr) minmax(0,1.2fr) auto;gap:8px;margin:0 0 8px}
+.dm .lcpr input{min-width:0;margin:0}
+.dm .lcpr .tcl2{align-self:center}
+@media (max-width:560px){.dm .lcpr{grid-template-columns:1fr 1fr}.dm .lcpr .lcpd{grid-column:1 / 2}.dm .lcpr .tcl2{grid-column:2 / 3}}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -6753,7 +6757,7 @@ function rad(name,lab,opts,id){return'<span class="tcq" id="'+id+'">'+lab+'</spa
 function cats(name,id){return'<span class="tcq" id="'+id+'">HGV categories held</span><div class="tcrad" role="group" aria-labelledby="'+id+'">'+CATS.map(function(c){return'<label><input type="checkbox" name="'+name+'" value="'+c+'"> '+c+'</label>'}).join("")+'</div>'}
 function pad(id,lab){return'<span class="tcq" id="'+id+'-l">'+lab+'</span><div class="tcsg"><canvas id="'+id+'" role="img" aria-labelledby="'+id+'-l"></canvas><span class="ph" id="'+id+'-ph">Sign here with your finger or mouse</span></div><div class="tcp"><button type="button" class="tcl2" data-clr="'+id+'">Clear signature</button></div>'}
 function inp(id,l,x){return'<div><label for="'+id+'">'+l+'</label><input id="'+id+'" '+(x||"")+'></div>'}
-function yn(i){return'<div class="tci" data-q="q'+i+'"><span class="tcl" id="lc-l'+i+'">'+(i+1)+'. '+esc(QS[i])+'</span><span class="tcr" role="radiogroup" aria-labelledby="lc-l'+i+'"><label class="tcb d"><input type="radio" name="lc-q'+i+'" value="yes"><span>'+XI+'</span><i class="vh">Yes</i></label><label class="tcb o"><input type="radio" name="lc-q'+i+'" value="no"><span>'+OI+'</span><i class="vh">No</i></label></span></div><div class="lcqd"><label for="lc-qd'+i+'">'+esc(QH[i])+'</label><input id="lc-qd'+i+'" maxlength="200" autocomplete="off"></div>'}
+function yn(i){return'<div class="tci" data-q="q'+i+'"><span class="tcl" id="lc-l'+i+'">'+(i+1)+'. '+esc(QS[i])+'</span><span class="tcr" role="radiogroup" aria-labelledby="lc-l'+i+'"><label class="tcb d"><input type="radio" name="lc-q'+i+'" value="yes"><span>'+XI+'</span><i class="vh">Yes</i></label><label class="tcb o"><input type="radio" name="lc-q'+i+'" value="no"><span>'+OI+'</span><i class="vh">No</i></label></span></div>'+(i===0?'<div class="lcqd" id="lc-pw"><span class="tcq">Endorsements. If Yes, add each offence code, points and conviction date</span><div id="lc-pr"></div><div class="tcp"><button type="button" class="tcl2" id="lc-padd">+ Add another endorsement</button><span>Total points: <b id="lc-ptot">0</b></span></div></div>':'<div class="lcqd"><label for="lc-qd'+i+'">'+esc(QH[i])+'</label><input id="lc-qd'+i+'" maxlength="200" autocomplete="off"></div>')}
 var card=document.createElement("div");card.className="card dm";card.id="lccard";
 card.innerHTML=LOGO+'<div class="dmt">UK HGV Driver Licence Check Permission &amp; Mandate Form</div><p class="dms">DVLA entitlement verification, endorsement check and UK GDPR consent</p>'
 +'<p class="dmn"><b>Important note:</b> this form gives the company permission to check your licence with the DVLA. It contains personal data, so only authorised managers can view it once saved.</p>'
@@ -6797,6 +6801,15 @@ cv.addEventListener("pointerup",function(){cur=null});cv.addEventListener("point
 window.addEventListener("resize",function(){if(cv.offsetWidth)repaint()});
 return{n:function(){return SG.length},clear:function(){SG=[];repaint()},png:function(){if(!SG.length)return"";var c=document.createElement("canvas");c.width=600;c.height=150;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,600,150);stroke(x,600,150);return c.toDataURL("image/png")}}}
 P["lc-ds"]=mk("lc-ds");
+function prow(v){v=v||{};return'<div class="lcpr"><input class="lcpc" maxlength="8" placeholder="Code e.g. SP30" aria-label="Offence code" autocomplete="off" value="'+esc(v.c||"")+'"><input class="lcpp" type="number" min="0" max="12" inputmode="numeric" placeholder="Points" aria-label="Points" value="'+esc(v.p||"")+'"><input class="lcpd" type="date" aria-label="Conviction date" value="'+esc(v.d||"")+'"><button type="button" class="tcl2 lcprm" aria-label="Remove this endorsement">Remove</button></div>'}
+function prows(){return[].map.call($("lc-pr").querySelectorAll(".lcpr"),function(r){return{c:r.querySelector(".lcpc").value.trim().toUpperCase(),p:r.querySelector(".lcpp").value.trim(),d:r.querySelector(".lcpd").value}}).filter(function(v){return v.c||v.p||v.d})}
+function ptot(a){return a.reduce(function(n,v){return n+(Number(v.p)||0)},0)}
+function ptref(){$("lc-ptot").textContent=ptot(prows())}
+function pinit(){$("lc-pr").innerHTML=prow();ptref()}
+pinit();
+$("lc-padd").onclick=function(){$("lc-pr").insertAdjacentHTML("beforeend",prow());var i=$("lc-pr").querySelectorAll(".lcpc");i[i.length-1].focus()};
+$("lc-pr").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lcprm");if(!b)return;var r=b.closest(".lcpr");if($("lc-pr").children.length>1)r.remove();else{[].forEach.call(r.querySelectorAll("input"),function(i){i.value=""})}ptref()});
+$("lc-pr").addEventListener("input",ptref);
 form.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-clr]");if(b&&P[b.getAttribute("data-clr")])P[b.getAttribute("data-clr")].clear()});
 function val(n,root){var r=(root||form).querySelector('input[name="'+n+'"]:checked');return r?r.value:""}
 function qa(){return QS.map(function(q,i){return val("lc-q"+i)})}
@@ -6804,7 +6817,7 @@ function refresh(){$("lc-cq").textContent=qa().filter(Boolean).length}
 form.addEventListener("change",function(e){refresh();var q=e.target.closest&&e.target.closest(".tci");if(q)q.classList.remove("miss")});
 function build(){return{op:$("lc-op").value.trim(),dp:$("lc-dp").value.trim(),d:$("lc-d").value,nm:$("lc-nm").value.trim(),dob:$("lc-dob").value,ad:$("lc-ad").value.trim(),pc:$("lc-pc").value.trim().toUpperCase(),tel:$("lc-tel").value.trim(),em:$("lc-em").value.trim(),ln:$("lc-ln").value.replace(/\s/g,"").toUpperCase(),is:$("lc-is").value.trim(),ex:$("lc-ex").value,ni:$("lc-ni").value.replace(/\s/g,"").toUpperCase(),cc:$("lc-cc").value.trim(),
 cat:[].map.call(form.querySelectorAll('input[name="lc-cat"]:checked'),function(i){return i.value}),dqc:$("lc-dqc").value.trim(),cpc:$("lc-cpc").value,tn:$("lc-tn").value.trim(),tx:$("lc-tx").value,
-q:qa(),qd:QS.map(function(q,i){return $("lc-qd"+i).value.trim()}),dsg:P["lc-ds"].png(),dd:$("lc-dd").value,ca:$("lc-ca").value.trim(),cao:$("lc-cao").value.trim(),cad:$("lc-cad").value,vo:"",msg:""}}
+q:qa(),pts:prows(),qd:QS.map(function(q,i){return i===0?"":$("lc-qd"+i).value.trim()}),dsg:P["lc-ds"].png(),dd:$("lc-dd").value,ca:$("lc-ca").value.trim(),cao:$("lc-cao").value.trim(),cad:$("lc-cad").value,vo:"",msg:""}}
 function ysN(x){return(x.q||[]).filter(function(v){return v==="yes"}).length}
 function status(x){if(x.vo==="referred")return{k:"bad",t:"Referred / hold"};if(x.vo==="approved")return{k:"ok",t:"Approved"};return{k:"warn",t:ysN(x)?"Declared issues, verification needed":"Awaiting verification"}}
 function fail(msg,el){er.textContent=msg;okm.textContent="";if(el&&el.scrollIntoView){el.scrollIntoView({block:"center",behavior:"smooth"});if(el.focus)try{el.focus({preventScroll:true})}catch(x){}}return false}
@@ -6817,14 +6830,16 @@ if(x.ln.length!==16)return fail("A UK driving licence number has 16 characters. 
 if(x.em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.em))return fail("Enter a valid email address",$("lc-em"));
 if(!x.cat.length)return fail("Select at least one HGV category held",form.querySelector('input[name="lc-cat"]'));
 for(i=0;i<QS.length;i++)if(!x.q[i]){var r=form.querySelector('[data-q="q'+i+'"]');r.classList.add("miss");return fail("Answer every question in the offences declaration",r)}
-for(i=0;i<2;i++)if(x.q[i]==="yes"&&!x.qd[i])return fail("You answered Yes to question "+(i+1)+". Give the details",$("lc-qd"+i));
+if(x.q[0]==="yes"&&!x.pts.length)return fail("You answered Yes to question 1. Add at least one endorsement",$("lc-pr").querySelector(".lcpc"));
+if(x.q[0]==="yes"&&x.pts.some(function(v){return!v.c}))return fail("Enter the offence code for each endorsement",$("lc-pr").querySelector(".lcpc"));
+for(i=1;i<2;i++)if(x.q[i]==="yes"&&!x.qd[i])return fail("You answered Yes to question "+(i+1)+". Give the details",$("lc-qd"+i));
 if(!$("lc-agree").checked)return fail("Tick the box to give your consent",$("lc-agree"));
 if(!x.dsg)return fail("The driver must sign in the box",$("lc-ds"));
 if(!x.dd)return fail("Enter the date signed",$("lc-dd"));
 x.id="lc"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);x.ts=Date.now();
 var L=rd();L.unshift(x);if(!wr(L))return fail("This browser could not save the form. Clear some stored data and try again");
 okm.innerHTML="Saved. It now appears in the list on the <a href=\"#drivers-licence\">Right to Drive</a> page.";reset();list()});
-function reset(){form.reset();$("lc-d").value=today();$("lc-dd").value=today();P["lc-ds"].clear();refresh()}
+function reset(){form.reset();$("lc-d").value=today();$("lc-dd").value=today();P["lc-ds"].clear();pinit();refresh()}
 /* view */
 function fld(l,v){return v?'<div><dt>'+esc(l)+'</dt><dd>'+esc(v)+'</dd></div>':""}
 function img(src,l){return/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(src||"")?'<figure class="dmv-sg"><img alt="'+esc(l)+'" src="'+src+'"><figcaption>'+esc(l)+'</figcaption></figure>':'<figure class="dmv-sg none"><span>Not signed</span><figcaption>'+esc(l)+'</figcaption></figure>'}
@@ -6833,7 +6848,7 @@ return'<div class="dmv"><header class="dmv-h">'+LOGO+'<div class="dmv-hm"><div c
 +'<div class="dmv-k"><div class="dmv-kc '+(y?"bad":"ok")+'"><small>Declarations answered Yes</small><b>'+y+'</b></div><div class="dmv-kc"><small>Licence expiry</small><b>'+(x.ex?esc(fd(x.ex)):"Not given")+'</b></div><div class="dmv-kc"><small>Next check due</small><b>'+(x.nx?esc(fd(x.nx)):"Not set")+'</b></div></div>'
 +'<div class="dmv-s"><h4>Driver and licence details</h4><dl class="dmv-g">'+fld("Company / operator",x.op)+fld("Depot / operating centre",x.dp)+fld("Date of birth",fd(x.dob))+fld("Home address",x.ad)+fld("Postcode",x.pc)+fld("Telephone",x.tel)+fld("Email",x.em)+fld("Licence number",x.ln)+fld("Issue number",x.is)+fld("Licence expiry (4b)",fd(x.ex))+fld("NI number",x.ni)+fld("DVLA check code",x.cc)+'</dl></div>'
 +'<div class="dmv-s"><h4>HGV entitlements, Driver CPC and tachograph</h4><dl class="dmv-g">'+fld("HGV categories held",(x.cat||[]).join(", "))+fld("Driver Qualification Card no.",x.dqc)+fld("Driver CPC expiry",fd(x.cpc))+fld("Tachograph card no.",x.tn)+fld("Tachograph expiry",fd(x.tx))+'</dl></div>'
-+'<div class="dmv-s"><h4>Offences and endorsements declaration<span class="dmv-n'+(y?" bad":"")+'">'+(y?y+" Yes":"All No")+'</span></h4><ul class="dmv-q">'+QS.map(function(q,i){var a=(x.q||[])[i]==="yes";return'<li class="'+(a?"y":"")+'"><span class="dmv-m '+(a?"d":"o")+'" aria-hidden="true">'+(a?XI:OI)+'</span><span class="dmv-t">'+esc(q)+(a&&(x.qd||[])[i]?'<small class="lcdt">'+esc(x.qd[i])+'</small>':"")+'</span><b class="dmv-a">'+(a?"Yes":"No")+'</b></li>'}).join("")+'</ul></div>'
++'<div class="dmv-s"><h4>Offences and endorsements declaration<span class="dmv-n'+(y?" bad":"")+'">'+(y?y+" Yes":"All No")+'</span></h4><ul class="dmv-q">'+QS.map(function(q,i){var a=(x.q||[])[i]==="yes";return'<li class="'+(a?"y":"")+'"><span class="dmv-m '+(a?"d":"o")+'" aria-hidden="true">'+(a?XI:OI)+'</span><span class="dmv-t">'+esc(q)+(a&&i===0&&(x.pts||[]).length?'<small class="lcdt">'+x.pts.map(function(v){return esc(v.c)+(v.p?" · "+esc(v.p)+" point"+(Number(v.p)===1?"":"s"):"")+(v.d?" · "+esc(fd(v.d)):"")}).join("<br>")+'<br><b>Total: '+ptot(x.pts)+' points</b></small>':a&&(x.qd||[])[i]?'<small class="lcdt">'+esc(x.qd[i])+'</small>':"")+'</span><b class="dmv-a">'+(a?"Yes":"No")+'</b></li>'}).join("")+'</ul></div>'
 +'<div class="dmv-s"><h4>Driver consent and UK GDPR mandate<span class="dmv-n">Consent given</span></h4><p class="dmv-p">Consent given by the driver on '+esc(fd(x.dd))+'.</p>'+img(x.dsg,"Driver signature")+'</div>'
 +(x.ca?'<div class="dmv-s"><h4>Corrective action'+(x.vo?'':'<span class="dmv-n bad">Open</span>')+'</h4><p class="dmv-p">'+esc(x.ca)+'</p><dl class="dmv-g">'+fld("Responsible person",x.cao)+fld("Due by",fd(x.cad))+'</dl></div>':"")
 +'<div class="dmv-s"><h4>Manager verification<span class="dmv-n'+(x.vo?"":" bad")+'">'+(x.vo?"Verified and signed":"Awaiting verification")+'</span></h4>'
@@ -6855,8 +6870,8 @@ el.innerHTML='<div class="dmtw"><table class="dmtb"><thead><tr><th>Date</th><th>
 +L.slice(PGN*PS,PGN*PS+PS).map(function(x){var st=status(x);return'<tr data-id="'+esc(x.id)+'"><td>'+esc(fd(x.d))+'</td><td>'+esc(x.nm)+'</td><td>ending '+esc((x.ln||"").slice(-4))+'</td><td>'+ysN(x)+'</td><td><span class="dmchip '+st.k+'">'+esc(st.t)+'</span></td><td class="dma"><button type="button" class="tcl2" data-a="v">View</button> <button type="button" class="tcl2" data-a="p">Print</button> <button type="button" class="tcl2" data-a="r">Archive</button> <button type="button" class="tcl2" data-a="x">Delete</button></td></tr><tr class="dmd" hidden><td colspan="6"></td></tr>'}).join("")+'</tbody></table></div>';
 $("lc-pg").innerHTML=n>PS?'<button type="button" class="tcl2" data-p="-1"'+(PGN<=0?" disabled":"")+'>&larr; Previous page</button><span class="dmpn">Page '+(PGN+1)+' of '+pages+' ('+n+' forms)</span><button type="button" class="tcl2" data-p="1"'+(PGN>=pages-1?" disabled":"")+'>Next page &rarr;</button>':""}
 function cell(v){v=v==null?"":String(v);if(/^[=+@\-]/.test(v)&&isNaN(Number(v)))v="'"+v;return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
-function csv(L){var rows=[["Date","Driver","Licence number","Licence expiry","HGV categories","Company","Depot","Driver CPC expiry","Tachograph expiry"].concat(QS.map(function(q,i){return"Declaration Q"+(i+1)})).concat(["Declaration details","Corrective action","Responsible person","Action due by","Verification outcome","DVLA check date","Completed by","Check method","CPC verified","Active points","Offence codes","Next check due","Status"])];
-L.forEach(function(x){rows.push([fd(x.d),x.nm,x.ln,fd(x.ex),(x.cat||[]).join(" "),x.op,x.dp,fd(x.cpc),fd(x.tx)].concat(QS.map(function(q,i){return(x.q||[])[i]||""})).concat([(x.qd||[]).filter(Boolean).join(" | "),x.ca,x.cao,fd(x.cad),x.vo,fd(x.vd),x.vb,x.vm,x.vc,x.vpt,x.vcodes,fd(x.nx),status(x).t]))});
+function csv(L){var rows=[["Date","Driver","Licence number","Licence expiry","HGV categories","Company","Depot","Driver CPC expiry","Tachograph expiry"].concat(QS.map(function(q,i){return"Declaration Q"+(i+1)})).concat(["Total points declared","Endorsements","Declaration details","Corrective action","Responsible person","Action due by","Verification outcome","DVLA check date","Completed by","Check method","CPC verified","Active points","Offence codes","Next check due","Status"])];
+L.forEach(function(x){rows.push([fd(x.d),x.nm,x.ln,fd(x.ex),(x.cat||[]).join(" "),x.op,x.dp,fd(x.cpc),fd(x.tx)].concat(QS.map(function(q,i){return(x.q||[])[i]||""})).concat([ptot(x.pts||[]),(x.pts||[]).map(function(v){return[v.c,v.p?v.p+" pts":"",fd(v.d)].filter(Boolean).join(" ")}).join(" | "),(x.qd||[]).filter(Boolean).join(" | "),x.ca,x.cao,fd(x.cad),x.vo,fd(x.vd),x.vb,x.vm,x.vc,x.vpt,x.vcodes,fd(x.nx),status(x).t]))});
 return rows.map(function(r){return r.map(cell).join(",")}).join("\r\n")+"\r\n"}
 $("lc-dl").onclick=function(){var L=rd();if(!L.length){say("Nothing to download yet.");return}var fn="fleetpride-licence-check-forms-"+today()+".csv",data=csv(L);
 if(dl){dl.save({filename:fn,data:data}).then(function(){say("Downloaded "+L.length+" form"+(L.length>1?"s":"")+".")}).catch(function(e){if(e&&e.code==="declined")return;say("Could not save the file.")});return}
@@ -6893,7 +6908,7 @@ var N=[["Dave Hargreaves","HARGR901234DA9AB","C+E",2,"a"],["Priya Nair","NAIRX80
 var L=N.map(function(n,i){var pts=n[4]==="p",rf=n[4]==="r",wt=n[4]==="w",vo=wt?"":rf?"referred":"approved";
 return{id:"lcseed"+i,ts:Date.now()-n[3]*864e5,op:"Northway Haulage Ltd",dp:["Leeds depot","Wakefield depot","Doncaster depot"][i%3],d:dt(n[3]),nm:n[0],dob:(1968+(i*3)%25)+"-0"+(1+i%9)+"-1"+(i%9),ad:(10+i*7)+" Mill Lane, Leeds",pc:"LS"+(1+i)+" "+(2+i%7)+"AB",tel:"07700 900"+(100+i*13),em:n[0].split(" ")[0].toLowerCase()+"@northwayhaulage.example",ln:n[1],is:String(1+i%4),ex:fut(400+i*45),ni:"QQ"+(123456+i*111)+"C",cc:"",
 cat:n[2]==="C1+E"?["C1","C1+E"]:n[2]==="C"?["C1","C"]:["C","C+E"],dqc:"DQC"+(40210+i*37),cpc:fut(120+i*60),tn:"UK"+(81234500+i*17),tx:fut(300+i*30),
-q:[pts||rf?"yes":"no",rf?"yes":"no","no"],qd:[pts?"SP30 3 points, conviction 04/2025":rf?"SP50 3 points; DR10 10 points, conviction 08/2026":"",rf?"Court summons for 14 January awaiting hearing":"",""],dsg:sg(i+20),dd:dt(n[3]),
+pts:pts?[{c:"SP30",p:"3",d:"2025-04-10"}].concat(i===5?[{c:"CU80",p:"4",d:"2026-02-18"}]:[]):rf?[{c:"SP50",p:"3",d:"2026-03-02"},{c:"DR10",p:"10",d:"2026-08-12"}]:[],q:[pts||rf?"yes":"no",rf?"yes":"no","no"],qd:[pts?"SP30 3 points, conviction 04/2025":rf?"SP50 3 points; DR10 10 points, conviction 08/2026":"",rf?"Court summons for 14 January awaiting hearing":"",""],dsg:sg(i+20),dd:dt(n[3]),
 ca:pts?"Declare the points to the fleet insurer and confirm they are accepted in writing. Re-run the DVLA check in 3 months.":rf?"Escalate to the Transport Manager and Fleet Insurer. Driver not to drive until cleared.":"",cao:pts||rf?"Karen Doyle":"",cad:pts?fut(14):rf?fut(3):"",
 vo:vo,vd:vo?dt(n[3]-1):"",vb:vo?"Karen Doyle":"",vm:vo?(i%2?"gov":"tp"):"",vc:vo?"yes":"",vcat:vo?n[2]==="C1+E"?["C1","C1+E"]:n[2]==="C"?["C1","C"]:["C","C+E"]:[],vpt:vo?(pts?"3":rf?"13":"0"):"",vcodes:vo?(pts?"SP30":rf?"SP50, DR10":""):"",nx:vo?fut(90+i*10):"",rvd:vo?dt(n[3]-1):"",rvn:"",msg:vo?sg(i+40):""}});
 wr(L)}}}catch(e){}
