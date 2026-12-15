@@ -6,7 +6,7 @@ compatibility_date = "2025-01-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "fleetpride"
-database_id = "REPLACE_WITH_D1_ID"
+database_id = "3481afb3-e648-4d1c-862b-49010cfc4c69"
 
 # Evidence uploads.  wrangler r2 bucket create fleetpride-evidence
 [[r2_buckets]]

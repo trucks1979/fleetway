@@ -1,0 +1,35 @@
+account id secret present: yes
+d1 list exit 0
+npm warn exec The following package was not found and will be installed: wrangler@3.114.17
+npm warn deprecated rollup-plugin-inject@3.0.2: This package has been deprecated and is no longer maintained. Please use @rollup/plugin-inject.
+npm warn deprecated sourcemap-codec@1.4.8: Please use @jridgewelld1 create exit 0
+✅ Successfully created DB 'fleetpride' in region WNAM
+Created your new D1 database.
+[[d1_databases]]
+binding = "DB"
+database_name = "fleetpride"
+database_id = "3481afb3-e648-4d1c-862b-49010cfc4c69"
+d1 id found: yes
+r2 create exit 1
+Creating bucket 'fleetpride-evidence'...
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mA request to the Cloudflare API (/accounts/c5081caac19af726c5ba66edd5abdfe4/r2/buckets) failed.[0m
+  Please enable R2 through the Cloudflare Dashboard. [code: 10042]
+  
+  If you think this is a bug, please open an issue at: [4mhttps://github.com/cloudflare/workers-sdk/issues/new/choose[0m
+schema exit 0
+rue,
+      "timings": {
+        "sql_duration_ms": 5.1552
+      },
+      "duration": 5.1552,
+      "changes": 1,
+      "last_row_id": 1,
+      "changed_db": true,
+      "size_after": 94208,
+      "rows_read": 18,
+      "rows_written": 32,
+      "num_tables": 9,
+      "total_attempts": 1
+    }
+  }
+]
