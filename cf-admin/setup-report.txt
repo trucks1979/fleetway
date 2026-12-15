@@ -1,0 +1,4 @@
+pages project: fleetpride-admin, subdomain=fleetpride-admin.pages.dev, domains=['fleetpride-admin.pages.dev', 'admin.fleetpride.co.uk'], latest deployment=success
+create one-time PIN idp: False [None]
+create access app: False [None]
+STOPPED: Access not in place, domain NOT attached
