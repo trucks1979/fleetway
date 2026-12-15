@@ -2325,6 +2325,17 @@ try{navigator.clipboard.writeText(code).then(done,fb)}catch(x){fb()}})})()</scri
 <p style="margin:22px 0 0"><a class="btn" href="#signup">Start accreditation</a> <a class="btn o" href="#why-join" style="margin-left:6px">Why join Fleetpride</a></p>
 </div></div>
 
+<div id="adminview"><div class="wrap" style="max-width:980px;padding-top:36px;padding-bottom:56px">
+<a href="#" class="more" style="margin:0 0 20px">&larr; Back to home</a>
+<h1>Administration</h1>
+<p class="lead">The Fleetpride administration area is for authorised Fleetpride staff only. Members should use <a href="#login">Member login</a>.</p>
+<div class="adg">
+<div class="adc"><h2>What administrators do</h2><ul><li>Create and manage member accounts</li><li>Choose which tools and pages members can see</li><li>Review member activity and records</li><li>Look after scheme content and settings</li></ul></div>
+<div class="adc"><h2>How access works</h2><ul><li>Accounts are created by administrators only. There is no public sign-up</li><li>Staff sign in with a one-time code sent to an approved email address</li><li>Then a Fleetpride administrator username and password</li><li>Codes and approvals come from hello@fleetpride.co.uk</li></ul></div>
+</div>
+<p class="adp"><a class="btn" href="https://admin.fleetpride.co.uk" rel="noopener">Staff sign-in</a><small>Opens admin.fleetpride.co.uk. If you need an account, contact <a href="mailto:hello@fleetpride.co.uk">hello@fleetpride.co.uk</a>.</small></p>
+</div></div>
+
 <div id="feesview"><div class="wrap" style="max-width:980px;padding-top:36px;padding-bottom:56px">
 <a href="#" class="more" style="margin:0 0 20px">← Back to home</a>
 <h1>Fees</h1>
@@ -2454,7 +2465,7 @@ body.mkmode>footer{margin-top:auto}
 <div><h4>Scheme</h4><a href="#why-join">Why Fleetpride</a><a href="#levels">Accreditation</a><a href="#fleetpride-standard">The Fleetpride Standard</a><a href="#fees">Fees</a><a href="#about-us">About us</a><a href="#register-interest">Register your interest</a></div>
 <div><h4>Contact</h4><a href="tel:03005550142">0300 555 0142</a><a href="mailto:hello@fleetpride.co.uk">hello@fleetpride.co.uk</a></div>
 </div>
-<div class="legal">© 2026 Fleetpride. All rights reserved · Privacy · Cookies · Accessibility · <a href="https://admin.fleetpride.co.uk" rel="noopener" style="color:inherit;text-decoration:underline">Admin</a><span id="pwai" hidden> · <button type="button" id="pwab" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer">Install app</button><span id="pwat" hidden style="display:block;margin-top:6px"></span></span></div>
+<div class="legal">© 2026 Fleetpride. All rights reserved · Privacy · Cookies · Accessibility · <a href="#administration" style="color:inherit;text-decoration:underline">Admin</a><span id="pwai" hidden> · <button type="button" id="pwab" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer">Install app</button><span id="pwat" hidden style="display:block;margin-top:6px"></span></span></div>
 </div></footer>
 
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wct"><div class="wcin">
@@ -6084,6 +6095,18 @@ html:has(#auth.on) :is(.wcbtn,.wctip){display:none!important}
 .logo small,.wclt small,.nwhw span,.dbw span,#mcontent small{font-size:max(11px,.83em)!important}
 .logo small,.wclt small{font-size:11px!important}
 .nww span{font-size:11px!important}
+
+#adminview{display:none}
+body.adminmode>:not(.top):not(header.main):not(#adminview):not(footer):not(#auth):not(script):not(style){display:none!important}
+body.adminmode #adminview{display:block}
+#adminview h1{margin:0 0 6px}
+.adg{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin:22px 0}
+.adc{border:1px solid var(--line,rgba(127,127,127,.28));border-radius:16px;padding:20px 22px}
+.adc h2{margin:0 0 10px;font-size:20px}
+.adc ul{margin:0;padding-left:20px;display:grid;gap:7px}
+.adp{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.adp small{flex:1 1 260px}
+@media(max-width:800px){.adg{grid-template-columns:1fr}}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -8777,5 +8800,6 @@ try{if(!localStorage.getItem("fm_vseedbkdoc")){localStorage.setItem("fm_vseedbkd
 },750)},0)</script>
 <script>(function(){var w=document.querySelector("#pmi .wrap");if(!w)return;function hd(){[].slice.call(w.querySelectorAll("h3")).forEach(function(h){if(/^PMI documents$/i.test(h.textContent.trim())){var c=h.closest(".card");if(c&&c.style.display!=="none")c.style.display="none"}})}hd();setTimeout(hd,600);setTimeout(hd,2500);new MutationObserver(hd).observe(w,{childList:true,subtree:true})})();</script>
 <script>setTimeout(function(){function fix(){var v=document.querySelectorAll("h1");var has=false;v.forEach(function(h){if(h.offsetParent!==null&&!h.closest("#welcome")&&h.getAttribute("role")!=="presentation")has=true});document.querySelectorAll("[data-h1fix]").forEach(function(e){if(e.offsetParent===null){e.removeAttribute("role");e.removeAttribute("aria-level");e.removeAttribute("data-h1fix")}});if(has)return;var c=[].slice.call(document.querySelectorAll("h2,h3")).filter(function(e){return e.offsetParent!==null&&!e.closest("#welcome,#auth,footer,header")&&e.textContent.trim().length>2});if(c[0]&&!c[0].hasAttribute("data-h1fix")){c[0].setAttribute("role","heading");c[0].setAttribute("aria-level","1");c[0].setAttribute("data-h1fix","1")}}window.addEventListener("hashchange",function(){setTimeout(fix,300)});setTimeout(fix,600);setTimeout(fix,1500)},900)</script>
+<script>setTimeout(function(){var was=false;function ad(){var k=location.hash.slice(1)==="administration";document.body.classList.toggle("adminmode",k);if(k&&!was)window.scrollTo(0,0);was=k}window.addEventListener("hashchange",ad);ad()},0)</script>
 </body>
 </html>
