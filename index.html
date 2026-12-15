@@ -6039,6 +6039,7 @@ body.trainmode:has(#trainview .art.on[data-n="4"]) :is(.top,header.main,#trainvi
 .v5att{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;font-size:13.5px}.v5pill{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:800;font-size:12px;color:#1e8449;background:color-mix(in srgb,#1e8449 12%,transparent);border:1px solid #1e8449}.v5fn{color:var(--muted);overflow-wrap:anywhere}.v5dl{font:inherit;font-size:.8rem;font-weight:700;padding:.15rem .7rem;border-radius:99px;border:1px solid currentColor;background:none;color:var(--brand,#0b6b57);cursor:pointer}
 #tacho .wrap>.card:not(.dm){display:none!important}
 #loler .card:has(#up-loler-x),#loler .card:has(#up-loler-le){display:none!important}
+#torque .card:has(#up-torque-x),#torque .card:has(#up-torque-le){display:none!important}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -8702,5 +8703,6 @@ function mdb(){return new Promise(function(ok,no){var q=indexedDB.open("fm_v5_fi
 Promise.all(pick.map(function(r){return img(r).then(function(b){return mdb().then(function(d){return new Promise(function(ok,no){var t=d.transaction("f","readwrite");t.objectStore("f").put(b,r.i);t.oncomplete=function(){ok({id:r.i,name:"v5c-scan-"+r.r+".png",size:b.size,type:"image/png"})};t.onerror=function(){no(t.error)}})})})})).then(function(a){var m;try{m=JSON.parse(localStorage.getItem("fm_v5_att")||"{}")}catch(e){m={}}a.forEach(function(x){m[x.id]={name:x.name,size:x.size,type:x.type}});localStorage.setItem("fm_v5_att",JSON.stringify(m));
 var w=document.querySelector("#v5 .wrap");if(w){var n=document.createElement("span");n.hidden=true;w.appendChild(n);n.remove()}}).catch(function(){})}catch(e){}})();
 },900)},0)</script>
+<script>(function(){var w=document.querySelector("#torque .wrap");if(!w)return;function hd(){[].slice.call(w.querySelectorAll("h3")).forEach(function(h){if(/^(Torque Check (log|documents)|Record a check)$/i.test(h.textContent.trim())){var c=h.closest(".card");if(c&&c.style.display!=="none")c.style.display="none"}})}hd();setTimeout(hd,600);setTimeout(hd,2500)})();</script>
 </body>
 </html>
