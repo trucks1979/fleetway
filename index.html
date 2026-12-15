@@ -8163,7 +8163,7 @@ refresh();list();
 },0)</script>
 <script>
 (function(){var $=function(i){return document.getElementById(i)};
-function rm(){var w=document.querySelector("#gate .wrap");if(!w)return;[].slice.call(w.querySelectorAll("h3")).filter(function(x){return/^Gate Check documents$/i.test(x.textContent.trim())}).forEach(function(h){var c=h.closest(".card");if(c)c.remove()})}
+function rm(){var w=document.querySelector("#gate .wrap");if(!w)return;[].slice.call(w.querySelectorAll("h3")).filter(function(x){return/^Gate Check documents$/i.test(x.textContent.trim())}).forEach(function(h){var c=h.closest(".card");if(c)c.style.display="none"})}
 rm();setTimeout(rm,800);setTimeout(rm,2500);
 try{if(!localStorage.getItem("fm_vseedgc6")){localStorage.setItem("fm_vseedgc6","1");
 var KEY="fm_gcr",L;try{L=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(L))L=[]}catch(e){L=[]}
@@ -8664,6 +8664,33 @@ D.forEach(function(r,i){var bad=/Dangerous/.test(r[6]);L.push({i:"lo10"+i+Date.n
 localStorage.setItem("fm_loler",JSON.stringify(L));
 if(window.fmRl_loler)window.fmRl_loler()}catch(e){}})();
 },300)</script>
-<script>(function(){var w=document.querySelector("#loler .wrap");if(!w)return;function rm(){[].slice.call(w.querySelectorAll("h3")).forEach(function(h){if(/^LOLER documents$/i.test(h.textContent.trim())){var c=h.closest(".card");if(c)c.remove()}})}rm();setTimeout(rm,600);setTimeout(rm,2500)})();</script>
+<script>(function(){var w=document.querySelector("#loler .wrap");if(!w)return;function rm(){[].slice.call(w.querySelectorAll("h3")).forEach(function(h){if(/^LOLER documents$/i.test(h.textContent.trim())){var c=h.closest(".card");if(c)c.style.display="none"}})}rm();setTimeout(rm,600);setTimeout(rm,2500)})();</script>
+<script>setTimeout(function(){setTimeout(function(){(function(){
+var sec=document.getElementById("loler"),wrap=sec&&sec.querySelector(".wrap");if(!wrap)return;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+function fs(n){return n<1024?n+" B":n<1048576?Math.round(n/1024)+" KB":(n/1048576).toFixed(1)+" MB"}
+function db(){return new Promise(function(ok,no){try{var q=indexedDB.open("fm_docs",1);q.onupgradeneeded=function(){q.result.createObjectStore("f",{keyPath:"id"})};q.onsuccess=function(){ok(q.result)};q.onerror=function(){no(q.error)}}catch(e){no(e)}})}
+function all(){return db().then(function(d){return new Promise(function(ok,no){var q=d.transaction("f").objectStore("f").getAll();q.onsuccess=function(){ok(q.result||[])};q.onerror=function(){no(q.error)}})})}
+function put(r){return db().then(function(d){return new Promise(function(ok,no){var t=d.transaction("f","readwrite");t.objectStore("f").put(r);t.oncomplete=ok;t.onerror=function(){no(t.error)}})})}
+function get(id){return db().then(function(d){return new Promise(function(ok,no){var q=d.transaction("f").objectStore("f").get(id);q.onsuccess=function(){ok(q.result)};q.onerror=function(){no(q.error)}})})}
+var dl=null;if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)dl=d}).catch(function(){});
+var DOCS=[],busy=false;
+function ts(i){if(!/^[0-9a-z]{12}$/.test(i||""))return 0;var n=parseInt(i.slice(0,8),36);return n>1.5e12&&n<2.6e12?n:0}
+function deco(){var rows=[].slice.call(wrap.querySelectorAll(".trow"));rows.forEach(function(r){var b=r.querySelector("[data-x]");r._i=b?b.getAttribute("data-x"):"";r._reg=((r.querySelector(".plate")||{}).textContent||"").toUpperCase().replace(/\s/g,"")});
+var map={};DOCS.forEach(function(d){var c=rows.filter(function(r){return r._reg===d.driver});if(!c.length)return;var best=null,bd=1e18;c.forEach(function(r){var t=ts(r._i);if(t){var df=Math.abs(t-d.added);if(df<bd){bd=df;best=r}}});if(!best||bd>60000){var nt=c.filter(function(r){return!ts(r._i)});best=nt[0]||c[0]}(map[best._i]=map[best._i]||[]).push(d)});
+rows.forEach(function(r){var want=(map[r._i]||[]).map(function(d){return d.id}).join(","),old=r.querySelector(".v5att");if(old&&old.getAttribute("data-ids")===want)return;if(old)old.remove();if(!want)return;var nm=r.querySelector(".nm");if(!nm)return;
+var s=document.createElement("span");s.className="v5att";s.setAttribute("data-ids",want);s.innerHTML=map[r._i].map(function(d){return'<span class="v5pill">Uploaded record</span> <span class="v5fn">'+esc(d.name)+' · '+fs(d.size)+'</span> <button type="button" class="v5dl" data-lodl="'+esc(d.id)+'">Download</button>'}).join('<br>');nm.appendChild(s)})}
+function load(){if(busy)return;busy=true;all().then(function(a){DOCS=a.filter(function(r){return r.page==="loler"}).sort(function(x,y){return x.added-y.added});busy=false;deco()}).catch(function(){busy=false})}
+var tm=null;new MutationObserver(function(){if(tm)return;tm=setTimeout(function(){tm=null;deco()},50)}).observe(wrap,{childList:true,subtree:true});
+document.addEventListener("submit",function(e){if(wrap.contains(e.target))setTimeout(load,800)},true);
+wrap.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-lodl]");if(!b)return;get(b.getAttribute("data-lodl")).then(function(r){if(!r)return;if(dl){dl.save({filename:r.name,data:r.blob}).catch(function(){})}else{var u=URL.createObjectURL(r.blob),a=document.createElement("a");a.href=u;a.download=r.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}})});
+/* sample uploaded certificates, added once */
+function cert(reg,eq,id,res){return new Promise(function(ok){var c=document.createElement("canvas");c.width=420;c.height=300;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,420,300);x.strokeStyle="#9db3ae";x.lineWidth=2;x.strokeRect(8,8,404,284);x.fillStyle="#0f5a4e";x.font="bold 18px sans-serif";x.fillText("Report of thorough examination",24,44);x.fillStyle="#16302b";x.font="15px sans-serif";["Vehicle: "+reg,"Equipment: "+eq+" ("+id+")","Result: "+res,"Examined under LOLER 1998"].forEach(function(l,i){x.fillText(l,24,84+i*28)});x.fillStyle="#5b6b68";x.font="11px sans-serif";x.fillText("Sample certificate (demo data)",24,284);c.toBlob(ok,"image/png")})}
+function seed(){var S=[["FD20LPO","Tail lift","TL-401","No defects",12],["KS69NTU","Passenger lift","PL-11","No defects",5],["WX71GHL","Tail lift","TL-403","Minor defects",165],["AB21CDE","Tail lift","TL-415","Dangerous defect found",15],["GH22VBC","Hoist","HO-07","No defects",330]];
+return Promise.all(S.map(function(s,i){return cert(s[0],s[1],s[2],s[3]).then(function(b){return put({id:"lodoc"+i,page:"loler",driver:s[0],name:"loler-certificate-"+s[2]+".png",type:"image/png",size:b.size,added:Date.now()-s[4]*864e5,note:"",th:"",blob:b})})}))}
+var go=function(){load()};
+try{if(!localStorage.getItem("fm_vseedlodoc")){localStorage.setItem("fm_vseedlodoc","1");seed().then(go).catch(go)}else go()}catch(e){go()}
+})();
+},700)},0)</script>
 </body>
 </html>
