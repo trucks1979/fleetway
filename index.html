@@ -1838,6 +1838,7 @@ body.whymode :is(.top,header.main,#whyview,footer) .wrap{max-width:none!importan
 <div class="row2"><div><label for="pr">Registration</label><input id="pr" class="plate" maxlength="9" autocomplete="off"></div><div><label for="pn">Vehicle name (optional)</label><input id="pn" maxlength="40" placeholder="e.g. Rigid 3, Leeds depot"></div></div>
 <div class="row2"><div><label for="pi">Inspection interval</label><select id="pi"><option value="4">Every 4 weeks</option><option value="6" selected>Every 6 weeks</option><option value="8">Every 8 weeks</option><option value="10">Every 10 weeks</option><option value="13">Every 13 weeks</option></select></div><div><label for="pl">Inspection date</label><input id="pl" type="date"></div></div>
 <label for="pt">Inspector or workshop (optional)</label><input id="pt" maxlength="40">
+<label for="pa">Attach the inspection report (optional)</label><input id="pa" type="file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx"><p class="note" style="text-align:left;margin:4px 0 0">PDF, image, Word or Excel file, up to 15 MB. It is stored in this browser only.</p>
 <div class="err" id="pe"></div>
 <button class="btn" type="submit" style="width:auto;padding:11px 22px">Save inspection report</button>
 </form></div>
@@ -2818,19 +2819,29 @@ function pill(n){var s=st(n);return '<span class="pill" style="color:'+s[1]+'">'
 function norm(v){return v.toUpperCase().replace(/\s/g,"")}
 var CS={"Open":"#c0392b","In progress":"#b9770e","Done":"#1e8449"};
 function cah(x){var a=x.ca||[];if(!a.length)return"";var t=iso(new Date());return '<span class="pca"><b>Corrective actions</b>'+a.map(function(c,i){var od=c.st!=="Done"&&c.due<t;return '<span class="pcr"><span class="pill" style="color:'+CS[c.st]+'">'+esc(c.st)+'</span> '+esc(c.t)+'<small>'+esc(c.own)+' · due '+fmt(c.due)+(od?' · <b style="color:#c0392b">overdue</b>':"")+' <button type="button" class="pcb" data-ca="'+esc(x.r)+'|'+i+'">'+(c.st==="Open"?"Start":c.st==="In progress"?"Mark done":"Reopen")+'</button></small></span>'}).join("")+'</span>'}
-var PPG=0;function add(p){L=L.filter(function(x){return x.r!==p.r});L.push(p);PPG=0;save();render()}
+var PPG=0;function add(p){var o=null;L.forEach(function(x){if(x.r===p.r)o=x});if(o){if(!p.ca&&o.ca)p.ca=o.ca;if(!p.f&&o.f)p.f=o.f;else if(p.f&&o.f&&o.f.id!==p.f.id)delF(o.f.id)}L=L.filter(function(x){return x.r!==p.r});L.push(p);PPG=0;save();render()}
+function idb(){return new Promise(function(ok,no){try{var q=indexedDB.open("fm_pmi_files",1);q.onupgradeneeded=function(){q.result.createObjectStore("f")};q.onsuccess=function(){ok(q.result)};q.onerror=function(){no(q.error)}}catch(e){no(e)}})}
+function putF(id,f){return idb().then(function(d){return new Promise(function(ok,no){var t=d.transaction("f","readwrite");t.objectStore("f").put(f,id);t.oncomplete=ok;t.onerror=function(){no(t.error)}})})}
+function getF(id){return idb().then(function(d){return new Promise(function(ok,no){var q=d.transaction("f").objectStore("f").get(id);q.onsuccess=function(){ok(q.result)};q.onerror=function(){no(q.error)}})})}
+function delF(id){idb().then(function(d){d.transaction("f","readwrite").objectStore("f").delete(id)}).catch(function(){})}
+var PDL=null;if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)PDL=d}).catch(function(){});
+function fsz(n){return n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+function rpt(x){return x.f?'<span class="pat"><span class="pill" style="color:#1e8449">Report attached</span> <span class="pan">'+esc(x.f.name)+' ('+fsz(x.f.size)+')</span> <button type="button" class="pcb" data-af="'+esc(x.r)+'">Open</button></span>':""}
 function render(){
 L.sort(function(a,b){return nxt(a)<nxt(b)?-1:1});PPG=fmPg.clamp(PPG,L.length);
 var c=[0,0,0];L.forEach(function(x){var n=days(nxt(x));c[n<0?2:n<=7?1:0]++});
 $("psum").innerHTML=L.length?pill(30)+" "+c[0]+" &nbsp; "+pill(3)+" "+c[1]+" &nbsp; "+pill(-1)+" "+c[2]:"";
 $("plist").innerHTML=L.length?L.slice(PPG*5,PPG*5+5).map(function(x){var nd=nxt(x),n=days(nd),t=n<0?Math.abs(n)+" days overdue":n===0?"due today":n+" days left";
-return '<div class="trow"><span class="plate">'+esc(x.r)+'</span><span class="nm">'+esc(x.n||"Vehicle")+' · every '+x.w+' weeks<small>Last inspected '+fmt(x.l)+' · Next due '+fmt(nd)+' · '+t+(x.t?' · '+esc(x.t):"")+(x.h?' · '+x.h+' logged':"")+'</small>'+cah(x)+'</span>'+pill(n)+'<button data-g="'+esc(x.r)+'">Log inspection</button><button data-r="'+esc(x.r)+'">Remove</button></div>'}).join(""):'<p style="color:var(--muted)">No vehicles yet. Add one above or load the sample fleet.</p>';fmPg.mount($("plist"),L.length,PPG,function(d){PPG+=d;render()})}
-$("plist").onclick=function(e){var ca=e.target.getAttribute&&e.target.getAttribute("data-ca");if(ca){var q=ca.split("|");L.forEach(function(x){if(x.r===q[0]&&x.ca&&x.ca[+q[1]]){var c=x.ca[+q[1]];c.st=c.st==="Open"?"In progress":c.st==="In progress"?"Done":"Open"}});save();render();return}var r=e.target.getAttribute("data-r"),g=e.target.getAttribute("data-g");
-if(r){L=L.filter(function(x){return x.r!==r})}else if(g){L.forEach(function(x){if(x.r===g){x.l=iso(new Date());x.h=(x.h||0)+1}})}else return;save();render()};
+return '<div class="trow"><span class="plate">'+esc(x.r)+'</span><span class="nm">'+esc(x.n||"Vehicle")+' · every '+x.w+' weeks<small>Last inspected '+fmt(x.l)+' · Next due '+fmt(nd)+' · '+t+(x.t?' · '+esc(x.t):"")+(x.h?' · '+x.h+' logged':"")+'</small>'+rpt(x)+cah(x)+'</span>'+pill(n)+'<button data-g="'+esc(x.r)+'">Log inspection</button><button data-r="'+esc(x.r)+'">Remove</button></div>'}).join(""):'<p style="color:var(--muted)">No vehicles yet. Add one above or load the sample fleet.</p>';fmPg.mount($("plist"),L.length,PPG,function(d){PPG+=d;render()})}
+$("plist").onclick=function(e){var af=e.target.getAttribute&&e.target.getAttribute("data-af");if(af){var q=null;L.forEach(function(x){if(x.r===af)q=x});if(q&&q.f){getF(q.f.id).then(function(b){if(!b)return;if(PDL){PDL.save({filename:q.f.name,data:b}).catch(function(){})}else{var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=q.f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}}).catch(function(){})}return}var ca=e.target.getAttribute&&e.target.getAttribute("data-ca");if(ca){var q=ca.split("|");L.forEach(function(x){if(x.r===q[0]&&x.ca&&x.ca[+q[1]]){var c=x.ca[+q[1]];c.st=c.st==="Open"?"In progress":c.st==="In progress"?"Done":"Open"}});save();render();return}var r=e.target.getAttribute("data-r"),g=e.target.getAttribute("data-g");
+if(r){L.forEach(function(x){if(x.r===r&&x.f)delF(x.f.id)});L=L.filter(function(x){return x.r!==r})}else if(g){L.forEach(function(x){if(x.r===g){x.l=iso(new Date());x.h=(x.h||0)+1}})}else return;save();render()};
 $("pf").onsubmit=function(e){e.preventDefault();var r=norm($("pr").value),l=$("pl").value;
 if(!/^[A-Z0-9]{2,8}$/.test(r)){$("pe").textContent="Enter a valid registration";return}
 if(!l){$("pe").textContent="Choose the inspection date";return}
-$("pe").textContent="";add({r:r,n:$("pn").value.trim(),w:+$("pi").value,l:l,t:$("pt").value.trim(),h:0});$("pf").reset();$("pi").value="6"};
+var fl=$("pa").files[0];if(fl&&fl.size>15728640){$("pe").textContent="The file is over 15 MB";return}
+$("pe").textContent="";var rec={r:r,n:$("pn").value.trim(),w:+$("pi").value,l:l,t:$("pt").value.trim(),h:0};
+if(fl){var fid="pf"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);putF(fid,fl).then(function(){rec.f={id:fid,name:fl.name,size:fl.size,type:fl.type};add(rec);$("pf").reset();$("pi").value="6"}).catch(function(){$("pe").textContent="This browser could not store the file"})}
+else{add(rec);$("pf").reset();$("pi").value="6"}};
 function seed6(){var F="fm_pmi_seed6";try{if(localStorage.getItem(F))return}catch(e){return}
 var D=[["FD21KLM","Leeds artic 01",6,-50,"Leeds Truck Services",7],["RJ70XFH","Rigid 18t, Bradford",6,-40,"In-house workshop",5],["YX19DAF","DAF tractor unit",8,-20,"DAF Dealer",4],["MH22VWC","Curtainsider 02",13,-60,"In-house workshop",3],["PN20RTK","Box van, Manchester",4,-35,"Pennine Fleet Care",9],["WX71GHL","Tipper 03",6,-3,"In-house workshop",6]];
 D.forEach(function(d){if(L.some(function(x){return x.r===d[0]}))return;var t=new Date();t.setDate(t.getDate()+d[3]);L.push({r:d[0],n:d[1],w:d[2],l:iso(t),t:d[4],h:d[5]})});
@@ -4333,6 +4344,7 @@ return{head:(x.i||"Insurance")+" · "+(x.c||""),badge:n<0?{t:"EXPIRED",k:"bad"}:
 pmi:{veh:1,title:"PMI Record",file:"pmi-record",build:function(x){var d=new Date(x.l+"T00:00:00");d.setDate(d.getDate()+(+x.w||6)*7);var nd=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2),n=dleft(nd);
 var r=[["Registration",x.r],["Vehicle",x.n||"Vehicle"],["Inspection interval","Every "+x.w+" weeks"],["Last inspection",fmt(x.l)],["Next inspection due",fmt(nd)+" ("+(n<0?Math.abs(n)+" days overdue":n===0?"today":n+" days left")+")"]];
 if(x.t)r.push(["Inspector or workshop",x.t]);if(x.h)r.push(["Inspections logged",String(x.h)]);
+if(x.f)r.push(["Report attached",x.f.name+" ("+(x.f.size>=1048576?(x.f.size/1048576).toFixed(1)+" MB":Math.max(1,Math.round(x.f.size/1024))+" KB")+")"]);
 (function(){var a=x.ca||[];if(!a.length){r.push(["Corrective actions","None recorded"]);return}var op=a.filter(function(c){return c.st!=="Done"}).length;r.push(["Corrective actions",a.length+" recorded, "+op+" still open"]);
 a.forEach(function(c,i){var od=c.st!=="Done"&&c.due<today();r.push(["Action "+(i+1),c.t+". Owner: "+(c.own||"not set")+". Due: "+fmt(c.due)+(od?" (overdue)":"")+". Status: "+c.st+"."])})})();
 return{head:x.n||"Vehicle",badge:n<0?{t:"OVERDUE",k:"bad"}:n<=7?{t:"DUE SOON",k:"warn"}:{t:"IN DATE",k:"ok"},rows:r}}},
@@ -5999,6 +6011,8 @@ body.trainmode:has(#trainview .art.on[data-n="4"]) :is(.top,header.main,#trainvi
 #xprint .gcv li{break-inside:avoid;padding:6px 0;border-top:1px solid #ccc}#xprint .gcb{border:1px solid #888;color:#222;background:none;padding:1px 6px;font-size:11px}#xprint .gcb.f{font-weight:800;border-color:#c0392b;color:#c0392b}
 
 .gce .fg .tcq{margin:0 0 4px;font-size:13.5px;font-weight:700;color:var(--head)}.gce .fg .tcrad{padding-top:12px;flex-wrap:nowrap}
+
+.pat{display:block;margin-top:.4rem;font-size:.85rem}.pat .pan{color:var(--muted);overflow-wrap:anywhere}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -7768,6 +7782,7 @@ cw0.appendChild(card);
 var lc=document.createElement("div");lc.className="card dm dmlist";lc.id="gclistcard";
 lc.innerHTML='<h3>Gate check reports</h3><p class="dmgo"><a class="btn wh" href="#fleet-gatereport" style="width:auto">'+WH+'Record a gate check report</a> <button type="button" class="tcl2" id="gc-dl">Download list (CSV)</button> <span class="dmsay" id="gc-say" role="status" aria-live="polite"></span></p><div class="dmgdpr" role="note"><b>Restricted records.</b> Gate check logs contain driver names and vehicle movements, which are personal data protected under UK GDPR. Records listed below may have a restricted view and may need managerial or administrative permission to open.</div><div id="gc-log"></div><div id="gc-pg" class="dmpg"></div><p class="dmarn" id="gc-arn"></p>';
 var first=wrap.querySelector(":scope>.card");if(first)wrap.insertBefore(lc,first);else wrap.appendChild(lc);
+(function(){var h=[].slice.call(wrap.querySelectorAll("h3")).filter(function(x){return/^Record a check$/i.test(x.textContent.trim())})[0],c=h&&h.closest(".card");if(c&&c!==lc)c.remove()})();
 var form=card.querySelector("form"),er=form.querySelector(".err"),okm=form.querySelector(".tcok"),ents=$("gc-ents");
 var P={};
 function mk(id){var cv=$(id),cx=cv.getContext("2d"),SG=[],cur=null,cw=0,ch=0;
