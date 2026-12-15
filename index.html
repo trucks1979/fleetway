@@ -6013,6 +6013,13 @@ body.trainmode:has(#trainview .art.on[data-n="4"]) :is(.top,header.main,#trainvi
 .gce .fg .tcq{margin:0 0 4px;font-size:13.5px;font-weight:700;color:var(--head)}.gce .fg .tcrad{padding-top:12px;flex-wrap:nowrap}
 
 .pat{display:block;margin-top:.4rem;font-size:.85rem}.pat .pan{color:var(--muted);overflow-wrap:anywhere}
+
+.gcm{margin-top:10px}.gcm input[type=file]{max-width:100%}
+.gcvm{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.gcmf{margin:0;max-width:260px}.gcmf img,.gcmf video{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#000}.gcmf figcaption{margin-top:4px;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+#xprint .gcnp{display:none}#xprint .gcmf{max-width:200px;break-inside:avoid}#xprint .gcmf video{display:none}#xprint .gcmf img{max-height:160px}
+
+.gccl{list-style:none;margin:6px 0 0;padding:0}.gccl li{padding:8px 12px;margin-top:6px;border:1.5px solid var(--tcd);border-radius:10px;background:color-mix(in srgb,var(--tcd) 7%,transparent);font-size:14.5px}.gccl small{display:block;margin-top:2px;color:var(--muted);font-size:13px}
+#xprint .gccl li{border:1px solid #c0392b;background:none;break-inside:avoid;font-size:12px}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -7767,22 +7774,25 @@ function ent(n){var h='<div class="gce" data-n="'+n+'"><div class="gceh"><b clas
 +'<div class="fg">'+inp("gc-dt"+n,"Date and time",'type="datetime-local"')+'<div>'+rad("gc-dir"+n,"Direction",DIR,"gc-dirl"+n)+'</div>'+inp("gc-rg"+n,"Vehicle registration",'maxlength="9" autocomplete="off" class="gcup"')+inp("gc-tr"+n,"Trailer ID (optional)",'maxlength="20" autocomplete="off"')+inp("gc-dv"+n,"Driver name",'maxlength="60" autocomplete="off"')+inp("gc-in"+n,"Gate officer initials",'maxlength="4" autocomplete="off" class="gcup"')+'</div>';
 h+='<div class="gcks">'+CK.map(function(c,i){return'<div class="gcq" data-k="'+i+'">'+rad("gc-c"+n+"-"+i,esc(c[0]),RS,"gc-cl"+n+"-"+i)+'</div>'}).join("")+'</div>';
 h+='<div class="gcw" role="alert" hidden><b>Do not release this vehicle with safety-critical defects.</b> Report it to the Transport Office immediately, then record the defect and the action taken below.</div>';
-h+='<label for="gc-ac'+n+'">Defect / VOR action taken <span class="gcreq" hidden>(required: a check failed)</span></label><textarea id="gc-ac'+n+'" rows="2" maxlength="400" placeholder="e.g. Defect report raised, vehicle held (VOR) until the nearside tyre is replaced"></textarea></div>';return h}
+h+='<label for="gc-ac'+n+'">Defect / VOR action taken <span class="gcreq" hidden>(required: a check failed)</span></label><textarea id="gc-ac'+n+'" rows="2" maxlength="400" placeholder="e.g. Defect report raised, vehicle held (VOR) until the nearside tyre is replaced"></textarea>'
++'<div class="gcm" hidden><label for="gc-md'+n+'">Photo or video of the defect (optional)</label><input id="gc-md'+n+'" type="file" accept="image/*,video/*" multiple><p class="tcsub">Add up to 4 photos or videos, 25 MB each. On a phone you can take them with the camera. They are stored in this browser only.</p></div></div>';return h}
 var card=document.createElement("div");card.className="card dm";card.id="gccard";
 card.innerHTML=LOGO+'<div class="dmt">UK HGV Gate Check Log</div><p class="dms">DVSA roadworthiness, load security and depot entry/exit compliance record</p>'
 +'<p class="dmn"><b>Important note:</b> this log records the checks made as vehicles arrive and depart. It contains driver names, so only authorised managers can view it once saved.</p>'
 +'<form class="tcf" novalidate>'
 +'<fieldset><legend>Log details</legend><div class="fg">'+inp("gc-op","Company / operator name",'maxlength="60" autocomplete="organization"')+inp("gc-dp","Depot / site",'maxlength="60"')+inp("gc-sh","Sheet no. (optional)",'maxlength="10"')+inp("gc-wc","Week commencing / date",'type="date"')+'</div>'
 +'<p class="dmn gcky"><b>Inspection key.</b> Direction: IN (arriving) or OUT (departing). Check result: <b>Pass</b>, <b>Fail</b> (report immediately to the Transport Office; do not release a vehicle with safety-critical defects) or <b>N/A</b>.</p></fieldset>'
-+'<fieldset><legend>Vehicle gate checks</legend><p class="tcsub">Add one vehicle for every arrival or departure you check. You can add up to '+MAXE+' vehicles to a log.</p><div class="tcp"><span><b id="gc-nv">0</b> vehicle checked · <b id="gc-nd">0</b> with defects flagged</span></div><div id="gc-ents"></div><p><button type="button" class="tcl2" id="gc-add">+ Add another vehicle</button></p></fieldset>'
-+'<p class="tcsub">The Transport Manager or Supervisor reviews and signs off the log after it is saved, to confirm every flagged defect was logged on a Defect Report and rectified before the vehicle was released. There is no manager signature on this form.</p>'
++'<fieldset><legend>Vehicle gate checks</legend><div class="tcp"><span><b id="gc-nv">0</b> vehicle checked · <b id="gc-nd">0</b> with defects flagged</span></div><div id="gc-ents"></div></fieldset>'
++'<fieldset><legend>Corrective actions</legend><p class="tcsub">Any check marked Fail is listed here automatically as a corrective action. Record the action taken in the defect box above.</p><div id="gc-cas" class="gcca"></div></fieldset>'
++'<fieldset><legend>Gate officer declaration</legend><p class="tcsub">I confirm that the gate checks recorded above were carried out on this vehicle and that any defects found have been reported to the Transport Office.</p><label class="ck2 dmu"><input type="checkbox" id="gc-agree"> <span>I confirm the declaration above.</span></label><div class="fg">'+inp("gc-gn","Gate officer name",'maxlength="60" autocomplete="name"')+inp("gc-gd","Date signed",'type="date"')+'</div>'+pad("gc-gs","Gate officer signature")+'</fieldset>'
+
 +'<div class="err" role="alert"></div><p class="tcok" role="status" aria-live="polite"></p><button class="btn" type="submit" style="width:auto;padding:11px 22px">Save gate check log</button></form>';
 cw0.innerHTML='<a class="dmback" href="#fleet-gate">&larr; Gate Check</a><h2>Gate check report</h2><p class="lead">Record each vehicle that arrives or departs. When you save the log it is added to the list on the Gate Check page, where the Transport Manager reviews and signs it off.</p>';
 cw0.appendChild(card);
 var lc=document.createElement("div");lc.className="card dm dmlist";lc.id="gclistcard";
 lc.innerHTML='<h3>Gate check reports</h3><p class="dmgo"><a class="btn wh" href="#fleet-gatereport" style="width:auto">'+WH+'Record a gate check report</a> <button type="button" class="tcl2" id="gc-dl">Download list (CSV)</button> <span class="dmsay" id="gc-say" role="status" aria-live="polite"></span></p><div class="dmgdpr" role="note"><b>Restricted records.</b> Gate check logs contain driver names and vehicle movements, which are personal data protected under UK GDPR. Records listed below may have a restricted view and may need managerial or administrative permission to open.</div><div id="gc-log"></div><div id="gc-pg" class="dmpg"></div><p class="dmarn" id="gc-arn"></p>';
 var first=wrap.querySelector(":scope>.card");if(first)wrap.insertBefore(lc,first);else wrap.appendChild(lc);
-(function(){var h=[].slice.call(wrap.querySelectorAll("h3")).filter(function(x){return/^Record a check$/i.test(x.textContent.trim())})[0],c=h&&h.closest(".card");if(c&&c!==lc)c.remove()})();
+(function(){[].slice.call(wrap.querySelectorAll("h3")).filter(function(x){return/^(Record a check|Gate Check log)$/i.test(x.textContent.trim())}).forEach(function(h){var c=h.closest(".card");if(c&&c!==lc)c.remove()})})();
 var form=card.querySelector("form"),er=form.querySelector(".err"),okm=form.querySelector(".tcok"),ents=$("gc-ents");
 var P={};
 function mk(id){var cv=$(id),cx=cv.getContext("2d"),SG=[],cur=null,cw=0,ch=0;
@@ -7796,18 +7806,25 @@ cv.addEventListener("pointerup",function(){cur=null});cv.addEventListener("point
 window.addEventListener("resize",function(){if(cv.offsetWidth)repaint()});
 return{n:function(){return SG.length},clear:function(){SG=[];repaint()},png:function(){if(!SG.length)return"";var c=document.createElement("canvas");c.width=600;c.height=150;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,600,150);stroke(x,600,150);return c.toDataURL("image/png")}}}
 function val(n,root){var r=(root||form).querySelector('input[name="'+n+'"]:checked');return r?r.value:""}
+function mdb(){return new Promise(function(ok,no){try{var q=indexedDB.open("fm_gc_media",1);q.onupgradeneeded=function(){q.result.createObjectStore("f")};q.onsuccess=function(){ok(q.result)};q.onerror=function(){no(q.error)}}catch(e){no(e)}})}
+function putM(id,f){return mdb().then(function(d){return new Promise(function(ok,no){var t=d.transaction("f","readwrite");t.objectStore("f").put(f,id);t.oncomplete=ok;t.onerror=function(){no(t.error)}})})}
+function getM(id){return mdb().then(function(d){return new Promise(function(ok,no){var q=d.transaction("f").objectStore("f").get(id);q.onsuccess=function(){ok(q.result)};q.onerror=function(){no(q.error)}})})}
+function delM(id){mdb().then(function(d){d.transaction("f","readwrite").objectStore("f").delete(id)}).catch(function(){})}
+function hyd(root){var jobs=[];root.querySelectorAll("[data-mid]").forEach(function(el){jobs.push(getM(el.getAttribute("data-mid")).then(function(b){if(!b)return;return new Promise(function(ok){el.addEventListener(el.tagName==="VIDEO"?"loadedmetadata":"load",ok,{once:true});el.addEventListener("error",ok,{once:true});el.src=URL.createObjectURL(b);setTimeout(ok,2500)})}).catch(function(){}))});return Promise.all(jobs)}
+function fsz(n){return n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
 function addEnt(){if(ents.querySelectorAll(".gce").length>=MAXE)return null;var n=++NE,d=document.createElement("div");d.innerHTML=ent(n);var e=d.firstChild;ents.appendChild(e);$("gc-dt"+n).value=nowL();renum();refresh();return e}
-function renum(){var all=ents.querySelectorAll(".gce");all.forEach(function(e,i){e.querySelector(".gcen").textContent="Vehicle "+(i+1);var rm=e.querySelector("[data-rm]");rm.hidden=all.length<2});$("gc-add").disabled=all.length>=MAXE}
+function renum(){var all=ents.querySelectorAll(".gce");all.forEach(function(e,i){e.querySelector(".gcen").textContent=all.length>1?"Vehicle "+(i+1):"Vehicle";var rm=e.querySelector("[data-rm]");rm.hidden=all.length<2})}
 function entFails(e){var n=e.getAttribute("data-n"),f=0;CK.forEach(function(c,i){if(val("gc-c"+n+"-"+i,e)==="f")f++});return f}
-function refresh(){var all=ents.querySelectorAll(".gce"),d=0;all.forEach(function(e){var f=entFails(e);if(f)d++;e.classList.toggle("bad",!!f);e.querySelector(".gcw").hidden=!f;e.querySelector(".gcreq").hidden=!f;
+function refresh(){var all=ents.querySelectorAll(".gce"),d=0;all.forEach(function(e){var f=entFails(e);if(f)d++;e.classList.toggle("bad",!!f);e.querySelector(".gcw").hidden=!f;e.querySelector(".gcreq").hidden=!f;e.querySelector(".gcm").hidden=!f;
 CK.forEach(function(c,i){var q=e.querySelectorAll(".gcq")[i],v=val("gc-c"+e.getAttribute("data-n")+"-"+i,e);q.classList.toggle("f",v==="f");q.classList.toggle("p",v==="p")})});
-$("gc-nv").textContent=all.length;$("gc-nd").textContent=d}
+$("gc-nv").textContent=all.length;$("gc-nd").textContent=d;
+var cl=[];all.forEach(function(e){var n=e.getAttribute("data-n"),fl=[];CK.forEach(function(c,i){if(val("gc-c"+n+"-"+i,e)==="f")fl.push(c[1])});if(fl.length)cl.push('<li><b>'+esc(($("gc-rg"+n).value||"This vehicle").toUpperCase())+'</b>: '+esc(fl.join(", "))+' failed<small>Action: '+esc($("gc-ac"+n).value.trim()||"Record the action taken in the defect box above")+' · Owner: Transport Office · Status: Open</small></li>')});
+$("gc-cas").innerHTML=cl.length?'<ul class="gccl">'+cl.join("")+'</ul>':'<p class="tcnil ok">No defects identified, so no corrective actions are needed.</p>'}
 form.addEventListener("input",refresh);form.addEventListener("change",refresh);
 form.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-clr]");if(b&&P[b.getAttribute("data-clr")]){P[b.getAttribute("data-clr")].clear();return}
 var rm=e.target.closest&&e.target.closest("[data-rm]");if(rm){var el=rm.closest(".gce");if(ents.querySelectorAll(".gce").length>1){el.remove();renum();refresh()}return}
 var ap=e.target.closest&&e.target.closest("[data-allp]");if(ap){var n=ap.getAttribute("data-allp");CK.forEach(function(c,i){var r=form.querySelector('input[name="gc-c'+n+"-"+i+'"][value="p"]');if(r)r.checked=true});refresh();return}});
-$("gc-add").onclick=function(){var e=addEnt();if(e){var f=e.querySelector("input");if(f&&f.focus)f.focus()}};
-$("gc-wc").value=monday();
+$("gc-wc").value=monday();$("gc-gd").value=today();P["gc-gs"]=mk("gc-gs");
 addEnt();
 function build(){var en=[];ents.querySelectorAll(".gce").forEach(function(e){var n=e.getAttribute("data-n");en.push({dt:$("gc-dt"+n).value,dir:val("gc-dir"+n,e),reg:$("gc-rg"+n).value.replace(/\s/g,"").toUpperCase(),tr:$("gc-tr"+n).value.trim().toUpperCase(),drv:$("gc-dv"+n).value.trim(),ck:CK.map(function(c,i){return val("gc-c"+n+"-"+i,e)}),ini:$("gc-in"+n).value.trim().toUpperCase(),act:$("gc-ac"+n).value.trim()})});
 return{op:$("gc-op").value.trim(),dp:$("gc-dp").value.trim(),sh:$("gc-sh").value.trim(),wc:$("gc-wc").value,en:en,au:null}}
@@ -7826,11 +7843,21 @@ if(!/^[A-Z0-9]{2,8}$/.test(v.reg))return fail(lb+"enter a valid vehicle registra
 if(!v.drv)return fail(lb+"enter the driver’s name",$("gc-dv"+n));
 for(j=0;j<CK.length;j++)if(!v.ck[j])return fail(lb+"answer “"+CK[j][0]+"”",els[i].querySelector('input[name="gc-c'+n+"-"+j+'"]'));
 if(!v.ini)return fail(lb+"enter the gate officer’s initials",$("gc-in"+n));
-if(v.ck.indexOf("f")>=0&&!v.act)return fail(lb+"a check failed, so record the defect / VOR action taken",$("gc-ac"+n))}
+if(v.ck.indexOf("f")>=0&&!v.act)return fail(lb+"a check failed, so record the defect / VOR action taken",$("gc-ac"+n));
+var mi=$("gc-md"+n),mf=v.ck.indexOf("f")>=0&&mi&&mi.files?[].slice.call(mi.files):[];
+if(mf.length>4)return fail(lb+"add no more than 4 photos or videos",mi);
+for(j=0;j<mf.length;j++){if(!/^(image|video)\//.test(mf[j].type))return fail(lb+"“"+mf[j].name+"” is not a photo or video",mi);if(mf[j].size>26214400)return fail(lb+"“"+mf[j].name+"” is over 25 MB",mi)}
+v.md=[];x._f=x._f||[];mf.forEach(function(f){var id="gm"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);v.md.push({id:id,name:f.name,size:f.size,type:f.type});x._f.push([id,f])})}
+if(!$("gc-agree").checked)return fail("Tick the box to confirm the gate officer declaration",$("gc-agree"));
+if(!$("gc-gn").value.trim())return fail("Enter the gate officer’s name",$("gc-gn"));
+if(!P["gc-gs"].n())return fail("The gate officer must sign in the box",$("gc-gs"));
+if(!$("gc-gd").value)return fail("Enter the date signed",$("gc-gd"));
+x.gn=$("gc-gn").value.trim();x.gd=$("gc-gd").value;x.gs=P["gc-gs"].png();
 x.id="gc"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);x.ts=Date.now();
-var L=rd();L.unshift(x);if(!wr(L))return fail("This browser could not save the log. Clear some stored data and try again");
-okm.innerHTML="Saved. It now appears in the list on the <a href=\"#fleet-gate\">Gate Check</a> page.";reset();list()});
-function reset(){form.reset();ents.innerHTML="";NE=0;$("gc-wc").value=monday();addEnt();refresh()}
+var fl=x._f||[];delete x._f;
+Promise.all(fl.map(function(z){return putM(z[0],z[1])})).then(function(){var L=rd();L.unshift(x);if(!wr(L)){fl.forEach(function(z){delM(z[0])});return fail("This browser could not save the log. Clear some stored data and try again")}
+okm.innerHTML="Saved. It now appears in the list on the <a href=\"#fleet-gate\">Gate Check</a> page.";reset();list()}).catch(function(){fl.forEach(function(z){delM(z[0])});fail("This browser could not store the photos or videos. Try fewer or smaller files")})});
+function reset(){form.reset();ents.innerHTML="";NE=0;$("gc-wc").value=monday();$("gc-gd").value=today();P["gc-gs"].clear();addEnt();refresh()}
 function fld(l,v){return v?'<div><dt>'+esc(l)+'</dt><dd>'+esc(v)+'</dd></div>':""}
 function img(src,l){return/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(src||"")?'<figure class="dmv-sg"><img alt="'+esc(l)+'" src="'+src+'"><figcaption>'+esc(l)+'</figcaption></figure>':'<figure class="dmv-sg none"><span>Not signed</span><figcaption>'+esc(l)+'</figcaption></figure>'}
 function detail(x){var st=status(x),nd=nDef(x),ne=(x.en||[]).length;
@@ -7838,7 +7865,9 @@ return'<div class="dmv"><header class="dmv-h">'+LOGO+'<div class="dmv-hm"><div c
 +'<div class="dmv-k"><div class="dmv-kc"><small>Vehicles checked</small><b>'+ne+'</b></div><div class="dmv-kc '+(nd?"bad":"ok")+'"><small>Defects flagged</small><b>'+nd+'</b></div><div class="dmv-kc '+(x.au?(x.au.o==="ok"?"ok":"bad"):"")+'"><small>Manager audit</small><b>'+(x.au?(x.au.o==="ok"?"Signed off":"Follow-up"):"Awaiting")+'</b></div></div>'
 +'<div class="dmv-s"><h4>Log details</h4><dl class="dmv-g">'+fld("Company / operator",x.op)+fld("Depot / site",x.dp)+fld("Sheet no.",x.sh)+fld("Week commencing",fd(x.wc))+'</dl></div>'
 +'<div class="dmv-s"><h4>Vehicle gate checks<span class="dmv-n'+(nd?" bad":"")+'">'+ne+' checked, '+nd+' with defects</span></h4><ul class="gcv">'+(x.en||[]).map(function(e,i){var f=(e.ck||[]).indexOf("f")>=0;
-return'<li class="'+(f?"bad":"")+'"><div class="gcvh"><b>'+esc(e.reg)+'</b>'+(e.tr?' <span>Trailer '+esc(e.tr)+'</span>':"")+' <span class="dmchip '+(e.dir==="in"?"":"warn")+'">'+(e.dir==="in"?"IN":"OUT")+'</span> <span>'+esc(ft(e.dt))+'</span> <span>Driver: '+esc(e.drv)+'</span> <span>Officer: '+esc(e.ini)+'</span></div><div class="gcvc">'+CK.map(function(c,k){var v=(e.ck||[])[k];return'<span class="gcb '+(v==="f"?"f":v==="p"?"p":"n")+'">'+(v==="f"?"✗ ":v==="p"?"✓ ":"– ")+esc(c[1])+'</span>'}).join("")+'</div>'+(f&&e.act?'<p class="gcva"><b>Defect / VOR action taken:</b> '+esc(e.act)+'</p>':"")+'</li>'}).join("")+'</ul></div>'
+return'<li class="'+(f?"bad":"")+'"><div class="gcvh"><b>'+esc(e.reg)+'</b>'+(e.tr?' <span>Trailer '+esc(e.tr)+'</span>':"")+' <span class="dmchip '+(e.dir==="in"?"":"warn")+'">'+(e.dir==="in"?"IN":"OUT")+'</span> <span>'+esc(ft(e.dt))+'</span> <span>Driver: '+esc(e.drv)+'</span> <span>Officer: '+esc(e.ini)+'</span></div><div class="gcvc">'+CK.map(function(c,k){var v=(e.ck||[])[k];return'<span class="gcb '+(v==="f"?"f":v==="p"?"p":"n")+'">'+(v==="f"?"✗ ":v==="p"?"✓ ":"– ")+esc(c[1])+'</span>'}).join("")+'</div>'+(f&&e.act?'<p class="gcva"><b>Defect / VOR action taken:</b> '+esc(e.act)+'</p>':"")+((e.md||[]).length?'<div class="gcvm">'+e.md.map(function(m){var im=/^image\//.test(m.type);return'<figure class="gcmf">'+(im?'<img data-mid="'+esc(m.id)+'" alt="'+esc(m.name)+'">':'<video controls playsinline preload="metadata" data-mid="'+esc(m.id)+'"></video>')+'<figcaption>'+esc(m.name)+' ('+fsz(m.size)+') <button type="button" class="tcl2 gcnp" data-mdl="'+esc(m.id)+'" data-nm="'+esc(m.name)+'">Download</button></figcaption></figure>'}).join("")+'</div>':"")+'</li>'}).join("")+'</ul></div>'
++'<div class="dmv-s"><h4>Corrective actions<span class="dmv-n'+(nd?(x.au&&x.au.o==="ok"?"":" bad"):"")+'">'+(nd?nd+(x.au&&x.au.o==="ok"?" closed":" open"):"None needed")+'</span></h4>'+(nd?'<ul class="gccl">'+(x.en||[]).filter(function(e){return(e.ck||[]).indexOf("f")>=0}).map(function(e){var fl=[];CK.forEach(function(c,k){if((e.ck||[])[k]==="f")fl.push(c[1])});return'<li><b>'+esc(e.reg)+'</b>: '+esc(fl.join(", "))+' failed<small>Action: '+esc(e.act||"Not recorded")+' · Owner: Transport Office · Status: '+(x.au&&x.au.o==="ok"?"Closed (audited)":"Open")+'</small></li>'}).join("")+'</ul>':'<p class="dmv-p">No defects were identified, so no corrective actions are needed.</p>')+'</div>'
++(x.gn?'<div class="dmv-s"><h4>Gate officer declaration<span class="dmv-n">Confirmed</span></h4><dl class="dmv-g">'+fld("Gate officer",x.gn)+fld("Date signed",fd(x.gd))+'</dl>'+img(x.gs,"Gate officer signature")+'</div>':"")
 +'<div class="dmv-s"><h4>Transport Manager audit sign-off<span class="dmv-n'+(x.au?"":" bad")+'">'+(x.au?"Signed off":"Awaiting audit")+'</span></h4>'
 +(x.au?'<p class="dmv-r '+(x.au.o==="ok"?"ok":"bad")+'">'+esc(x.au.o==="ok"?"All flagged defects were logged on a Defect Report and rectified before vehicle release":"Follow-up needed: one or more flagged defects are not yet confirmed as logged and rectified")+'</p><dl class="dmv-g">'+fld("Total vehicles checked",String(ne))+fld("Total defects flagged",String(nd))+fld("Transport Manager / Supervisor",x.au.nm)+fld("Date",fd(x.au.dt))+'</dl>'+(x.au.cm?'<p class="dmv-p">'+esc(x.au.cm)+'</p>':"")+img(x.au.sg,"Signature")
 :'<p class="dmv-p">This log has not been audited yet. The Transport Manager or Supervisor reviews it after it is saved, then signs it off.</p>')+'</div></div>'}
@@ -7857,8 +7886,8 @@ el.innerHTML='<div class="dmtw"><table class="dmtb"><thead><tr><th>Week commenci
 $("gc-pg").innerHTML=n>PS?'<button type="button" class="tcl2" data-p="-1"'+(PGN<=0?" disabled":"")+'>&larr; Previous page</button><span class="dmpn">Page '+(PGN+1)+' of '+pages+' ('+n+' logs)</span><button type="button" class="tcl2" data-p="1"'+(PGN>=pages-1?" disabled":"")+'>Next page &rarr;</button>':""}
 function cell(v){v=v==null?"":String(v);if(/^[=+@\-]/.test(v)&&isNaN(Number(v)))v="'"+v;return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 var RL={p:"Pass",f:"Fail",n:"N/A"};
-function csv(L){var rows=[["Company","Depot / site","Sheet no.","Week commencing","Date and time","In / Out","Vehicle reg","Trailer ID","Driver"].concat(CK.map(function(c){return c[1]})).concat(["Gate officer initials","Defect / VOR action taken","Log vehicles checked","Log defects flagged","Audit status","Audit outcome","Audited by","Audit date","Manager comments"])];
-L.forEach(function(x){(x.en||[]).forEach(function(e){rows.push([x.op,x.dp,x.sh,fd(x.wc),ft(e.dt),e.dir==="in"?"IN":"OUT",e.reg,e.tr,e.drv].concat((e.ck||[]).map(function(v){return RL[v]||""})).concat([e.ini,e.act,(x.en||[]).length,nDef(x),status(x).t,x.au?(x.au.o==="ok"?"All defects logged and rectified":"Follow-up needed"):"",x.au?x.au.nm:"",x.au?fd(x.au.dt):"",x.au?x.au.cm:""]))})});
+function csv(L){var rows=[["Company","Depot / site","Sheet no.","Week commencing","Date and time","In / Out","Vehicle reg","Trailer ID","Driver"].concat(CK.map(function(c){return c[1]})).concat(["Gate officer initials","Defect / VOR action taken","Photos / videos attached","Log vehicles checked","Log defects flagged","Gate officer","Gate officer signed","Audit status","Audit outcome","Audited by","Audit date","Manager comments"])];
+L.forEach(function(x){(x.en||[]).forEach(function(e){rows.push([x.op,x.dp,x.sh,fd(x.wc),ft(e.dt),e.dir==="in"?"IN":"OUT",e.reg,e.tr,e.drv].concat((e.ck||[]).map(function(v){return RL[v]||""})).concat([e.ini,e.act,(e.md||[]).map(function(m){return m.name}).join("; "),(x.en||[]).length,nDef(x),x.gn||"",x.gn?fd(x.gd):"",status(x).t,x.au?(x.au.o==="ok"?"All defects logged and rectified":"Follow-up needed"):"",x.au?x.au.nm:"",x.au?fd(x.au.dt):"",x.au?x.au.cm:""]))})});
 return rows.map(function(r){return r.map(cell).join(",")}).join("\r\n")+"\r\n"}
 function save(fn,data,n){if(dl){dl.save({filename:fn,data:data}).then(function(){say("Downloaded "+n+" log"+(n>1?"s":"")+".")}).catch(function(e){if(e&&e.code==="declined")return;say("Could not save the file.")});return}
 try{var u=URL.createObjectURL(new Blob([data],{type:"text/csv"})),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);say("Downloaded "+n+" log"+(n>1?"s":"")+".")}catch(e){say("Could not save the file.")}}
@@ -7866,10 +7895,10 @@ $("gc-dl").onclick=function(){var L=rd();if(!L.length){say("Nothing to download 
 function find(id){return rd().filter(function(x){return x.id===id})[0]}
 function prn(x){var h=$("xprint");if(!h){h=document.createElement("div");h.id="xprint";document.body.appendChild(h)}
 var st=status(x);h.innerHTML='<h1>UK HGV Gate Check Log</h1><p class="xp-s">Week commencing '+esc(fd(x.wc))+' · '+esc(x.dp)+' · '+esc(st.t)+'</p><div class="dmp">'+detail(x)+'</div><p class="xp-f">Printed '+new Date().toLocaleDateString("en-GB")+'. Contains personal data: handle under UK GDPR.</p>';
-setTimeout(function(){try{window.print()}catch(e){}},50)}
+hyd(h).then(function(){setTimeout(function(){try{window.print()}catch(e){}},50)})}
 $("gc-pg").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-p]");if(!b||b.disabled)return;PGN+=Number(b.getAttribute("data-p"));list();var t=$("gclistcard");if(t&&t.scrollIntoView)t.scrollIntoView({block:"start"})});
 $("gc-arn").addEventListener("click",function(e){if(!(e.target.closest&&e.target.closest('[data-a="ra"]')))return;wr(rd().concat(arch()).sort(function(a,b){return b.ts-a.ts}));try{localStorage.removeItem(KEY+"_archive")}catch(x){}list()});
-$("gc-log").addEventListener("click",function(e){var cb=e.target.closest&&e.target.closest("[data-clr]");if(cb&&P[cb.getAttribute("data-clr")]){P[cb.getAttribute("data-clr")].clear();return}
+$("gc-log").addEventListener("click",function(e){var md=e.target.closest&&e.target.closest("[data-mdl]");if(md){var mid=md.getAttribute("data-mdl"),mn=md.getAttribute("data-nm")||"file";getM(mid).then(function(bl){if(!bl)return;if(dl){dl.save({filename:mn,data:bl}).catch(function(){})}else{var u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=mn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}});return}var cb=e.target.closest&&e.target.closest("[data-clr]");if(cb&&P[cb.getAttribute("data-clr")]){P[cb.getAttribute("data-clr")].clear();return}
 var rb=e.target.closest&&e.target.closest('[data-a="rv"]');if(rb){var bx=rb.closest(".dmrv"),L=rd(),i,x;for(i=0;i<L.length;i++)if(L[i].id===bx.getAttribute("data-id"))x=L[i];if(!x)return;
 var e2=$("gc-rv-er"),o=val("gc-rv-o",bx),nm=$("gc-rv-nm").value.trim(),dt=$("gc-rv-dt").value;e2.textContent="";
 if(!o){e2.textContent="Choose the audit outcome";return}
@@ -7880,9 +7909,10 @@ x.au={o:o,nm:nm,dt:dt,cm:$("gc-rv-cm").value.trim(),sg:P["gc-rv-s"].png()};
 if(!wr(L)){e2.textContent="This browser could not save the sign-off";return}
 list();say("Gate check log signed off.");return}
 var b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;var tr=b.closest("tr"),id=tr.getAttribute("data-id"),a=b.getAttribute("data-a"),x=find(id);if(!x)return;
-if(a==="v"){var d=tr.nextElementSibling,open=!d.hidden;d.hidden=open;b.textContent=open?"View":"Hide";if(!open){d.firstChild.innerHTML=detail(x)+(x.au?"":rvform(x));if(!x.au){P["gc-rv-s"]=mk("gc-rv-s");$("gc-rv-dt").value=today()}}}
+if(a==="v"){var d=tr.nextElementSibling,open=!d.hidden;d.hidden=open;b.textContent=open?"View":"Hide";if(!open){d.firstChild.innerHTML=detail(x)+(x.au?"":rvform(x));hyd(d);if(!x.au){P["gc-rv-s"]=mk("gc-rv-s");$("gc-rv-dt").value=today()}}}
 else if(a==="p")prn(x);
 else if(a==="d")save("fleetpride-gate-check-log-"+(x.wc||today())+".csv",csv([x]),1);
+else if(a==="x"&&b.getAttribute("data-c")){(x.en||[]).forEach(function(en){(en.md||[]).forEach(function(m){delM(m.id)})});wr(rd().filter(function(z){return z.id!==id}));list()}
 else if(a==="r"){if(b.getAttribute("data-c")){try{localStorage.setItem(KEY+"_archive",JSON.stringify([x].concat(arch())))}catch(z){return}wr(rd().filter(function(q){return q.id!==id}));list()}else{b.setAttribute("data-c","1");b.textContent="Confirm archive";setTimeout(function(){if(b.isConnected){b.removeAttribute("data-c");b.textContent="Archive"}},4000)}}
 else if(a==="x"){if(b.getAttribute("data-c")){wr(rd().filter(function(z){return z.id!==id}));list()}else{b.setAttribute("data-c","1");b.textContent="Confirm delete";setTimeout(function(){if(b.isConnected){b.removeAttribute("data-c");b.textContent="Delete"}},4000)}}});
 /* sample logs, added once */
