@@ -1,0 +1,77 @@
+name: Cloudflare admin setup
+# One-off: protect the admin site with Cloudflare Access, then attach admin.fleetpride.co.uk. Writes cf-admin/setup-report.txt (no secrets).
+on:
+  push:
+    paths: ["cf-admin/setup.trigger"]
+permissions:
+  contents: write
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup
+        env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error
+          tok=os.environ["CF"]; out=[]
+          def call(method, path, body=None):
+              data=json.dumps(body).encode() if body is not None else None
+              r=urllib.request.Request("https://api.cloudflare.com/client/v4"+path, data=data, method=method,
+                  headers={"Authorization":"Bearer "+tok,"Content-Type":"application/json"})
+              try:
+                  return True, json.load(urllib.request.urlopen(r, timeout=40))
+              except urllib.error.HTTPError as e:
+                  try: d=json.load(e)
+                  except Exception: d={}
+                  return False, d
+          def msg(d): return str([x.get("message") for x in d.get("errors",[])][:3])
+          ok,d=call("GET","/accounts"); acc=d["result"][0]["id"]
+          EMAIL="steve.truckle@outlook.com"; HOSTS=["admin.fleetpride.co.uk","fleetpride-admin.pages.dev"]; PROJ="fleetpride-admin"
+          # project state
+          ok,d=call("GET","/accounts/%s/pages/projects/%s"%(acc,PROJ))
+          if not ok: out.append("pages project: "+msg(d)); stop=True
+          else:
+              p=d["result"]; out.append("pages project: %s, subdomain=%s, domains=%s, latest deployment=%s" % (PROJ,p.get("subdomain"),p.get("domains"),(p.get("latest_deployment") or {}).get("latest_stage",{}).get("status")))
+              if p.get("subdomain"): HOSTS[1]=p["subdomain"]
+              stop=False
+          # 1. Access: one-time PIN + app
+          if not stop:
+              ok,d=call("GET","/accounts/%s/access/identity_providers"%acc)
+              types=[i["type"] for i in d.get("result",[])] if ok else []
+              if "onetimepin" not in types:
+                  ok,d=call("POST","/accounts/%s/access/identity_providers"%acc,{"name":"One-time PIN","type":"onetimepin","config":{}})
+                  out.append("create one-time PIN idp: %s %s"%(ok, "" if ok else msg(d)))
+              else: out.append("one-time PIN idp: already present")
+              ok,d=call("GET","/accounts/%s/access/apps"%acc)
+              have=[a for a in d.get("result",[]) if a.get("name")=="Fleetpride admin"] if ok else []
+              if have: appid=have[0]["id"]; out.append("access app: already exists")
+              else:
+                  ok,d=call("POST","/accounts/%s/access/apps"%acc,{"name":"Fleetpride admin","type":"self_hosted","domain":HOSTS[0],
+                      "self_hosted_domains":HOSTS,"session_duration":"12h","app_launcher_visible":False})
+                  out.append("create access app: %s %s"%(ok,"" if ok else msg(d)))
+                  appid=d["result"]["id"] if ok else None
+              if appid:
+                  ok,d=call("GET","/accounts/%s/access/apps/%s/policies"%(acc,appid))
+                  if ok and not d.get("result"):
+                      ok,d=call("POST","/accounts/%s/access/apps/%s/policies"%(acc,appid),{"name":"Steve only","decision":"allow","include":[{"email":{"email":EMAIL}}]})
+                      out.append("create policy: %s %s"%(ok,"" if ok else msg(d)))
+                      if not ok: appid=None
+                  elif not ok: out.append("policy read: "+msg(d)); appid=None
+                  else: out.append("policy: already present")
+              stop = appid is None
+          # 2. Only if Access is in place, attach the domain
+          if stop: out.append("STOPPED: Access not in place, domain NOT attached")
+          else:
+              ok,d=call("POST","/accounts/%s/pages/projects/%s/domains"%(acc,PROJ),{"name":HOSTS[0]})
+              out.append("attach domain: %s %s"%(ok,"" if ok else msg(d)))
+              ok,d=call("GET","/accounts/%s/pages/projects/%s/domains"%(acc,PROJ))
+              if ok: out.append("domains: "+", ".join("%s=%s"%(x["name"],x.get("status")) for x in d["result"]))
+          open("cf-admin/setup-report.txt","w").write("\n".join(out)+"\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cf-admin/setup-report.txt
+          git commit -qm "Cloudflare admin setup report" && git pull --rebase -q origin main && git push -q origin main
