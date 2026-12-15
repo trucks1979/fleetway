@@ -64,6 +64,7 @@ wr("fm_mileage",S);
 localStorage.setItem("fm_vseed10","1")}catch(e){}})()</script>
 <title>Fleetpride – Fleet Excellence Recognition Scheme</title>
 <meta name="claude:search" content="Marketing website for Fleetpride, a fictional fleet management accreditation and recognition scheme for transport companies. Visitors read about safety, efficiency and environmental standards, three accreditation levels, training and news. Styled like a trade-body or accreditation scheme site, in the vein of UK fleet recognition schemes.">
+<meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f4f47">
@@ -77,8 +78,8 @@ localStorage.setItem("fm_vseed10","1")}catch(e){}})()</script>
 :root{--bg:#f6f8f7;--surface:#fff;--ink:#14231f;--muted:#5a6b66;--brand:#0b6b5c;--brand-d:#084b41;--accent:#f2a900;--line:#dbe4e1;--hero:#0b2f2a;--on-hero:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1816;--surface:#16231f;--ink:#e8f1ee;--muted:#9bb0aa;--brand:#3cc2a8;--brand-d:#2aa38b;--line:#27403a;--hero:#071a17;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1816;--surface:#16231f;--ink:#e8f1ee;--muted:#9bb0aa;--brand:#3cc2a8;--brand-d:#2aa38b;--line:#27403a;--hero:#071a17;color-scheme:dark}
+@media (prefers-color-scheme:none){:root:not([data-theme="light"]){--bg:#0e1816;--surface:#16231f;--ink:#e8f1ee;--muted:#9bb0aa;--brand:#3cc2a8;--brand-d:#2aa38b;--line:#27403a;--hero:#071a17;color-scheme:dark}}
+:root[data-theme="off"]{--bg:#0e1816;--surface:#16231f;--ink:#e8f1ee;--muted:#9bb0aa;--brand:#3cc2a8;--brand-d:#2aa38b;--line:#27403a;--hero:#071a17;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:inherit;text-decoration:none}
@@ -206,8 +207,8 @@ body.drivermode #driverview{display:grid;grid-template-columns:270px minmax(0,1f
 .mi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #driverview .fmenu a.on .mi{background:var(--brand);color:#fff}
 :root{--bg:#fff9f1;--surface:#fff;--ink:#2e2b36;--muted:#6f6a78;--brand:#1a8070;--brand-d:#146a5d;--accent:#ffb43a;--line:#efe3d0;--hero:#0f4f47;--head:#14594f;--onbrand:#fff;--sh:0 6px 22px rgba(70,45,10,.08)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17201e;--surface:#1f2b28;--ink:#f1ede6;--muted:#b3bdb8;--brand:#4fd1b8;--brand-d:#1f7f6f;--line:#32443f;--hero:#10302b;--head:#8fe3d1;--onbrand:#08322b;--sh:0 6px 22px rgba(0,0,0,.3)}}
-:root[data-theme="dark"]{--bg:#17201e;--surface:#1f2b28;--ink:#f1ede6;--muted:#b3bdb8;--brand:#4fd1b8;--brand-d:#1f7f6f;--line:#32443f;--hero:#10302b;--head:#8fe3d1;--onbrand:#08322b;--sh:0 6px 22px rgba(0,0,0,.3)}
+@media (prefers-color-scheme:none){:root:not([data-theme="light"]){--bg:#17201e;--surface:#1f2b28;--ink:#f1ede6;--muted:#b3bdb8;--brand:#4fd1b8;--brand-d:#1f7f6f;--line:#32443f;--hero:#10302b;--head:#8fe3d1;--onbrand:#08322b;--sh:0 6px 22px rgba(0,0,0,.3)}}
+:root[data-theme="off"]{--bg:#17201e;--surface:#1f2b28;--ink:#f1ede6;--muted:#b3bdb8;--brand:#4fd1b8;--brand-d:#1f7f6f;--line:#32443f;--hero:#10302b;--head:#8fe3d1;--onbrand:#08322b;--sh:0 6px 22px rgba(0,0,0,.3)}
 body{font-family:"Nunito",ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16.5px;line-height:1.65}
 h1,h2,h3{color:var(--head);font-weight:800}
 .hero h1{color:#fff}.cta h2{color:#fff}
@@ -263,15 +264,15 @@ footer{border-radius:40px 40px 0 0;margin-top:24px}
 #driverview .fh p{max-width:none}
 @media(min-width:900px){#driverview .fh p{white-space:nowrap}}
 #driverview .fh h1{color:#c2501f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #driverview .fh h1{color:#ffb27a}}
-:root[data-theme="dark"] #driverview .fh h1{color:#ffb27a}
+@media (prefers-color-scheme:none){:root:not([data-theme="light"]) #driverview .fh h1{color:#ffb27a}}
+:root[data-theme="off"] #driverview .fh h1{color:#ffb27a}
 #eyes .lead{max-width:none}
 #eyes h2{color:#c2501f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #eyes h2{color:#ffb27a}}
-:root[data-theme="dark"] #eyes h2{color:#ffb27a}
+@media (prefers-color-scheme:none){:root:not([data-theme="light"]) #eyes h2{color:#ffb27a}}
+:root[data-theme="off"] #eyes h2{color:#ffb27a}
 #driverview section h2{color:#c2501f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #driverview section h2{color:#ffb27a}}
-:root[data-theme="dark"] #driverview section h2{color:#ffb27a}
+@media (prefers-color-scheme:none){:root:not([data-theme="light"]) #driverview section h2{color:#ffb27a}}
+:root[data-theme="off"] #driverview section h2{color:#ffb27a}
 .lead,.fh p,.hero p,.cta p{max-width:none}
 #driverview .drop{display:flex;align-items:center;gap:14px;position:relative;margin-top:14px;padding:22px;border:2px dashed color-mix(in srgb,var(--brand) 45%,var(--line));border-radius:20px;background:color-mix(in srgb,var(--brand) 5%,transparent);color:var(--ink);font-weight:700;cursor:pointer;transition:.15s}
 #driverview .drop:hover,#driverview .drop.over,#driverview .drop:focus-within{background:color-mix(in srgb,var(--brand) 12%,transparent);border-color:var(--brand)}
@@ -303,8 +304,8 @@ body.newsmode #newsview{display:block}
 #driverview .updock{display:none;grid-column:1/-1;padding:0 20px 44px}
 #driverview:has(#eyes.on) #dock-eyes,#driverview:has(#health.on) #dock-health,#driverview:has(#licence.on) #dock-licence,#driverview:has(#induction.on) #dock-induction,#driverview:has(#pdp.on) #dock-pdp{display:block}
 h1,h2,h3,.art h1,.art h2{color:#c2501f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h1,:root:not([data-theme="light"]) h2,:root:not([data-theme="light"]) h3{color:#ffb27a}}
-:root[data-theme="dark"] h1,:root[data-theme="dark"] h2,:root[data-theme="dark"] h3{color:#ffb27a}
+@media (prefers-color-scheme:none){:root:not([data-theme="light"]) h1,:root:not([data-theme="light"]) h2,:root:not([data-theme="light"]) h3{color:#ffb27a}}
+:root[data-theme="off"] h1,:root[data-theme="off"] h2,:root[data-theme="off"] h3{color:#ffb27a}
 .hero h1,.cta h2{color:#fff!important}
 #training .card{border-top:6px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,var(--surface)),var(--surface) 75%)}
 #training .card:nth-child(1){--c:#1fa58f}
@@ -626,8 +627,8 @@ body.feesmode>:not(.top):not(header.main):not(#feesview):not(footer):not(#auth):
 body.feesmode #feesview{display:block}
 #feesview h1{margin:0 0 6px}
 #feesview p.hl{border-left:5px solid var(--brand);background:color-mix(in srgb,var(--brand) 9%,transparent);padding:14px 18px;border-radius:0 14px 14px 0;font-weight:800;color:#c0392b;border-left-color:#c0392b;background:color-mix(in srgb,#c0392b 8%,transparent);margin:22px 0 6px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #feesview p.hl{color:#ff8a7a}}
-:root[data-theme="dark"] #feesview p.hl{color:#ff8a7a}
+@media (prefers-color-scheme:none){:root:not([data-theme="light"]) #feesview p.hl{color:#ff8a7a}}
+:root[data-theme="off"] #feesview p.hl{color:#ff8a7a}
 .feeg{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:22px 0 10px}
 .feec{--c:var(--brand);border:2px solid color-mix(in srgb,var(--c) 36%,var(--line));border-radius:20px;background:color-mix(in srgb,var(--c) 8%,var(--surface));padding:20px 22px}
 .feec h2{margin:0 0 4px;font-size:24px}.feec p{margin:0 0 10px;color:var(--muted)}.feec ul{margin:0;padding-left:20px}.feec li{margin:5px 0}
@@ -929,8 +930,8 @@ header.main nav.links a:not([hidden]){flex:none;white-space:nowrap;padding:8px 1
 header.main nav.links a:not([hidden])::before{display:none}
 h1{line-height:1.15}
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top{background:#0f4f45}}
-:root[data-theme="dark"] .top{background:#0f4f45}
+@media (prefers-color-scheme:none){:root:not([data-theme="light"]) .top{background:#0f4f45}}
+:root[data-theme="off"] .top{background:#0f4f45}
 @media(max-width:760px){.top .wrap{gap:2px 12px;padding-top:6px;padding-bottom:6px}.top .wrap>*{font-size:12.5px}}
 #mileage .mlh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:16px 0 14px}
 #mileage .mlnav{display:flex;align-items:center;gap:8px}#mileage .mlnav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer;font:inherit;font-weight:700}
@@ -5424,7 +5425,7 @@ html body.benmode #benview>.wrap:not(.wrap .wrap):not(#_a):not(#_b){max-width:11
 .trp{display:inline-block;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
 .trp.tb{background:color-mix(in srgb,#c0392b 14%,var(--surface));color:#b03226}
 .trp.ts{background:color-mix(in srgb,#d98e0b 16%,var(--surface));color:#9a6200}
-html[data-theme="dark"] .trp.tb{color:#ff9a8d}html[data-theme="dark"] .trp.ts{color:#f3c262}
+html[data-theme="off"] .trp.tb{color:#ff9a8d}html[data-theme="off"] .trp.ts{color:#f3c262}
 #mtrf .trw{overflow-x:auto}
 #mtrf .trt{width:100%;border-collapse:collapse;font-size:14.5px}
 #mtrf .trt th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--line)}
@@ -5485,7 +5486,7 @@ html body.benmode #benview:has(.art.on)>.wrap:not(.wrap .wrap):not(#_a):not(#_b)
 #stdview .art[data-n="4"] .sdxc b{display:block;margin:0 0 6px;font-size:17px;color:#1f7a42}
 #stdview .art[data-n="4"] .sdxc p{margin:0;font-size:15px;line-height:1.5;max-width:none}
 #stdview .art[data-n="4"] .sdxo{margin:0 0 6px;padding-left:22px;display:grid;gap:10px;line-height:1.55}
-html[data-theme="dark"] #stdview .art[data-n="4"] .sdxc b{color:#7fd49a}
+html[data-theme="off"] #stdview .art[data-n="4"] .sdxc b{color:#7fd49a}
 
 /* standard 2-4 in the standard-1 layout */
 #stdview .art.sd1[data-n="2"]{--sd:#2f7fcf}#stdview .art.sd1[data-n="3"]{--sd:#c47500}#stdview .art.sd1[data-n="4"]{--sd:#2f9a55}
@@ -5528,8 +5529,8 @@ body.membermode #mcontent .mtiles .mtile.mtg b{margin:0;display:inline;font-size
 body.membermode #mcontent .mtiles .mtile.mtg small{display:inline;font-size:14px}
 /* HGV inspection and defect report (Test card tab) */
 #testcard{--tcd:#c0392b;--tco:#1e8449;--tcn:#2f7fb8;--tcf:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #testcard{--tcd:#f2897d;--tco:#58cc92;--tcn:#7bbaea;--tcf:#0d1b17}}
-:root[data-theme="dark"] #testcard{--tcd:#f2897d;--tco:#58cc92;--tcn:#7bbaea;--tcf:#0d1b17}
+@media (prefers-color-scheme:none){:root:not([data-theme="light"]) #testcard{--tcd:#f2897d;--tco:#58cc92;--tcn:#7bbaea;--tcf:#0d1b17}}
+:root[data-theme="off"] #testcard{--tcd:#f2897d;--tco:#58cc92;--tcn:#7bbaea;--tcf:#0d1b17}
 #testcard .tcf{margin-top:14px}
 #testcard .tcf fieldset{min-width:0;margin:0;padding:18px 0 6px;border:0;border-top:1px solid var(--line)}
 #testcard .tcf fieldset:first-of-type{border-top:0;padding-top:4px}
@@ -5637,8 +5638,8 @@ body.membermode #mcontent .mtiles .mtile.mtg small{display:inline;font-size:14px
 #health>.wrap{padding-top:0}
 /* UK HGV driver eyesight and medical declaration (Driver Eye Sight & Health page) */
 .dm{--tcd:#c0392b;--tco:#1e8449;--tcf:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dm{--tcd:#f2897d;--tco:#58cc92;--tcf:#0d1b17}}
-:root[data-theme="dark"] .dm{--tcd:#f2897d;--tco:#58cc92;--tcf:#0d1b17}
+@media (prefers-color-scheme:none){:root:not([data-theme="light"]) .dm{--tcd:#f2897d;--tco:#58cc92;--tcf:#0d1b17}}
+:root[data-theme="off"] .dm{--tcd:#f2897d;--tco:#58cc92;--tcf:#0d1b17}
 .dmlogo{display:flex;align-items:center;gap:12px;color:var(--brand);margin-bottom:10px}
 .dmlogo b{display:block;font-size:22px;line-height:1.1;color:var(--head)}
 .dmlogo small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--muted)}
@@ -6107,6 +6108,19 @@ body.adminmode #adminview{display:block}
 .adp{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .adp small{flex:1 1 260px}
 @media(max-width:800px){.adg{grid-template-columns:1fr}}
+
+@media(max-width:820px){
+header.main nav.links,nav.fmenu,nav.fmenu .wrap{flex-wrap:wrap!important;overflow:visible!important;max-width:100%}
+header.main nav.links{gap:8px;padding-left:16px!important;padding-right:16px!important}
+header.main nav.links a{max-width:100%;box-sizing:border-box}
+header.main nav.links a[href="#fleetpride-standard"]{white-space:normal!important;font-size:12.5px!important;line-height:1.15!important;text-align:left;padding-right:44px!important;min-width:0;letter-spacing:0!important}
+}
+.ty.t-d{background:#2c74bb!important}.ty.t-s{background:#6e50bf!important}
+nav.fmenu a.on{filter:none}
+#vud nav.fmenu a.on{background:#2c74bb!important;border-color:#2c74bb!important}
+.cst{color:#9a6a00!important}
+
+#driverview #checklist p.lead,#driverview #inductionform p.lead,#driverview #licencecheck p.lead,#driverview #pdpform p.lead,#fleetview #gatereport p.lead,#fleetview #torquereport p.lead{color:var(--muted,#5a6b66)!important}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
