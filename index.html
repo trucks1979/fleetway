@@ -5710,6 +5710,10 @@ body.membermode #mcontent .mtiles .mtile.mtg small{display:inline;font-size:14px
 #xprint .dmv-g dd,#xprint .dmv-nm,#xprint .dmv-p,#xprint .dmv-kc b,#xprint .dmv-s h4{color:#111}
 #xprint .dmv-sg img{width:200px}
 @media print{.wcbtn,.wctip,.wchat,[class^="wc"]{display:none!important}}
+.dm #dm-pl.plate{max-width:200px}
+.dmrv{margin-top:14px;padding:16px;border:1.5px solid var(--brand);border-radius:14px;background:var(--surface)}
+.dmrv h4{margin:0 0 6px;font-size:17px;color:var(--head)}
+#xprint .dmrv{display:none}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -6562,9 +6566,7 @@ card.innerHTML=LOGO+'<div class="dmt">UK HGV Driver Eyesight &amp; Medical Decla
 +'<div class="tcnil" id="dm-bar"><small id="dm-bt">Answer every question above.</small></div></fieldset>'
 +'<fieldset><legend>Driver legal declaration and undertaking</legend><p class="tcsub">I confirm that:</p>'+UD.map(function(t,i){return'<label class="ck2 dmu"><input type="checkbox" name="dm-ud" value="'+i+'"> <span>'+(i+1)+'. '+esc(t)+'</span></label>'}).join("")
 +pad("dm-ds","Driver signature")+'<div class="fg"><div><label for="dm-dd">Date signed</label><input id="dm-dd" type="date"></div></div></fieldset>'
-+'<fieldset><legend>Office / transport manager review</legend><p class="tcsub">Optional when the driver completes the form. The manager can review and update the record in the log.</p>'
-+rad("dm-mr","Outcome",[["cleared","Driver cleared to drive company HGV vehicles"],["referred","Driver referred to optician / GP / D4 medical examiner (suspended from driving duties until clearance provided)"]],"dm-mrl")
-+'<div class="fg" style="margin-top:12px"><div><label for="dm-mn">Manager name</label><input id="dm-mn" maxlength="60"></div><div><label for="dm-nx">Next scheduled check due</label><input id="dm-nx" type="date"></div></div>'+pad("dm-ms","Manager signature")+'</fieldset>'
++'<fieldset><legend>Corrective action</legend><p class="tcsub">Optional. Record what needs to happen as a result of this check, for example a referral, retest or medical review.</p><label for="dm-ca">Corrective action required</label><textarea id="dm-ca" rows="3" maxlength="500"></textarea><div class="fg"><div><label for="dm-cao">Responsible person</label><input id="dm-cao" maxlength="60"></div><div><label for="dm-cad">Action due by</label><input id="dm-cad" type="date"></div></div><p class="tcsub">The transport manager reviews this checklist after it is saved, then approves and signs it from the list. There is no manager signature on this form.</p></fieldset>'
 +'<div class="err" role="alert"></div><p class="tcok" role="status" aria-live="polite"></p>'
 +'<button class="btn" type="submit" style="width:auto;padding:11px 22px">Save declaration</button></form>'
 +'';
@@ -6590,7 +6592,7 @@ cv.addEventListener("pointermove",function(e){if(!cur)return;cur.push(pos(e));re
 cv.addEventListener("pointerup",function(){cur=null});cv.addEventListener("pointercancel",function(){cur=null});
 window.addEventListener("resize",function(){if(cv.offsetWidth)repaint()});
 return{n:function(){return SG.length},clear:function(){SG=[];repaint()},repaint:repaint,png:function(){if(!SG.length)return"";var c=document.createElement("canvas");c.width=600;c.height=150;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,600,150);stroke(x,600,150);return c.toDataURL("image/png")}}}
-["dm-as","dm-ds","dm-ms"].forEach(function(id){P[id]=mk(id)});
+["dm-as","dm-ds"].forEach(function(id){P[id]=mk(id)});
 form.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-clr]");if(b){P[b.getAttribute("data-clr")].clear()}});
 function val(n){var r=form.querySelector('input[name="'+n+'"]:checked');return r?r.value:""}
 function ans(pre,arr){return arr.map(function(t,i){return val("dm-"+pre+i)})}
@@ -6602,7 +6604,7 @@ else{bar.className="tcnil ok";$("dm-bt").textContent="All answers are No. No iss
 form.addEventListener("change",function(e){refresh();var q=e.target.closest&&e.target.closest(".tci");if(q)q.classList.remove("miss")});
 function build(){var A=ans("a",S3),B=ans("b",S4);return{op:$("dm-op").value.trim(),dp:$("dm-dp").value.trim(),d:$("dm-d").value,nm:$("dm-nm").value.trim(),dob:$("dm-dob").value,ln:$("dm-ln").value.trim().toUpperCase(),d4:$("dm-d4").value,ot:$("dm-ot").value,
 cat:[].map.call(form.querySelectorAll('input[name="dm-cat"]:checked'),function(i){return i.value}),gl:val("dm-gl"),c01:val("dm-c01"),dist:$("dm-dist").checked,pl:$("dm-pl").value.trim().toUpperCase(),res:val("dm-res"),an:$("dm-an").value.trim(),asg:P["dm-as"].png(),
-a:A,b:B,det:$("dm-det").value.trim(),ud:[].map.call(form.querySelectorAll('input[name="dm-ud"]'),function(i){return i.checked}),dsg:P["dm-ds"].png(),dd:$("dm-dd").value,mr:val("dm-mr"),mn:$("dm-mn").value.trim(),nx:$("dm-nx").value,msg:P["dm-ms"].png()}}
+a:A,b:B,det:$("dm-det").value.trim(),ud:[].map.call(form.querySelectorAll('input[name="dm-ud"]'),function(i){return i.checked}),dsg:P["dm-ds"].png(),dd:$("dm-dd").value,ca:$("dm-ca").value.trim(),cao:$("dm-cao").value.trim(),cad:$("dm-cad").value,mr:"",mn:"",nx:"",msg:""}}
 function status(x){var y=(x.a||[]).concat(x.b||[]).filter(function(v){return v==="yes"}).length;
 if(x.mr==="referred")return{k:"bad",t:"Referred"};if(x.res==="fail")return{k:"bad",t:"Eyesight check failed"};
 if(x.mr==="cleared")return{k:"ok",t:"Cleared"};return y?{k:"warn",t:"Declared issues, review needed"}:{k:"warn",t:"Awaiting manager review"}}
@@ -6624,7 +6626,6 @@ if(y&&!x.det)return fail("You answered Yes to "+y+" question"+(y>1?"s":"")+". Gi
 if(x.ud.some(function(v){return!v}))return fail("Tick every confirmation in the driver legal declaration",form.querySelector('input[name="dm-ud"]:not(:checked)'));
 if(!x.dsg)return fail("The driver must sign in the box",$("dm-ds"));
 if(!x.dd)return fail("Enter the date the driver signed",$("dm-dd"));
-if(x.mr&&!x.mn)return fail("Enter the manager’s name",$("dm-mn"));
 x.id="dm"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);x.ts=Date.now();
 var L=rd();L.unshift(x);if(!wr(L))return fail("This browser could not save the declaration. Clear some stored data and try again");
 okm.innerHTML="Saved. It now appears in the list on the <a href=\"#drivers-eyes\">Fitness Check</a> page.";reset();list()});
@@ -6645,7 +6646,8 @@ return'<div class="dmv">'
 +qlist("Group 2 vision standards",S3,x.a||[])+qlist("Medical fitness to drive",S4,x.b||[])
 +(x.det?'<div class="dmv-s"><h4>Details given</h4><p class="dmv-p">'+esc(x.det)+'</p></div>':"")
 +'<div class="dmv-s"><h4>Driver legal declaration<span class="dmv-n">'+UD.length+' of '+UD.length+' confirmed</span></h4><p class="dmv-p">Confirmed by the driver on '+esc(fd(x.dd))+'.</p>'+img(x.dsg,"Driver signature")+'</div>'
-+'<div class="dmv-s"><h4>Manager review</h4>'+(x.mr?'<p class="dmv-r '+(x.mr==="cleared"?"ok":"bad")+'">'+esc(x.mr==="cleared"?"Driver cleared to drive company HGV vehicles":"Driver referred to optician / GP / D4 medical examiner (suspended from driving duties until clearance provided)")+'</p>':'<p class="dmv-p">Not yet reviewed.</p>')+'<dl class="dmv-g">'+fld("Manager",x.mn)+fld("Next check due",fd(x.nx))+'</dl>'+(x.mr?img(x.msg,"Manager signature"):"")+'</div>'
++(x.ca?'<div class="dmv-s"><h4>Corrective action'+(x.mr?'':'<span class="dmv-n bad">Open</span>')+'</h4><p class="dmv-p">'+esc(x.ca)+'</p><dl class="dmv-g">'+fld("Responsible person",x.cao)+fld("Due by",fd(x.cad))+'</dl></div>':"")
++'<div class="dmv-s"><h4>Manager review<span class="dmv-n'+(x.mr?"":" bad")+'">'+(x.mr?"Approved and signed":"Awaiting review")+'</span></h4>'+(x.mr?'<p class="dmv-r '+(x.mr==="cleared"?"ok":"bad")+'">'+esc(x.mr==="cleared"?"Approved: driver cleared to drive company HGV vehicles":"Driver referred to optician / GP / D4 medical examiner (suspended from driving duties until clearance provided)")+'</p>':'<p class="dmv-p">This checklist has not been reviewed yet. The manager signature is added once the review is complete.</p>')+(x.rvn?'<p class="dmv-p">'+esc(x.rvn)+'</p>':"")+'<dl class="dmv-g">'+fld("Manager",x.mn)+fld("Reviewed on",fd(x.rvd))+fld("Next check due",fd(x.nx))+'</dl>'+(x.mr?img(x.msg,"Manager signature"):"")+'</div>'
 +'</div>'}
 var PS=6,PGN=0,dl=null;if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)dl=d}).catch(function(){});
 function arch(){try{var a=JSON.parse(localStorage.getItem(KEY+"_archive")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
@@ -6658,8 +6660,8 @@ el.innerHTML='<div class="dmtw"><table class="dmtb"><thead><tr><th>Date</th><th>
 return'<tr data-id="'+esc(x.id)+'"><td>'+esc(fd(x.d))+'</td><td>'+esc(x.nm)+'</td><td>'+esc((x.res||"").toUpperCase())+'</td><td>'+y+'</td><td><span class="dmchip '+st.k+'">'+esc(st.t)+'</span></td><td class="dma"><button type="button" class="tcl2" data-a="v">View</button> <button type="button" class="tcl2" data-a="p">Print</button> <button type="button" class="tcl2" data-a="r">Archive</button> <button type="button" class="tcl2" data-a="x">Delete</button></td></tr><tr class="dmd" hidden><td colspan="6"></td></tr>'}).join("")+'</tbody></table></div>';
 $("dm-pg").innerHTML=n>PS?'<button type="button" class="tcl2" data-p="-1"'+(PGN<=0?" disabled":"")+'>&larr; Previous page</button><span class="dmpn">Page '+(PGN+1)+' of '+pages+' ('+n+' checklists)</span><button type="button" class="tcl2" data-p="1"'+(PGN>=pages-1?" disabled":"")+'>Next page &rarr;</button>':""}
 function cell(v){v=v==null?"":String(v);if(/^[=+@\-]/.test(v)&&isNaN(Number(v)))v="'"+v;return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
-function csv(L){var h=["Date of check","Driver","Licence number","Licence categories","Company","Depot","Glasses / lenses","Code 01","Plate read","Practical check","Assessor"].concat(S3.map(function(q,i){return"Vision Q"+(i+1)})).concat(S4.map(function(q,i){return"Medical Q"+(i+1)})).concat(["Details","Yes answers","Manager outcome","Manager","Next check due","Status"]),rows=[h];
-L.forEach(function(x){var y=(x.a||[]).concat(x.b||[]).filter(function(v){return v==="yes"}).length;rows.push([fd(x.d),x.nm,x.ln,(x.cat||[]).join(" "),x.op,x.dp,x.gl,x.c01,x.pl,x.res,x.an].concat(S3.map(function(q,i){return(x.a||[])[i]||""})).concat(S4.map(function(q,i){return(x.b||[])[i]||""})).concat([x.det,y,x.mr,x.mn,fd(x.nx),status(x).t]))});
+function csv(L){var h=["Date of check","Driver","Licence number","Licence categories","Company","Depot","Glasses / lenses","Code 01","Plate read","Practical check","Assessor"].concat(S3.map(function(q,i){return"Vision Q"+(i+1)})).concat(S4.map(function(q,i){return"Medical Q"+(i+1)})).concat(["Details","Yes answers","Corrective action","Responsible person","Action due by","Manager outcome","Manager","Reviewed on","Review notes","Next check due","Status"]),rows=[h];
+L.forEach(function(x){var y=(x.a||[]).concat(x.b||[]).filter(function(v){return v==="yes"}).length;rows.push([fd(x.d),x.nm,x.ln,(x.cat||[]).join(" "),x.op,x.dp,x.gl,x.c01,x.pl,x.res,x.an].concat(S3.map(function(q,i){return(x.a||[])[i]||""})).concat(S4.map(function(q,i){return(x.b||[])[i]||""})).concat([x.det,y,x.ca,x.cao,fd(x.cad),x.mr,x.mn,fd(x.rvd),x.rvn,fd(x.nx),status(x).t]))});
 return rows.map(function(r){return r.map(cell).join(",")}).join("\r\n")+"\r\n"}
 $("dm-dl").onclick=function(){var L=rd();if(!L.length){say("Nothing to download yet.");return}var fn="fleetpride-eyesight-medical-checklists-"+iso(new Date())+".csv",data=csv(L);
 if(dl){dl.save({filename:fn,data:data}).then(function(){say("Downloaded "+L.length+" checklist"+(L.length>1?"s":"")+".")}).catch(function(e){if(e&&e.code==="declined")return;say("Could not save the file.")});return}
@@ -6670,8 +6672,22 @@ var st=status(x);h.innerHTML='<h1>UK HGV Driver Eyesight &amp; Medical Declarati
 setTimeout(function(){try{window.print()}catch(e){}},50)}
 $("dm-pg").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-p]");if(!b||b.disabled)return;PGN+=Number(b.getAttribute("data-p"));list();var t=$("dmlistcard");if(t&&t.scrollIntoView)t.scrollIntoView({block:"start"})});
 $("dm-arn").addEventListener("click",function(e){if(!(e.target.closest&&e.target.closest('[data-a="ra"]')))return;wr(rd().concat(arch()).sort(function(a,b){return b.ts-a.ts}));try{localStorage.removeItem(KEY+"_archive")}catch(x){}list()});
-$("dm-log").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;var tr=b.closest("tr"),id=tr.getAttribute("data-id"),a=b.getAttribute("data-a"),x=find(id);if(!x)return;
-if(a==="v"){var d=tr.nextElementSibling,open=!d.hidden;d.hidden=open;b.textContent=open?"View":"Hide";if(!open)d.firstChild.innerHTML=detail(x)}
+function rvform(x){return'<div class="dmrv" data-id="'+esc(x.id)+'"><h4>Manager review and sign-off</h4><p class="tcsub">Check the answers and any corrective action, choose an outcome and sign. The manager signature is only added once the review is complete.</p>'
++rad("dm-rv-mr","Outcome",[["cleared","Approved: driver cleared to drive company HGV vehicles"],["referred","Referred to optician / GP / D4 medical examiner (suspended from driving duties until clearance provided)"]],"dm-rv-mrl")
++'<div class="fg" style="margin-top:12px"><div><label for="dm-rv-mn">Manager name</label><input id="dm-rv-mn" maxlength="60"></div><div><label for="dm-rv-nx">Next scheduled check due</label><input id="dm-rv-nx" type="date"></div></div>'
++'<label for="dm-rv-nt" style="margin-top:12px">Review notes / corrective action outcome (optional)</label><textarea id="dm-rv-nt" rows="3" maxlength="500"></textarea>'
++pad("dm-rv-ms","Manager signature")+'<div class="err" role="alert" id="dm-rv-er"></div><button type="button" class="btn" data-a="rv" style="width:auto;padding:11px 22px">Approve and sign</button></div>'}
+$("dm-log").addEventListener("click",function(e){var cb=e.target.closest&&e.target.closest("[data-clr]");if(cb&&P[cb.getAttribute("data-clr")]){P[cb.getAttribute("data-clr")].clear();return}
+var rb=e.target.closest&&e.target.closest('[data-a="rv"]');if(rb){var bx=rb.closest(".dmrv"),L=rd(),i,x;for(i=0;i<L.length;i++)if(L[i].id===bx.getAttribute("data-id"))x=L[i];if(!x)return;
+var er2=$("dm-rv-er"),mr=bx.querySelector('input[name="dm-rv-mr"]:checked'),mn=$("dm-rv-mn").value.trim(),pg=P["dm-rv-ms"];er2.textContent="";
+if(!mr){er2.textContent="Choose the review outcome";return}
+if(!mn){er2.textContent="Enter the manager’s name";$("dm-rv-mn").focus();return}
+if(!pg||!pg.n()){er2.textContent="The manager must sign in the box to complete the review";return}
+x.mr=mr.value;x.mn=mn;x.nx=$("dm-rv-nx").value;x.rvn=$("dm-rv-nt").value.trim();x.rvd=today();x.msg=pg.png();
+if(!wr(L)){er2.textContent="This browser could not save the review";return}
+list();say("Review signed off for "+x.nm+".");return}
+var b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;var tr=b.closest("tr"),id=tr.getAttribute("data-id"),a=b.getAttribute("data-a"),x=find(id);if(!x)return;
+if(a==="v"){var d=tr.nextElementSibling,open=!d.hidden;d.hidden=open;b.textContent=open?"View":"Hide";if(!open){d.firstChild.innerHTML=detail(x)+(x.mr?"":rvform(x));if(!x.mr)P["dm-rv-ms"]=mk("dm-rv-ms")}}
 else if(a==="p")prn(x);
 else if(a==="r"){if(b.getAttribute("data-c")){try{localStorage.setItem(KEY+"_archive",JSON.stringify([x].concat(arch())))}catch(z){return}wr(rd().filter(function(q){return q.id!==id}));list()}else{b.setAttribute("data-c","1");b.textContent="Confirm archive";setTimeout(function(){if(b.isConnected){b.removeAttribute("data-c");b.textContent="Archive"}},4000)}}
 else if(a==="x"){if(b.getAttribute("data-c")){wr(rd().filter(function(z){return z.id!==id}));list()}else{b.setAttribute("data-c","1");b.textContent="Confirm delete";setTimeout(function(){if(b.isConnected){b.removeAttribute("data-c");b.textContent="Delete"}},4000)}}});
@@ -6691,7 +6707,7 @@ if(n[4]===3)mr="referred";
 if(i===1||i===5)mr=i===1?"cleared":"";
 return{id:"dmseed"+i,ts:Date.now()-n[3]*864e5,op:"Northway Haulage Ltd",dp:["Leeds depot","Wakefield depot","Doncaster depot"][i%3],d:dt(n[3]),nm:n[0],dob:(1970+(i*3)%25)+"-0"+(1+i%9)+"-1"+(i%9),ln:n[1],d4:dt(n[3]+120+i*20),ot:dt(n[3]+200+i*15),cat:n[2].split("+").length>1&&n[2]!=="C1+E"?["C","C+E"]:[n[2]],
 gl:i%3===0?"glasses":i%4===1?"lenses":"no",c01:i%3===0?"yes":i%4===1?"na":"",dist:true,pl:"LK"+(60+i)+" "+["ABC","XYZ","HJK"][i%3],res:res,an:["Helen Marsh","Paul Fenton"][i%2],asg:sg(i),
-a:a,b:b,det:det,ud:[true,true,true,true,true],dsg:sg(i+20),dd:dt(n[3]),mr:mr,mn:mr?"Karen Doyle":"",nx:mr?fut(180-n[3]):"",msg:mr?sg(i+40):""}});
+a:a,b:b,det:det,ud:[true,true,true,true,true],dsg:sg(i+20),dd:dt(n[3]),mr:mr,mn:mr?"Karen Doyle":"",nx:mr?fut(180-n[3]):"",msg:mr?sg(i+40):"",rvd:mr?dt(n[3]-2):"",rvn:"",ca:n[4]===1?"Move medication to evening dose. Recheck drowsiness at next check.":n[4]===3?"Stand driver down from HGV duties. Book optician appointment and D4 medical, then retest.":"",cao:n[4]===1||n[4]===3?"Karen Doyle":"",cad:n[4]===1?fut(14):n[4]===3?fut(7):""}});
 wr(L)}}}catch(e){}
 refresh();list();
 if(window.fmTcPG)try{window.fmTcPG()}catch(e){}
