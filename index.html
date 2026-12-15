@@ -1872,7 +1872,7 @@ body.whymode :is(.top,header.main,#whyview,footer) .wrap{max-width:none!importan
 <section id="licence"><div class="wrap"></div></section>
 <section id="induction"><div class="wrap"></div></section>
 <section id="pdp"><div class="wrap"></div></section>
-<section id="dcd"><div class="wrap"></div></section><section id="checklist"><div class="wrap"></div></section><section id="licencecheck"><div class="wrap"></div></section>
+<section id="dcd"><div class="wrap"></div></section><section id="checklist"><div class="wrap"></div></section><section id="licencecheck"><div class="wrap"></div></section><section id="inductionform"><div class="wrap"></div></section>
 </div>
 
 <div id="newsview"><div class="wrap" style="max-width:820px;padding-top:36px;padding-bottom:56px">
@@ -2964,14 +2964,14 @@ else if(a==="demo"){c.sample.forEach(function(s){mk(norm(s[0]),off(s[1]),s[2],s[
 else if(a==="only"){only=e.target.checked;PGg=0;render()}};
 render()});
 })();
-(function(){var was=false,IDS=["eyes","health","licence","induction","pdp","dcd","checklist","licencecheck"];
+(function(){var was=false,IDS=["eyes","health","licence","induction","pdp","dcd","checklist","licencecheck","inductionform"];
 function dr(){var h=location.hash.slice(1),k=null;
 if(h.indexOf("drivers-")===0)k=h.slice(8);
 if(k==="health"){location.replace("#drivers-eyes");return}
 if(IDS.indexOf(k)<0)k=null;
 document.body.classList.toggle("drivermode",!!k);var hm=h==="drivers";document.body.classList.toggle("drvhomemode",hm);
 IDS.forEach(function(s){document.getElementById(s).classList.toggle("on",s===k||(k==="eyes"&&s==="health"))});
-document.querySelectorAll("#driverview .fmenu a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-f")===k||(k==="checklist"&&a.getAttribute("data-f")==="eyes")||(k==="licencecheck"&&a.getAttribute("data-f")==="licence"))});
+document.querySelectorAll("#driverview .fmenu a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-f")===k||(k==="checklist"&&a.getAttribute("data-f")==="eyes")||(k==="licencecheck"&&a.getAttribute("data-f")==="licence")||(k==="inductionform"&&a.getAttribute("data-f")==="induction"))});
 document.getElementById("ndr").classList.toggle("on",!!k||hm);
 if((k||hm)&&!was)window.scrollTo(0,0);
 if(!k&&!hm&&was){var t=h&&document.getElementById(h);if(t)t.scrollIntoView();else window.scrollTo(0,0)}
@@ -5740,6 +5740,18 @@ body.membermode #mcontent .mtiles .mtile.mtg small{display:inline;font-size:14px
 .dm .fg input.plate{margin-bottom:0}
 .dm .fg .ck2{margin:0 0 18px!important}
 .dm .fg .ck2 input{width:20px;height:20px}
+#induction .wrap>div.card:not(.dmlist){display:none!important}
+#induction .wrap>div.card.dmlist{display:block!important;position:relative;min-width:0;max-width:100%}
+#induction .wrap>div.dmgdpr{display:block!important}
+#inductionform .wrap>div.card.dm{position:relative;min-width:0;max-width:100%}
+#inductionform .dmback{display:inline-block;margin:6px 0 10px;font-weight:700;color:var(--brand);text-decoration:none}
+.dm .inm{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;align-items:end;gap:8px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dm .inmt b{display:block;font-size:14.5px;color:var(--ink)}
+.dm .inmt small{display:block;margin-top:3px;font-size:13px;line-height:1.35;color:var(--muted)}
+.dm .inmi label{margin:0 0 4px;font-size:11.5px;line-height:1.2}
+.dm .inmi input{box-sizing:border-box;width:100%;height:46px;margin:0;text-align:center;text-transform:uppercase}
+@media (max-width:560px){.dm .inm{grid-template-columns:1fr 1fr}.dm .inmt{grid-column:1 / -1}}
+.dm .inmi label{white-space:nowrap}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -6918,6 +6930,167 @@ cat:n[2]==="C1+E"?["C1","C1+E"]:n[2]==="C"?["C1","C"]:["C","C+E"],dqc:"DQC"+(402
 pts:pts?[{c:"SP30",p:"3",d:"2025-04-10"}].concat(i===5?[{c:"CU80",p:"4",d:"2026-02-18"}]:[]):rf?[{c:"SP50",p:"3",d:"2026-03-02"},{c:"DR10",p:"10",d:"2026-08-12"}]:[],q:[pts||rf?"yes":"no",rf?"yes":"no","no"],qd:[pts?"SP30 3 points, conviction 04/2025":rf?"SP50 3 points; DR10 10 points, conviction 08/2026":"",rf?"Court summons for 14 January awaiting hearing":"",""],dsg:sg(i+20),dd:dt(n[3]),
 ca:pts?"Declare the points to the fleet insurer and confirm they are accepted in writing. Re-run the DVLA check in 3 months.":rf?"Escalate to the Transport Manager and Fleet Insurer. Driver not to drive until cleared.":"",cao:pts||rf?"Karen Doyle":"",cad:pts?fut(14):rf?fut(3):"",
 vo:vo,vd:vo?dt(n[3]-1):"",vb:vo?"Karen Doyle":"",vm:vo?(i%2?"gov":"tp"):"",vc:vo?"yes":"",vcat:vo?n[2]==="C1+E"?["C1","C1+E"]:n[2]==="C"?["C1","C"]:["C","C+E"]:[],vpt:vo?(pts?"3":rf?"13":"0"):"",vcodes:vo?(pts?"SP30":rf?"SP50, DR10":""):"",nx:vo?fut(90+i*10):"",rvd:vo?dt(n[3]-1):"",rvn:"",msg:vo?sg(i+40):""}});
+wr(L)}}}catch(e){}
+refresh();list();
+})();
+},0)</script>
+<script>setTimeout(function(){(function(){
+var $=function(i){return document.getElementById(i)};
+/* UK HGV Driver Induction Sign-Off Form: Approved Drivers page */
+var CI=[["Original UK photocard driving licence and DVLA online check completed","note"],["Driver Qualification Card (DQC / Driver CPC) verified","date"],["Digital tachograph driver card verified and initial download completed","date"],["Eyesight check (20m plate test) and medical fitness declaration signed","note"],["Right to Work in the UK verified and copies retained","note"]];
+var MD=[["Drivers’ hours and Working Time Directive (WTD)","EU/UK retained drivers’ hours rules, daily and weekly driving limits, break requirements, WTD 48-hour average, 6-hour and 9-hour work rules, and manual entries."],["Digital tachograph operation and infringements","Correct mode selection, inserting and removing cards, printout procedures for unforeseen events, and company infringement disciplinary policy."],["Daily walkaround checks and defect reporting","Mandatory pre-use inspection (DVSA Guide to Maintaining Roadworthiness), nil-defect reporting, prohibition and VOR procedures, and wheel nut security."],["Load security and safe loading and unloading","DVSA Load Security Code of Practice, axle weight limits, strapping and restraint equipment, tail-lift and curtain operation, and safe coupling and uncoupling procedures."],["Vehicle familiarisation and bridge strike prevention","Cab controls, ADAS and safety systems, height marker setting, low-bridge route planning, and reversing procedures (banksman and reversing cameras)."],["Yard and site health and safety","Depot speed limits, pedestrian walkways, mandatory PPE (hi-vis, safety footwear), fuel and AdBlue bunkering, and working at height precautions."],["Incident, breakdown and emergency procedures","Road traffic collision (RTC) reporting, dashcam and telematics policy, motorway breakdown safety, first aid kits, and fire extinguisher locations."],["Company policies and Driver Handbook","Drug and alcohol zero-tolerance policy, mobile phone and distracted driving ban, smoking and vaping in cabs, fuel card security, and PCN and fine liability."]];
+var EMP=[["permanent","Permanent"],["agency","Agency"],["subcontractor","Subcontractor"]];
+var PR=[["pass","Pass"],["retrain","Retrain"],["na","N/A"]];
+var CAX=["Retrain the driver on tachograph operation and reassess within 14 days.","Obtain the missing Right to Work documents and keep copies before the driver drives.","Repeat the reversing assessment with a banksman and record the result.","Driver to read the Driver Handbook and return a signed acknowledgement.","Driver to send proof of Driver CPC enrolment or renewal within 14 days.","Complete the missing module with the assessor and initial it.","Accompanied driving for the first two weeks, with a review at the end.","No action needed. Induction complete and cleared by the transport manager."];
+var KEY="fm_indf";
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fd(s){if(!/^\d{4}-\d\d-\d\d$/.test(s||""))return s||"";var p=s.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function today(){return iso(new Date())}
+function rd(){try{var a=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function wr(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
+function arch(){try{var a=JSON.parse(localStorage.getItem(KEY+"_archive")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+var sec=$("induction"),wrap=sec&&sec.querySelector(".wrap"),cs=$("inductionform"),cw0=cs&&cs.querySelector(".wrap");if(!wrap||!cw0)return;
+var XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',OI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var LOGO='<div class="dmlogo"><svg viewBox="0 0 34 34" width="44" height="44" aria-hidden="true"><rect width="34" height="34" rx="9" fill="currentColor"/><path d="M9 17.5l5.5 5.5L25 11.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Fleetpride</b><small>EXCELLENCE SCHEME</small></div></div>';
+var WH='<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1500"/><circle cx="16" cy="16" r="12.6" fill="none" stroke="#5b4a1f" stroke-width="1"/><circle cx="16" cy="16" r="10" fill="#ffe7b8"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#1b1500" stroke-width="1"/><g fill="#1b1500"><circle cx="22.2" cy="16" r="1.4"/><circle cx="20.4" cy="20.4" r="1.4"/><circle cx="16" cy="22.2" r="1.4"/><circle cx="11.6" cy="20.4" r="1.4"/><circle cx="9.8" cy="16" r="1.4"/><circle cx="11.6" cy="11.6" r="1.4"/><circle cx="16" cy="9.8" r="1.4"/><circle cx="20.4" cy="11.6" r="1.4"/><circle cx="16" cy="16" r="3.3"/></g><circle cx="16" cy="16" r="1.2" fill="#ffe7b8"/></svg>';
+function rad(name,lab,opts,id){return'<span class="tcq" id="'+id+'">'+lab+'</span><div class="tcrad" role="radiogroup" aria-labelledby="'+id+'">'+opts.map(function(o){return'<label><input type="radio" name="'+name+'" value="'+esc(o[0])+'"> '+esc(o[1])+'</label>'}).join("")+'</div>'}
+function pad(id,lab){return'<span class="tcq" id="'+id+'-l">'+lab+'</span><div class="tcsg"><canvas id="'+id+'" role="img" aria-labelledby="'+id+'-l"></canvas><span class="ph" id="'+id+'-ph">Sign here with your finger or mouse</span></div><div class="tcp"><button type="button" class="tcl2" data-clr="'+id+'">Clear signature</button></div>'}
+function inp(id,l,x){return'<div><label for="'+id+'">'+l+'</label><input id="'+id+'" '+(x||"")+'></div>'}
+function ci(i){var c=CI[i];return'<div class="tci" data-q="c'+i+'"><span class="tcl" id="in-cl'+i+'">'+(i+1)+'. '+esc(c[0])+'</span><span class="tcr"><label class="tcb o"><input type="checkbox" name="in-c'+i+'" aria-labelledby="in-cl'+i+'"><span>'+OI+'</span><i class="vh">Verified</i></label></span></div><div class="lcqd"><label for="in-cn'+i+'">'+(c[1]==="date"?"Expiry date":"Notes (optional)")+'</label><input id="in-cn'+i+'" '+(c[1]==="date"?'type="date"':'maxlength="120" autocomplete="off"')+'></div>'}
+function md(i){var m=MD[i];return'<div class="inm" data-q="m'+i+'"><div class="inmt"><b>'+(i+1)+'. '+esc(m[0])+'</b><small>'+esc(m[1])+'</small></div><div class="inmi"><label for="in-md'+i+'">Driver</label><input id="in-md'+i+'" aria-label="Driver initials" maxlength="4" autocomplete="off" class="ini"></div><div class="inmi"><label for="in-ma'+i+'">Assessor</label><input id="in-ma'+i+'" aria-label="Assessor initials" maxlength="4" autocomplete="off" class="ini"></div></div>'}
+var card=document.createElement("div");card.className="card dm";card.id="incard";
+card.innerHTML=LOGO+'<div class="dmt">UK HGV Driver Induction Sign-Off Form</div><p class="dms">O-Licence compliance, safety briefing and practical assessment record</p>'
++'<p class="dmn"><b>Important note:</b> this form records the driver’s induction. It contains personal data, so only authorised managers can view it once saved.</p>'
++'<form class="tcf" novalidate>'
++'<fieldset><legend>Driver and assessor details</legend><div class="fg">'+inp("in-op","Company / operator name",'maxlength="60" autocomplete="organization"')+inp("in-dp","Depot / operating centre",'maxlength="60"')+inp("in-d","Induction date",'type="date"')+inp("in-nm","Driver full name",'maxlength="80" autocomplete="name"')+inp("in-ln","Licence number",'maxlength="19" autocomplete="off"')+inp("in-by","Inducted by",'maxlength="60"')+'</div>'+rad("in-emp","Employment status",EMP,"in-empl")+'</fieldset>'
++'<fieldset><legend>Pre-employment and legal compliance verification</legend><p class="tcsub">To be checked and verified before the driver operates any company vehicle.</p><div class="tcp"><span><b id="in-cc">0</b> of '+CI.length+' verified</span></div><div class="tch"><span>Compliance item</span><span class="o">Verified</span><span></span></div>'+CI.map(function(c,i){return ci(i)}).join("")+'</fieldset>'
++'<fieldset><legend>Core induction modules covered</legend><p class="tcsub">The driver and assessor initial each module once it has been explained, understood and demonstrated.</p><div class="tcp"><span><b id="in-mc">0</b> of '+MD.length+' modules initialled by both</span></div>'+MD.map(function(m,i){return md(i)}).join("")+'</fieldset>'
++'<fieldset><legend>Practical driving and equipment assessment</legend><p class="tcsub">If applicable.</p><div class="fg">'+inp("in-veh","Vehicle type / registration used",'maxlength="40"')+'</div>'+rad("in-road","On-road assessment",PR,"in-roadl")+rad("in-coup","Coupling / uncoupling check",PR,"in-coupl")+'<label for="in-cm" style="margin-top:12px">Assessor comments</label><textarea id="in-cm" rows="3" maxlength="500"></textarea></fieldset>'
++'<fieldset><legend>Driver declaration</legend><p class="tcsub">I confirm that I have received, understood and had the opportunity to ask questions about all induction topics listed above. I have received a copy of the Driver Handbook and agree to comply with all UK road transport legislation and company safety policies.</p><label class="ck2 dmu"><input type="checkbox" id="in-agree"> <span>I confirm the declaration above.</span></label>'+pad("in-ds","Driver signature")+'<div class="fg"><div><label for="in-dd">Date signed</label><input id="in-dd" type="date"></div></div></fieldset>'
++'<fieldset><legend>Corrective action</legend><p class="tcsub">Optional. Record what needs to happen as a result of this induction, for example retraining or missing documents.</p><label for="in-ca">Corrective action required</label><textarea id="in-ca" rows="3" maxlength="500" placeholder="e.g. Retrain the driver on tachograph operation and reassess within 14 days"></textarea><div class="dmex" id="in-exs" role="group" aria-label="Example corrective actions"><span class="dmexl">Examples. Tap one to add it:</span></div><div class="fg"><div><label for="in-cao">Responsible person</label><input id="in-cao" maxlength="60"></div><div><label for="in-cad">Action due by</label><input id="in-cad" type="date"></div></div><p class="tcsub">The assessor and transport manager review this induction after it is saved, then approve and sign it from the list. There are no assessor or manager signatures on this form.</p></fieldset>'
++'<div class="err" role="alert"></div><p class="tcok" role="status" aria-live="polite"></p><button class="btn" type="submit" style="width:auto;padding:11px 22px">Save induction form</button></form>';
+cw0.innerHTML='<a class="dmback" href="#drivers-induction">&larr; Approved Drivers</a><h2>Driver induction sign-off</h2><p class="lead">Complete the induction with the driver. When you save it, it is added to the list on the Approved Drivers page, where the assessor and transport manager review and sign it off.</p>';
+cw0.appendChild(card);
+var lc=document.createElement("div");lc.className="card dm dmlist";lc.id="inlistcard";
+lc.innerHTML='<h3>Driver induction sign-off forms</h3><p class="dmgo"><a class="btn wh" href="#drivers-inductionform" style="width:auto">'+WH+'Start a new driver induction</a> <button type="button" class="tcl2" id="in-dl">Download list (CSV)</button> <span class="dmsay" id="in-say" role="status" aria-live="polite"></span></p><div id="in-log"></div><div id="in-pg" class="dmpg"></div><p class="dmarn" id="in-arn"></p>';
+var gd=document.createElement("div");gd.className="dmgdpr";gd.setAttribute("role","note");gd.innerHTML="<b>Restricted records.</b> Completed induction forms contain personal data, including driver names, licence numbers, employment status, compliance checks, assessment results and signatures, which are protected under UK GDPR. Records listed below may have a restricted view and may need managerial or administrative permission to open.";
+var h2=wrap.querySelector("h2"),ld=wrap.querySelector("p.lead");if(h2)h2.textContent="Approved Drivers";if(ld)ld.textContent="Driver inductions and sign-offs in one place. Start a driver induction and every completed one is listed below.";
+var nav=wrap.querySelector("nav.fmenu-in");
+if(nav&&nav.nextSibling){wrap.insertBefore(gd,nav.nextSibling);wrap.insertBefore(lc,gd.nextSibling)}else{wrap.appendChild(gd);wrap.appendChild(lc)}
+var form=card.querySelector("form"),er=form.querySelector(".err"),okm=form.querySelector(".tcok");
+$("in-d").value=today();$("in-dd").value=today();
+(function(){var h=$("in-exs"),ta=$("in-ca");CAX.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="dmexb";b.textContent=t;b.onclick=function(){var v=ta.value.trim();ta.value=v?(v.indexOf(t)>=0?v:v+"\n"+t):t;ta.focus()};h.appendChild(b)})})();
+var P={};
+function mk(id){var cv=$(id),cx=cv.getContext("2d"),SG=[],cur=null,cw=0,ch=0;
+function fit(){var r=cv.getBoundingClientRect();if(!r.width)return false;var dp=window.devicePixelRatio||1,w=Math.round(r.width),h=Math.round(r.height);if(w!==cw||h!==ch){cw=w;ch=h;cv.width=w*dp;cv.height=h*dp;cx.setTransform(dp,0,0,dp,0,0)}return true}
+function stroke(c2,w,h){c2.lineWidth=c2.canvas===cv?2.4:3.2;c2.lineCap=c2.lineJoin="round";c2.strokeStyle="#0b2f2a";SG.forEach(function(s){c2.beginPath();s.forEach(function(p,i){var x=p[0]*w,y=p[1]*h;if(i)c2.lineTo(x,y);else c2.moveTo(x,y)});if(s.length===1)c2.lineTo(s[0][0]*w+.1,s[0][1]*h);c2.stroke()})}
+function repaint(){if(fit()){cx.clearRect(0,0,cw,ch);stroke(cx,cw,ch)}$(id+"-ph").style.display=SG.length?"none":""}
+function pos(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
+cv.addEventListener("pointerdown",function(e){if(e.button>0||!fit())return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}cur=[pos(e)];SG.push(cur);repaint()});
+cv.addEventListener("pointermove",function(e){if(!cur)return;cur.push(pos(e));repaint()});
+cv.addEventListener("pointerup",function(){cur=null});cv.addEventListener("pointercancel",function(){cur=null});
+window.addEventListener("resize",function(){if(cv.offsetWidth)repaint()});
+return{n:function(){return SG.length},clear:function(){SG=[];repaint()},png:function(){if(!SG.length)return"";var c=document.createElement("canvas");c.width=600;c.height=150;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,600,150);stroke(x,600,150);return c.toDataURL("image/png")}}}
+P["in-ds"]=mk("in-ds");
+form.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-clr]");if(b&&P[b.getAttribute("data-clr")])P[b.getAttribute("data-clr")].clear()});
+function val(n,root){var r=(root||form).querySelector('input[name="'+n+'"]:checked');return r?r.value:""}
+function counts(){var c=0,m=0,i;for(i=0;i<CI.length;i++)if(form.querySelector('input[name="in-c'+i+'"]').checked)c++;for(i=0;i<MD.length;i++)if($("in-md"+i).value.trim()&&$("in-ma"+i).value.trim())m++;return[c,m]}
+function refresh(){var k=counts();$("in-cc").textContent=k[0];$("in-mc").textContent=k[1]}
+form.addEventListener("input",refresh);form.addEventListener("change",refresh);
+function build(){var i;return{op:$("in-op").value.trim(),dp:$("in-dp").value.trim(),d:$("in-d").value,nm:$("in-nm").value.trim(),ln:$("in-ln").value.replace(/\s/g,"").toUpperCase(),emp:val("in-emp"),by:$("in-by").value.trim(),
+cv:CI.map(function(c,j){return form.querySelector('input[name="in-c'+j+'"]').checked}),cn:CI.map(function(c,j){return $("in-cn"+j).value.trim()}),
+mdi:MD.map(function(m,j){return $("in-md"+j).value.trim().toUpperCase()}),mai:MD.map(function(m,j){return $("in-ma"+j).value.trim().toUpperCase()}),
+veh:$("in-veh").value.trim(),road:val("in-road"),coup:val("in-coup"),cm:$("in-cm").value.trim(),dsg:P["in-ds"].png(),dd:$("in-dd").value,ca:$("in-ca").value.trim(),cao:$("in-cao").value.trim(),cad:$("in-cad").value,vo:"",asg:"",msg:""}}
+function nver(x){return(x.cv||[]).filter(Boolean).length}
+function nmod(x){var n=0;MD.forEach(function(m,i){if((x.mdi||[])[i]&&(x.mai||[])[i])n++});return n}
+function incomplete(x){return nver(x)<CI.length||nmod(x)<MD.length||x.road==="retrain"||x.coup==="retrain"}
+function status(x){if(x.vo==="retrain")return{k:"bad",t:"Retraining required"};if(x.vo==="approved")return{k:"ok",t:"Approved"};return{k:"warn",t:incomplete(x)?"Incomplete, review needed":"Awaiting sign-off"}}
+function fail(msg,el){er.textContent=msg;okm.textContent="";if(el&&el.scrollIntoView){el.scrollIntoView({block:"center",behavior:"smooth"});if(el.focus)try{el.focus({preventScroll:true})}catch(x){}}return false}
+form.addEventListener("submit",function(e){e.preventDefault();er.textContent="";okm.textContent="";var x=build();
+if(!x.d)return fail("Enter the induction date",$("in-d"));
+if(!x.nm)return fail("Enter the driver’s full name",$("in-nm"));
+if(!x.ln)return fail("Enter the licence number",$("in-ln"));
+if(!x.emp)return fail("Select the employment status",form.querySelector('input[name="in-emp"]'));
+if(!x.by)return fail("Enter who carried out the induction",$("in-by"));
+if(!$("in-agree").checked)return fail("Tick the box to confirm the driver declaration",$("in-agree"));
+if(!x.dsg)return fail("The driver must sign in the box",$("in-ds"));
+if(!x.dd)return fail("Enter the date signed",$("in-dd"));
+x.id="in"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);x.ts=Date.now();
+var L=rd();L.unshift(x);if(!wr(L))return fail("This browser could not save the form. Clear some stored data and try again");
+okm.innerHTML="Saved. It now appears in the list on the <a href=\"#drivers-induction\">Approved Drivers</a> page.";reset();list()});
+function reset(){form.reset();$("in-d").value=today();$("in-dd").value=today();P["in-ds"].clear();refresh()}
+function fld(l,v){return v?'<div><dt>'+esc(l)+'</dt><dd>'+esc(v)+'</dd></div>':""}
+function img(src,l){return/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(src||"")?'<figure class="dmv-sg"><img alt="'+esc(l)+'" src="'+src+'"><figcaption>'+esc(l)+'</figcaption></figure>':'<figure class="dmv-sg none"><span>Not signed</span><figcaption>'+esc(l)+'</figcaption></figure>'}
+var PL={pass:"Pass",retrain:"Retrain",na:"N/A"};
+function detail(x){var st=status(x),nv=nver(x),nm=nmod(x),pr=x.road==="retrain"||x.coup==="retrain";
+return'<div class="dmv"><header class="dmv-h">'+LOGO+'<div class="dmv-hm"><div class="dmv-nm">'+esc(x.nm)+'</div><div class="dmv-sub">Induction '+esc(fd(x.d))+(x.dp?" · "+esc(x.dp):"")+'</div></div><span class="dmchip '+st.k+'">'+esc(st.t)+'</span></header>'
++'<div class="dmv-k"><div class="dmv-kc '+(nv===CI.length?"ok":"bad")+'"><small>Compliance verified</small><b>'+nv+' of '+CI.length+'</b></div><div class="dmv-kc '+(nm===MD.length?"ok":"bad")+'"><small>Modules initialled</small><b>'+nm+' of '+MD.length+'</b></div><div class="dmv-kc '+(pr?"bad":"")+'"><small>Practical assessment</small><b>'+(x.road||x.coup?(pr?"Retrain":"Pass"):"N/A")+'</b></div></div>'
++'<div class="dmv-s"><h4>Driver and assessor details</h4><dl class="dmv-g">'+fld("Company / operator",x.op)+fld("Depot / operating centre",x.dp)+fld("Licence number",x.ln)+fld("Employment status",(EMP.filter(function(z){return z[0]===x.emp})[0]||[])[1]||"")+fld("Inducted by",x.by)+'</dl></div>'
++'<div class="dmv-s"><h4>Pre-employment and legal compliance<span class="dmv-n'+(nv===CI.length?"":" bad")+'">'+nv+' of '+CI.length+' verified</span></h4><ul class="dmv-q">'+CI.map(function(c,i){var a=(x.cv||[])[i];return'<li class="'+(a?"":"y")+'"><span class="dmv-m '+(a?"o":"d")+'" aria-hidden="true">'+(a?OI:XI)+'</span><span class="dmv-t">'+esc(c[0])+((x.cn||[])[i]?'<small class="lcdt">'+(c[1]==="date"?"Expiry: "+esc(fd(x.cn[i])):esc(x.cn[i]))+'</small>':"")+'</span><b class="dmv-a">'+(a?"Verified":"Not verified")+'</b></li>'}).join("")+'</ul></div>'
++'<div class="dmv-s"><h4>Core induction modules<span class="dmv-n'+(nm===MD.length?"":" bad")+'">'+nm+' of '+MD.length+' initialled</span></h4><ul class="dmv-q">'+MD.map(function(m,i){var a=(x.mdi||[])[i]&&(x.mai||[])[i];return'<li class="'+(a?"":"y")+'"><span class="dmv-m '+(a?"o":"d")+'" aria-hidden="true">'+(a?OI:XI)+'</span><span class="dmv-t">'+esc(m[0])+'<small class="lcdt">Driver: '+esc((x.mdi||[])[i]||"-")+' · Assessor: '+esc((x.mai||[])[i]||"-")+'</small></span><b class="dmv-a">'+(a?"Done":"Open")+'</b></li>'}).join("")+'</ul></div>'
++((x.veh||x.road||x.coup||x.cm)?'<div class="dmv-s"><h4>Practical driving and equipment assessment</h4><dl class="dmv-g">'+fld("Vehicle type / registration",x.veh)+fld("On-road assessment",PL[x.road]||"")+fld("Coupling / uncoupling check",PL[x.coup]||"")+'</dl>'+(x.cm?'<p class="dmv-p">'+esc(x.cm)+'</p>':"")+'</div>':"")
++'<div class="dmv-s"><h4>Driver declaration<span class="dmv-n">Confirmed</span></h4><p class="dmv-p">Declaration confirmed by the driver on '+esc(fd(x.dd))+'.</p>'+img(x.dsg,"Driver signature")+'</div>'
++(x.ca?'<div class="dmv-s"><h4>Corrective action'+(x.vo?'':'<span class="dmv-n bad">Open</span>')+'</h4><p class="dmv-p">'+esc(x.ca)+'</p><dl class="dmv-g">'+fld("Responsible person",x.cao)+fld("Due by",fd(x.cad))+'</dl></div>':"")
++'<div class="dmv-s"><h4>Assessor and transport manager sign-off<span class="dmv-n'+(x.vo?"":" bad")+'">'+(x.vo?"Signed off":"Awaiting sign-off")+'</span></h4>'
++(x.vo?'<p class="dmv-r '+(x.vo==="approved"?"ok":"bad")+'">'+esc(x.vo==="approved"?"Approved: driver has completed all required induction modules and pre-employment checks and is authorised to operate company HGV vehicles":"Retraining required: driver is not yet authorised to operate company HGV vehicles")+'</p><dl class="dmv-g">'+fld("Assessor",x.an)+fld("Transport manager",x.mn)+fld("Signed off on",fd(x.rvd))+'</dl>'+(x.rvn?'<p class="dmv-p">'+esc(x.rvn)+'</p>':"")+img(x.asg,"Assessor signature")+img(x.msg,"Transport manager signature")
+:'<p class="dmv-p">This induction has not been signed off yet. The assessor and transport manager signatures are added once the review is complete.</p>')+'</div></div>'}
+function rvform(x){return'<div class="dmrv" data-id="'+esc(x.id)+'"><h4>Assessor and transport manager sign-off</h4><p class="tcsub">Check the verification, modules and corrective action, choose an outcome and sign. Signatures are only added once the review is complete.</p>'
++rad("in-rv-o","Outcome",[["approved","Approved: authorised to operate company HGV vehicles"],["retrain","Retraining required: not yet authorised to operate company HGV vehicles"]],"in-rv-ol")
++'<div class="fg" style="margin-top:12px">'+inp("in-rv-an","Assessor name",'maxlength="60"')+inp("in-rv-mn","Transport manager name",'maxlength="60"')+'</div>'
++'<label for="in-rv-nt" style="margin-top:12px">Review notes / corrective action outcome (optional)</label><textarea id="in-rv-nt" rows="3" maxlength="500"></textarea>'+pad("in-rv-as","Assessor signature")+pad("in-rv-ms","Transport manager signature")+'<div class="err" role="alert" id="in-rv-er"></div><button type="button" class="btn" data-a="rv" style="width:auto;padding:11px 22px">Sign off</button></div>'}
+var PS=6,PGN=0,dl=null;if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)dl=d}).catch(function(){});
+function say(m){var e=$("in-say");e.textContent=m;if(m)setTimeout(function(){if(e.textContent===m)e.textContent=""},4000)}
+function list(){var L=rd(),el=$("in-log"),n=L.length,pages=Math.max(1,Math.ceil(n/PS));if(PGN>pages-1)PGN=pages-1;
+var A=arch().length;$("in-arn").innerHTML=A?A+" form"+(A>1?"s":"")+" archived. <button type=\"button\" class=\"tcl2\" data-a=\"ra\">Restore all</button>":"";
+if(!n){el.innerHTML='<p class="dmempty">No induction forms saved yet. Completed forms appear here.</p>';$("in-pg").innerHTML="";return}
+el.innerHTML='<div class="dmtw"><table class="dmtb"><thead><tr><th>Date</th><th>Driver</th><th>Employment</th><th>Modules</th><th>Status</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
++L.slice(PGN*PS,PGN*PS+PS).map(function(x){var st=status(x);return'<tr data-id="'+esc(x.id)+'"><td>'+esc(fd(x.d))+'</td><td>'+esc(x.nm)+'</td><td>'+esc((EMP.filter(function(z){return z[0]===x.emp})[0]||[])[1]||"")+'</td><td>'+nmod(x)+' of '+MD.length+'</td><td><span class="dmchip '+st.k+'">'+esc(st.t)+'</span></td><td class="dma"><button type="button" class="tcl2" data-a="v">View</button> <button type="button" class="tcl2" data-a="p">Print</button> <button type="button" class="tcl2" data-a="r">Archive</button> <button type="button" class="tcl2" data-a="x">Delete</button></td></tr><tr class="dmd" hidden><td colspan="6"></td></tr>'}).join("")+'</tbody></table></div>';
+$("in-pg").innerHTML=n>PS?'<button type="button" class="tcl2" data-p="-1"'+(PGN<=0?" disabled":"")+'>&larr; Previous page</button><span class="dmpn">Page '+(PGN+1)+' of '+pages+' ('+n+' forms)</span><button type="button" class="tcl2" data-p="1"'+(PGN>=pages-1?" disabled":"")+'>Next page &rarr;</button>':""}
+function cell(v){v=v==null?"":String(v);if(/^[=+@\-]/.test(v)&&isNaN(Number(v)))v="'"+v;return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function csv(L){var rows=[["Induction date","Driver","Licence number","Employment","Company","Depot","Inducted by"].concat(CI.map(function(c,i){return"Compliance "+(i+1)})).concat(["Compliance verified","Modules initialled","Vehicle","On-road assessment","Coupling check","Assessor comments","Corrective action","Responsible person","Action due by","Outcome","Assessor","Transport manager","Signed off on","Status"])];
+L.forEach(function(x){rows.push([fd(x.d),x.nm,x.ln,x.emp,x.op,x.dp,x.by].concat(CI.map(function(c,i){return(x.cv||[])[i]?"Verified":"Not verified"})).concat([nver(x),nmod(x),x.veh,x.road,x.coup,x.cm,x.ca,x.cao,fd(x.cad),x.vo,x.an,x.mn,fd(x.rvd),status(x).t]))});
+return rows.map(function(r){return r.map(cell).join(",")}).join("\r\n")+"\r\n"}
+$("in-dl").onclick=function(){var L=rd();if(!L.length){say("Nothing to download yet.");return}var fn="fleetpride-driver-inductions-"+today()+".csv",data=csv(L);
+if(dl){dl.save({filename:fn,data:data}).then(function(){say("Downloaded "+L.length+" form"+(L.length>1?"s":"")+".")}).catch(function(e){if(e&&e.code==="declined")return;say("Could not save the file.")});return}
+try{var u=URL.createObjectURL(new Blob([data],{type:"text/csv"})),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}catch(e){say("Could not save the file.")}};
+function find(id){return rd().filter(function(x){return x.id===id})[0]}
+function prn(x){var h=$("xprint");if(!h){h=document.createElement("div");h.id="xprint";document.body.appendChild(h)}
+var st=status(x);h.innerHTML='<h1>UK HGV Driver Induction Sign-Off</h1><p class="xp-s">'+esc(x.nm)+' · '+esc(fd(x.d))+' · '+esc(st.t)+'</p><div class="dmp">'+detail(x)+'</div><p class="xp-f">Printed '+new Date().toLocaleDateString("en-GB")+'. Contains personal data: handle under UK GDPR.</p>';
+setTimeout(function(){try{window.print()}catch(e){}},50)}
+$("in-pg").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-p]");if(!b||b.disabled)return;PGN+=Number(b.getAttribute("data-p"));list();var t=$("inlistcard");if(t&&t.scrollIntoView)t.scrollIntoView({block:"start"})});
+$("in-arn").addEventListener("click",function(e){if(!(e.target.closest&&e.target.closest('[data-a="ra"]')))return;wr(rd().concat(arch()).sort(function(a,b){return b.ts-a.ts}));try{localStorage.removeItem(KEY+"_archive")}catch(x){}list()});
+$("in-log").addEventListener("click",function(e){var cb=e.target.closest&&e.target.closest("[data-clr]");if(cb&&P[cb.getAttribute("data-clr")]){P[cb.getAttribute("data-clr")].clear();return}
+var rb=e.target.closest&&e.target.closest('[data-a="rv"]');if(rb){var bx=rb.closest(".dmrv"),L=rd(),i,x;for(i=0;i<L.length;i++)if(L[i].id===bx.getAttribute("data-id"))x=L[i];if(!x)return;
+var e2=$("in-rv-er"),vo=val("in-rv-o",bx),an=$("in-rv-an").value.trim(),mn=$("in-rv-mn").value.trim();e2.textContent="";
+if(!vo){e2.textContent="Choose the outcome";return}
+if(!an){e2.textContent="Enter the assessor’s name";$("in-rv-an").focus();return}
+if(!mn){e2.textContent="Enter the transport manager’s name";$("in-rv-mn").focus();return}
+if(!P["in-rv-as"]||!P["in-rv-as"].n()){e2.textContent="The assessor must sign in the box";return}
+if(!P["in-rv-ms"]||!P["in-rv-ms"].n()){e2.textContent="The transport manager must sign in the box";return}
+x.vo=vo;x.an=an;x.mn=mn;x.rvn=$("in-rv-nt").value.trim();x.rvd=today();x.asg=P["in-rv-as"].png();x.msg=P["in-rv-ms"].png();
+if(!wr(L)){e2.textContent="This browser could not save the sign-off";return}
+list();say("Induction signed off for "+x.nm+".");return}
+var b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;var tr=b.closest("tr"),id=tr.getAttribute("data-id"),a=b.getAttribute("data-a"),x=find(id);if(!x)return;
+if(a==="v"){var d=tr.nextElementSibling,open=!d.hidden;d.hidden=open;b.textContent=open?"View":"Hide";if(!open){d.firstChild.innerHTML=detail(x)+(x.vo?"":rvform(x));if(!x.vo){P["in-rv-as"]=mk("in-rv-as");P["in-rv-ms"]=mk("in-rv-ms")}}}
+else if(a==="p")prn(x);
+else if(a==="r"){if(b.getAttribute("data-c")){try{localStorage.setItem(KEY+"_archive",JSON.stringify([x].concat(arch())))}catch(z){return}wr(rd().filter(function(q){return q.id!==id}));list()}else{b.setAttribute("data-c","1");b.textContent="Confirm archive";setTimeout(function(){if(b.isConnected){b.removeAttribute("data-c");b.textContent="Archive"}},4000)}}
+else if(a==="x"){if(b.getAttribute("data-c")){wr(rd().filter(function(z){return z.id!==id}));list()}else{b.setAttribute("data-c","1");b.textContent="Confirm delete";setTimeout(function(){if(b.isConnected){b.removeAttribute("data-c");b.textContent="Delete"}},4000)}}});
+/* sample forms, added once */
+try{if(!localStorage.getItem("fm_vseedin")){localStorage.setItem("fm_vseedin","1");if(!rd().length){
+function sg(seed){var c=document.createElement("canvas");c.width=600;c.height=150;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,600,150);x.strokeStyle="#0b2f2a";x.lineWidth=3.2;x.lineCap=x.lineJoin="round";x.beginPath();var px=40+seed*3,i;x.moveTo(px,95);for(i=0;i<7;i++){px+=50+(seed*7+i*11)%25;x.quadraticCurveTo(px-25,(i%2?35:120)+(seed*5)%20,px,85+((seed+i)*13)%30)}x.stroke();return c.toDataURL("image/png")}
+function dt(n){var d=new Date();d.setDate(d.getDate()-n);return iso(d)}
+function fut(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+var N=[["Dave Hargreaves","HARGR901234DA9AB","permanent",4,"a"],["Priya Nair","NAIRX802158PK9XY","agency",10,"a"],["Tom Whitaker","WHITA751103TW9QZ","permanent",17,"w"],["Lee Burrows","BURRO880620LB9MN","subcontractor",25,"w"],["Sarah Okafor","OKAFO920311SO9RT","permanent",34,"i"],["Mick Dunne","DUNNE700918MD9PL","agency",43,"r"]];
+var CAS=["Driver to read the Driver Handbook and return a signed acknowledgement within 7 days.","Accompanied driving for the first two weeks, with a review at the end.","Driver to send proof of Driver CPC enrolment or renewal within 14 days.","Repeat the reversing assessment with a banksman and record the result.","Obtain the missing Right to Work documents and complete the missing modules with the assessor.","Retrain the driver on reversing and coupling, then reassess within 14 days."];
+var L=N.map(function(n,i){var k=n[4],full=k==="a"||k==="w",inc=k==="i",rt=k==="r",vo=k==="w"||inc?"":rt?"retrain":"approved";
+var ini=["DH","PN","TW","LB","SO","MD"][i];
+return{id:"inseed"+i,ts:Date.now()-n[3]*864e5,op:"Northway Haulage Ltd",dp:["Leeds depot","Wakefield depot","Doncaster depot"][i%3],d:dt(n[3]),nm:n[0],ln:n[1],emp:n[2],by:["Helen Marsh","Paul Fenton"][i%2],
+cv:[true,true,true,true,!inc],cn:["Checked on gov.uk",fut(200+i*30),fut(260+i*20),"",inc?"Awaiting share code":"Passport copy held"],
+mdi:MD.map(function(m,j){return inc&&j>5?"":ini}),mai:MD.map(function(m,j){return inc&&j>5?"":["HM","PF"][i%2]}),
+veh:["18t rigid LK61 XYZ","44t artic LK62 HJK","26t rigid LK60 ABC"][i%3],road:rt?"retrain":"pass",coup:rt||i%3===1?(rt?"retrain":"pass"):"na",cm:rt?"Reversing and coupling need more practice. Retrain and reassess.":i%2?"Confident and safe throughout.":"",dsg:sg(i+20),dd:dt(n[3]),
+ca:CAS[i],cao:"Karen Doyle",cad:fut([7,14,14,10,5,10][i]),
+vo:vo,an:vo?["Helen Marsh","Paul Fenton"][i%2]:"",mn:vo?"Karen Doyle":"",rvn:"",rvd:vo?dt(n[3]-2):"",asg:vo?sg(i+40):"",msg:vo?sg(i+60):""}});
 wr(L)}}}catch(e){}
 refresh();list();
 })();
