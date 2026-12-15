@@ -1,6 +1,0 @@
-zero trust org: False [(10000, 'Authentication error')]
-create one-time PIN: False [(1010, None)]
-create access app: False [(1010, None)]
-ACCESS GATE IN PLACE: False
-dns read: [(10000, 'Authentication error')]
-pages domains: admin.fleetpride.co.uk=active
