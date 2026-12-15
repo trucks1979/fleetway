@@ -5648,6 +5648,15 @@ body.membermode #mcontent .mtiles .mtile.mtg small{display:inline;font-size:14px
 .dm .vh{left:0;top:0}
 .dm .dmgo{margin:4px 0 14px}
 .fcsub{display:block;margin-top:2px;font-size:.78em;font-weight:500;line-height:1.25;opacity:.85}
+.dm .dmgo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.dm .dmgo .btn.wh{display:inline-flex;width:auto;white-space:normal}
+.dm .dmpg{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.dm .dmpg .tcl2:disabled{opacity:.45;cursor:default}
+.dm .dmpn{font-size:14px;color:var(--muted)}
+.dm .dmarn{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.dm .dmsay{font-size:14px;font-weight:700;color:var(--tco)}
+.dmgdpr{margin:0 0 14px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);font-size:14.5px;line-height:1.45;color:var(--ink)}
+#eyes .wrap>div.dmgdpr{display:block!important}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -6509,9 +6518,10 @@ card.innerHTML=LOGO+'<div class="dmt">UK HGV Driver Eyesight &amp; Medical Decla
 cw0.innerHTML='<a class="dmback" href="#drivers-eyes">&larr; Fitness Check</a><h2>Eyesight and medical checklist</h2><p class="lead">Complete the declaration with the driver and assessor. When you save it, it is added to the list on the Fitness Check page.</p>';
 cw0.appendChild(card);
 var lc=document.createElement("div");lc.className="card dm dmlist";lc.id="dmlistcard";
-lc.innerHTML='<h3>Eyesight and medical checklists</h3><p class="dmgo"><a class="btn" href="#drivers-checklist" style="width:auto;padding:11px 22px;display:inline-block">Start a new eyesight and medical checklist</a></p><div id="dm-log"></div>';
+lc.innerHTML='<h3>Eyesight and medical checklists</h3><p class="dmgo"><a class="btn wh" href="#drivers-checklist" style="width:auto"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1500"/><circle cx="16" cy="16" r="12.6" fill="none" stroke="#5b4a1f" stroke-width="1"/><circle cx="16" cy="16" r="10" fill="#ffe7b8"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#1b1500" stroke-width="1"/><g fill="#1b1500"><circle cx="22.2" cy="16" r="1.4"/><circle cx="20.4" cy="20.4" r="1.4"/><circle cx="16" cy="22.2" r="1.4"/><circle cx="11.6" cy="20.4" r="1.4"/><circle cx="9.8" cy="16" r="1.4"/><circle cx="11.6" cy="11.6" r="1.4"/><circle cx="16" cy="9.8" r="1.4"/><circle cx="20.4" cy="11.6" r="1.4"/><circle cx="16" cy="16" r="3.3"/></g><circle cx="16" cy="16" r="1.2" fill="#ffe7b8"/></svg>Start a new eyesight and medical checklist</a> <button type="button" class="tcl2" id="dm-dl">Download list (CSV)</button> <span class="dmsay" id="dm-say" role="status" aria-live="polite"></span></p><div id="dm-log"></div><div id="dm-pg" class="dmpg"></div><p class="dmarn" id="dm-arn"></p>';
+var gd=document.createElement("div");gd.className="dmgdpr";gd.id="dmgdpr";gd.setAttribute("role","note");gd.innerHTML="<b>Restricted records.</b> Completed eyesight and medical checklists contain health information, so they are special category data under UK GDPR. Records listed below may have a restricted view and may need managerial or administrative permission to open.";
 var nav=wrap.querySelector("nav.fmenu-in");
-if(nav&&nav.nextSibling)wrap.insertBefore(lc,nav.nextSibling);else wrap.appendChild(lc);
+if(nav&&nav.nextSibling){wrap.insertBefore(gd,nav.nextSibling);wrap.insertBefore(lc,nav.nextSibling.nextSibling)}else{wrap.appendChild(gd);wrap.appendChild(lc)}
 var form=card.querySelector("form"),er=form.querySelector(".err"),okm=form.querySelector(".tcok");
 function today(){return iso(new Date())}
 $("dm-d").value=today();$("dm-dd").value=today();
@@ -6580,18 +6590,33 @@ return'<dl class="dmdl">'+rows(x).map(function(z){return'<dt>'+esc(z[0])+'</dt><
 +(/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(x.dsg||"")?'<div class="sg"><span>Driver signature</span><img alt="Driver signature" src="'+x.dsg+'"></div>':"")
 +'<div class="tcv"><h4>Manager review</h4><p>'+esc(x.mr==="cleared"?"Driver cleared to drive company HGV vehicles":x.mr==="referred"?"Driver referred to optician / GP / D4 medical examiner (suspended from driving duties until clearance provided)":"Not yet reviewed")+(x.mn?" · "+esc(x.mn):"")+(x.nx?" · Next check due "+esc(fd(x.nx)):"")+'</p></div>'
 +(/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(x.msg||"")?'<div class="sg"><span>Manager signature</span><img alt="Manager signature" src="'+x.msg+'"></div>':"")}
-function list(){var L=rd(),el=$("dm-log");
-if(!L.length){el.innerHTML='<p class="dmempty">No declarations saved yet. Completed forms appear here.</p>';return}
+var PS=6,PGN=0,dl=null;if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)dl=d}).catch(function(){});
+function arch(){try{var a=JSON.parse(localStorage.getItem(KEY+"_archive")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function say(m){var e=$("dm-say");e.textContent=m;if(m)setTimeout(function(){if(e.textContent===m)e.textContent=""},4000)}
+function list(){var L=rd(),el=$("dm-log"),n=L.length,pages=Math.max(1,Math.ceil(n/PS));if(PGN>pages-1)PGN=pages-1;
+var A=arch().length;$("dm-arn").innerHTML=A?A+" checklist"+(A>1?"s":"")+" archived. <button type=\"button\" class=\"tcl2\" data-a=\"ra\">Restore all</button>":"";
+if(!n){el.innerHTML='<p class="dmempty">No declarations saved yet. Completed forms appear here.</p>';$("dm-pg").innerHTML="";return}
 el.innerHTML='<div class="dmtw"><table class="dmtb"><thead><tr><th>Date</th><th>Driver</th><th>Plate check</th><th>Yes answers</th><th>Status</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
-+L.map(function(x){var st=status(x),y=(x.a||[]).concat(x.b||[]).filter(function(v){return v==="yes"}).length;
-return'<tr data-id="'+esc(x.id)+'"><td>'+esc(fd(x.d))+'</td><td>'+esc(x.nm)+'</td><td>'+esc((x.res||"").toUpperCase())+'</td><td>'+y+'</td><td><span class="dmchip '+st.k+'">'+esc(st.t)+'</span></td><td class="dma"><button type="button" class="tcl2" data-a="v">View</button> <button type="button" class="tcl2" data-a="p">Print</button> <button type="button" class="tcl2" data-a="x">Delete</button></td></tr><tr class="dmd" hidden><td colspan="6"></td></tr>'}).join("")+'</tbody></table></div>'}
++L.slice(PGN*PS,PGN*PS+PS).map(function(x){var st=status(x),y=(x.a||[]).concat(x.b||[]).filter(function(v){return v==="yes"}).length;
+return'<tr data-id="'+esc(x.id)+'"><td>'+esc(fd(x.d))+'</td><td>'+esc(x.nm)+'</td><td>'+esc((x.res||"").toUpperCase())+'</td><td>'+y+'</td><td><span class="dmchip '+st.k+'">'+esc(st.t)+'</span></td><td class="dma"><button type="button" class="tcl2" data-a="v">View</button> <button type="button" class="tcl2" data-a="p">Print</button> <button type="button" class="tcl2" data-a="r">Archive</button> <button type="button" class="tcl2" data-a="x">Delete</button></td></tr><tr class="dmd" hidden><td colspan="6"></td></tr>'}).join("")+'</tbody></table></div>';
+$("dm-pg").innerHTML=n>PS?'<button type="button" class="tcl2" data-p="-1"'+(PGN<=0?" disabled":"")+'>&larr; Previous page</button><span class="dmpn">Page '+(PGN+1)+' of '+pages+' ('+n+' checklists)</span><button type="button" class="tcl2" data-p="1"'+(PGN>=pages-1?" disabled":"")+'>Next page &rarr;</button>':""}
+function cell(v){v=v==null?"":String(v);if(/^[=+@\-]/.test(v)&&isNaN(Number(v)))v="'"+v;return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function csv(L){var h=["Date of check","Driver","Licence number","Licence categories","Company","Depot","Glasses / lenses","Code 01","Plate read","Practical check","Assessor"].concat(S3.map(function(q,i){return"Vision Q"+(i+1)})).concat(S4.map(function(q,i){return"Medical Q"+(i+1)})).concat(["Details","Yes answers","Manager outcome","Manager","Next check due","Status"]),rows=[h];
+L.forEach(function(x){var y=(x.a||[]).concat(x.b||[]).filter(function(v){return v==="yes"}).length;rows.push([fd(x.d),x.nm,x.ln,(x.cat||[]).join(" "),x.op,x.dp,x.gl,x.c01,x.pl,x.res,x.an].concat(S3.map(function(q,i){return(x.a||[])[i]||""})).concat(S4.map(function(q,i){return(x.b||[])[i]||""})).concat([x.det,y,x.mr,x.mn,fd(x.nx),status(x).t]))});
+return rows.map(function(r){return r.map(cell).join(",")}).join("\r\n")+"\r\n"}
+$("dm-dl").onclick=function(){var L=rd();if(!L.length){say("Nothing to download yet.");return}var fn="fleetpride-eyesight-medical-checklists-"+iso(new Date())+".csv",data=csv(L);
+if(dl){dl.save({filename:fn,data:data}).then(function(){say("Downloaded "+L.length+" checklist"+(L.length>1?"s":"")+".")}).catch(function(e){if(e&&e.code==="declined")return;say("Could not save the file.")});return}
+try{var u=URL.createObjectURL(new Blob([data],{type:"text/csv"})),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}catch(e){say("Could not save the file.")}};
 function find(id){return rd().filter(function(x){return x.id===id})[0]}
 function prn(x){var h=$("xprint");if(!h){h=document.createElement("div");h.id="xprint";document.body.appendChild(h)}
 var st=status(x);h.innerHTML='<div class="xp-h"><b>Fleetpride</b><span>EXCELLENCE SCHEME</span></div><h1>UK HGV Driver Eyesight &amp; Medical Declaration</h1><p class="xp-s">'+esc(x.nm)+' · '+esc(fd(x.d))+' · '+esc(st.t)+'</p><div class="dmp">'+detail(x)+'</div><p class="xp-f">Printed '+new Date().toLocaleDateString("en-GB")+'. Internal fleet compliance record; does not replace the DVLA D4 medical.</p>';
 setTimeout(function(){try{window.print()}catch(e){}},50)}
+$("dm-pg").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-p]");if(!b||b.disabled)return;PGN+=Number(b.getAttribute("data-p"));list();var t=$("dmlistcard");if(t&&t.scrollIntoView)t.scrollIntoView({block:"start"})});
+$("dm-arn").addEventListener("click",function(e){if(!(e.target.closest&&e.target.closest('[data-a="ra"]')))return;wr(rd().concat(arch()).sort(function(a,b){return b.ts-a.ts}));try{localStorage.removeItem(KEY+"_archive")}catch(x){}list()});
 $("dm-log").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;var tr=b.closest("tr"),id=tr.getAttribute("data-id"),a=b.getAttribute("data-a"),x=find(id);if(!x)return;
 if(a==="v"){var d=tr.nextElementSibling,open=!d.hidden;d.hidden=open;b.textContent=open?"View":"Hide";if(!open)d.firstChild.innerHTML=detail(x)}
 else if(a==="p")prn(x);
+else if(a==="r"){if(b.getAttribute("data-c")){try{localStorage.setItem(KEY+"_archive",JSON.stringify([x].concat(arch())))}catch(z){return}wr(rd().filter(function(q){return q.id!==id}));list()}else{b.setAttribute("data-c","1");b.textContent="Confirm archive";setTimeout(function(){if(b.isConnected){b.removeAttribute("data-c");b.textContent="Archive"}},4000)}}
 else if(a==="x"){if(b.getAttribute("data-c")){wr(rd().filter(function(z){return z.id!==id}));list()}else{b.setAttribute("data-c","1");b.textContent="Confirm delete";setTimeout(function(){if(b.isConnected){b.removeAttribute("data-c");b.textContent="Delete"}},4000)}}});
 
 /* sample declarations, added once */
