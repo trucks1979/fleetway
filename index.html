@@ -8205,7 +8205,7 @@ function sel(id,l,opts){return'<div><label for="'+id+'">'+l+'</label><select id=
 /* hide the old generic tyre cards */
 function clean(){[].slice.call(wrap.querySelectorAll(":scope>.card")).forEach(function(c){if(!c.classList.contains("dm"))c.remove()})}
 var card=document.createElement("div");card.className="card dm";card.id="tjcard";
-card.innerHTML=LOGO+'<div class="dmt">Record a tyre job card</div><p class="dms">Upload the job card for a puncture repair or a replacement tyre, with a corrective action for every document</p>'
+card.innerHTML='<div class="dmt">Record a tyre job card</div><p class="dms">Upload the job card for a puncture repair or a replacement tyre, with a corrective action for every document</p>'
 +'<p class="dmn"><b>Important note:</b> use this section for workshop or tyre supplier job cards covering puncture repairs and replacement tyres. Routine tread depth and pressure checks are recorded as part of your walkaround and PMI inspections, not here.</p>'
 +'<form class="tcf" novalidate>'
 +'<fieldset><legend>Job details</legend><div class="fg"><div>'+rad("tj-jt","Job type",JT,"tj-jtl")+'</div>'+inp("tj-rg","Vehicle reg / trailer ID",'maxlength="12" autocomplete="off" class="gcup"')+inp("tj-dt","Date of work",'type="date"')+sel("tj-ps","Tyre position",POS.map(function(p){return[p,p]}))+inp("tj-sup","Tyre supplier / garage / fitter",'maxlength="60"')+inp("tj-jn","Job card / invoice no. (optional)",'maxlength="30"')+inp("tj-sz","Tyre make and size (optional)",'maxlength="40" placeholder="e.g. Michelin 295/80R22.5"')+inp("tj-od","Odometer in miles (optional)",'type="number" min="0" inputmode="numeric"')+inp("tj-co","Cost in £ (optional)",'type="number" min="0" step="0.01" inputmode="decimal"')+'</div>'
