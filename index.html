@@ -6121,6 +6121,29 @@ nav.fmenu a.on{filter:none}
 .cst{color:#9a6a00!important}
 
 #driverview #checklist p.lead,#driverview #inductionform p.lead,#driverview #licencecheck p.lead,#driverview #pdpform p.lead,#fleetview #gatereport p.lead,#fleetview #torquereport p.lead{color:var(--muted,#5a6b66)!important}
+
+@media(max-width:640px){
+#feesview .feet{overflow:visible!important}
+#feesview .feet table{min-width:0!important;width:100%!important;table-layout:fixed}
+#feesview .feet th,#feesview .feet td{padding:10px 8px!important;font-size:14px!important;overflow-wrap:anywhere}
+#feesview .feet th:first-child,#feesview .feet td:first-child{width:34%}
+}
+
+.dct tr.catrow th{text-align:left;padding:0;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--brand) 10%,var(--surface))}
+.dct tr.catrow button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;cursor:pointer;font-weight:800;font-size:15px;color:var(--ink);letter-spacing:0;text-transform:none}
+.dct tr.catrow button:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
+.dct tr.catrow .cv{display:inline-block;width:10px;height:10px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.dct tr.catrow.cc .cv{transform:rotate(-45deg) translate(-2px,-2px)}
+.dct tr.catrow .cm{margin-left:auto;font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap}
+.dct tr.catrow .cm b{color:#c0392b}
+.dct tr.cathide{display:none}
+
+@media(max-width:640px){
+.lvt{overflow:visible!important}
+.lvt table{min-width:0!important;width:100%!important;table-layout:fixed}
+.lvt th,.lvt td{padding:9px 7px!important;font-size:13px!important;overflow-wrap:anywhere;hyphens:auto}
+.lvt th:first-child,.lvt td:first-child{width:30%}
+}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -8815,5 +8838,32 @@ try{if(!localStorage.getItem("fm_vseedbkdoc")){localStorage.setItem("fm_vseedbkd
 <script>(function(){var w=document.querySelector("#pmi .wrap");if(!w)return;function hd(){[].slice.call(w.querySelectorAll("h3")).forEach(function(h){if(/^PMI documents$/i.test(h.textContent.trim())){var c=h.closest(".card");if(c&&c.style.display!=="none")c.style.display="none"}})}hd();setTimeout(hd,600);setTimeout(hd,2500);new MutationObserver(hd).observe(w,{childList:true,subtree:true})})();</script>
 <script>setTimeout(function(){function fix(){var v=document.querySelectorAll("h1");var has=false;v.forEach(function(h){if(h.offsetParent!==null&&!h.closest("#welcome")&&h.getAttribute("role")!=="presentation")has=true});document.querySelectorAll("[data-h1fix]").forEach(function(e){if(e.offsetParent===null){e.removeAttribute("role");e.removeAttribute("aria-level");e.removeAttribute("data-h1fix")}});if(has)return;var c=[].slice.call(document.querySelectorAll("h2,h3")).filter(function(e){return e.offsetParent!==null&&!e.closest("#welcome,#auth,footer,header")&&e.textContent.trim().length>2});if(c[0]&&!c[0].hasAttribute("data-h1fix")){c[0].setAttribute("role","heading");c[0].setAttribute("aria-level","1");c[0].setAttribute("data-h1fix","1")}}window.addEventListener("hashchange",function(){setTimeout(fix,300)});setTimeout(fix,600);setTimeout(fix,1500)},900)</script>
 <script>setTimeout(function(){var was=false;function ad(){var k=location.hash.slice(1)==="administration";document.body.classList.toggle("adminmode",k);if(k&&!was)window.scrollTo(0,0);was=k}window.addEventListener("hashchange",ad);ad()},0)</script>
+<script>setTimeout(function(){
+/* External Audits & Assessments page: split each table into category groups */
+var ORD={dc_aud:["Fleetpride assessment","DVSA and regulators","Insurer assessment","Customer audit","ISO and management systems","Environmental"],dc_dvsa:["Operator Compliance Reports","Test History Reports","Vehicle Encounter Reports"]};
+function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+function wire(table,id){
+ var tb=table.tBodies[0];if(!tb||tb._cg)return;tb._cg=1;var closed={};var cols=table.tHead.rows[0].cells.length;
+ var mo=new MutationObserver(function(){apply()});
+ function apply(){mo.disconnect();
+  var rows=[].filter.call(tb.rows,function(r){return!r.classList.contains("catrow")&&r.hasAttribute("data-id")});
+  [].slice.call(tb.querySelectorAll("tr.catrow")).forEach(function(r){tb.removeChild(r)});
+  if(rows.length){
+   var ord=ORD[id]||[],ix=function(c){var i=ord.indexOf(c);return i<0?99:i};
+   var meta=rows.map(function(r,i){return{r:r,i:i,c:(r.cells[1]&&r.cells[1].textContent||"").trim()}});
+   meta.sort(function(a,b){return ix(a.c)-ix(b.c)||(ix(a.c)===99&&a.c!==b.c?(a.c<b.c?-1:1):0)||a.i-b.i});
+   var cur=null,grp=[];
+   function flush(){if(cur===null)return;var bad=grp.filter(function(g){return g.r.querySelector(".pill.bad")}).length;
+    var tr=document.createElement("tr");tr.className="catrow"+(closed[cur]?" cc":"");tr.setAttribute("data-cat",cur);
+    tr.innerHTML='<th colspan="'+cols+'" scope="colgroup"><button type="button" aria-expanded="'+(closed[cur]?"false":"true")+'"><i class="cv" aria-hidden="true"></i><span>'+esc(cur)+'</span><span class="cm">'+grp.length+(grp.length===1?" record":" records")+(bad?' · <b>'+bad+' overdue</b>':'')+'</span></button></th>';
+    tb.insertBefore(tr,grp[0].r);grp.forEach(function(g){g.r.classList.toggle("cathide",!!closed[cur])})}
+   meta.forEach(function(m){tb.appendChild(m.r);if(m.c!==cur){flush();cur=m.c;grp=[]}grp.push(m)});flush();
+  }
+  mo.observe(tb,{childList:true})}
+ tb.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("tr.catrow button");if(!b)return;var c=b.closest("tr").getAttribute("data-cat");closed[c]=!closed[c];mo.disconnect();apply()});
+ apply()}
+function init(){var n=0;["dc_aud","dc_dvsa"].forEach(function(id){var v=document.getElementById(id);if(!v)return;var t=v.querySelector("table.dct");if(t&&t.tBodies[0]){wire(t,id);n++}});return n}
+var tries=0;(function w(){if(init()<2&&tries++<40)setTimeout(w,250)})();
+},0)</script>
 </body>
 </html>
