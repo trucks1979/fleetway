@@ -6033,6 +6033,7 @@ body.trainmode:has(#trainview .art.on[data-n="4"]) :is(.top,header.main,#trainvi
 .tjul .gcmf{flex:0 0 220px;max-width:100%}.tjcab{flex:1 1 220px;min-width:0;display:grid;gap:4px;font-size:14.5px}.tjcab small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:11.5px}.tjcab span{color:var(--muted)}
 #tyre .wrap>.card:not(.dm){display:none!important}
 #xprint .tjul li{break-inside:avoid;border:1px solid #999}#xprint .tjul .gcmf{flex-basis:160px}
+#svc .wrap>.card:not(.dm){display:none!important}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -8321,5 +8322,145 @@ try{if(!localStorage.getItem("fm_vseedtj")){localStorage.setItem("fm_vseedtj","1
 list();
 })();
 },60)},0)</script>
+<script>setTimeout(function(){setTimeout(function(){(function(){
+var $=function(i){return document.getElementById(i)};
+/* Service and repair job cards, with an upload and corrective action for each attachment */
+var JT=[["svc","Service"],["rep","Repair"]];
+var POS=["Full service","Engine","Brakes","Gearbox / clutch","Suspension","Electrical","Bodywork","Cab and body","Other"];
+var DC=[["jc","Job card"],["inv","Invoice"],["ph","Photo of the work"],["ot","Other"]];
+var ST=[["o","Open"],["p","In progress"],["d","Done"]];
+var KEY="fm_svj",MAXU=5,MAXB=15728640;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fd(s){if(!/^\d{4}-\d\d-\d\d/.test(s||""))return s||"";var p=s.slice(0,10).split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function today(){return iso(new Date())}
+function rd(){try{var a=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function wr(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
+function arch(){try{var a=JSON.parse(localStorage.getItem(KEY+"_archive")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+var sec=$("svc"),wrap=sec&&sec.querySelector(".wrap");if(!wrap)return;
+function lab(a,v){var r=a.filter(function(o){return o[0]===v})[0];return r?r[1]:""}
+var LOGO='<div class="dmlogo"><svg viewBox="0 0 34 34" width="44" height="44" aria-hidden="true"><rect width="34" height="34" rx="9" fill="currentColor"/><path d="M9 17.5l5.5 5.5L25 11.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Fleetpride</b><small>EXCELLENCE SCHEME</small></div></div>';
+function rad(name,lab,opts,id){return'<span class="tcq" id="'+id+'">'+lab+'</span><div class="tcrad" role="radiogroup" aria-labelledby="'+id+'">'+opts.map(function(o){return'<label><input type="radio" name="'+name+'" value="'+esc(o[0])+'"> '+esc(o[1])+'</label>'}).join("")+'</div>'}
+function inp(id,l,x){return'<div><label for="'+id+'">'+l+'</label><input id="'+id+'" '+(x||"")+'></div>'}
+function sel(id,l,opts){return'<div><label for="'+id+'">'+l+'</label><select id="'+id+'">'+opts.map(function(o){return'<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>'}).join("")+'</select></div>'}
+/* hide the old generic servicing cards */
+function clean(){[].slice.call(wrap.querySelectorAll(":scope>.card")).forEach(function(c){if(!c.classList.contains("dm"))c.remove()})}
+var card=document.createElement("div");card.className="card dm";card.id="svcard";
+card.innerHTML=LOGO+'<div class="dmt">Record a service or repair job card</div><p class="dms">Upload the job card for a service or repair, with a corrective action for every document</p>'
++'<p class="dmn"><b>Important note:</b> use this section for the garage or workshop job cards and invoices for every service and repair. Keep the original with the vehicle record so you can show what was done and when.</p>'
++'<form class="tcf" novalidate>'
++'<fieldset><legend>Job details</legend><div class="fg"><div>'+rad("sv-jt","Job type",JT,"sv-jtl")+'</div>'+inp("sv-rg","Vehicle reg / trailer ID",'maxlength="12" autocomplete="off" class="gcup"')+inp("sv-dt","Date of work",'type="date"')+sel("sv-ps","Area of work",POS.map(function(p){return[p,p]}))+inp("sv-sup","Garage / workshop",'maxlength="60"')+inp("sv-jn","Job card / invoice no. (optional)",'maxlength="30"')+inp("sv-sz","Parts fitted or work done (optional)",'maxlength="40" placeholder="e.g. Front brake pads and discs"')+inp("sv-od","Odometer in miles (optional)",'type="number" min="0" inputmode="numeric"')+inp("sv-co","Cost in £ (optional)",'type="number" min="0" step="0.01" inputmode="decimal"')+'</div>'
++'<label for="sv-why" style="margin-top:12px">Work carried out and reason</label><textarea id="sv-why" rows="2" maxlength="300" placeholder="e.g. 6-week safety inspection and full service. Or: brake pull to the left, pads and discs replaced"></textarea></fieldset>'
++'<fieldset><legend>Attachments and corrective actions</legend><p class="tcsub">Upload the job card, then add the invoice or photos if you have them. Every upload needs its own corrective action, for example booking the next service, re-testing the brakes at the next PMI or following up a recurring fault. Tick “No action needed” if nothing follows. Up to '+MAXU+' uploads, PDF, photo or Word, 15 MB each. Files are stored in this browser only.</p><div id="sv-ups"></div><p><button type="button" class="tcl2" id="sv-add">+ Add another attachment</button></p></fieldset>'
++'<div class="err" role="alert"></div><p class="tcok" role="status" aria-live="polite"></p><button class="btn" type="submit" style="width:auto;padding:11px 22px">Save job card</button></form>';
+var lc=document.createElement("div");lc.className="card dm dmlist";lc.id="svlistcard";lc.style.marginTop="18px";
+lc.innerHTML='<h3>Servicing &amp; Repairs log</h3><div class="sum" id="sv-sum"></div><p class="dmgo"><button type="button" class="tcl2" id="sv-dl">Download list (CSV)</button> <label class="ck2" style="margin:0 0 0 8px"><input type="checkbox" id="sv-only"> Show open corrective actions only</label> <span class="dmsay" id="sv-say" role="status" aria-live="polite"></span></p><div id="sv-log"></div><div id="sv-pg" class="dmpg"></div><p class="dmarn" id="sv-arn"></p>';
+clean();var tools=wrap.querySelector(".tools");if(tools&&tools.nextSibling){wrap.insertBefore(card,tools.nextSibling);wrap.insertBefore(lc,card.nextSibling)}else{wrap.appendChild(card);wrap.appendChild(lc)}
+setTimeout(clean,600);setTimeout(clean,2500);
+var h2=wrap.querySelector("h2"),lead=wrap.querySelector("p.lead");if(lead)lead.textContent="Keep the job cards for every service and repair, with the action that follows each document.";
+var form=card.querySelector("form"),er=form.querySelector(".err"),okm=form.querySelector(".tcok"),ups=$("sv-ups");
+function mdb(){return new Promise(function(ok,no){try{var q=indexedDB.open("fm_sv_media",1);q.onupgradeneeded=function(){q.result.createObjectStore("f")};q.onsuccess=function(){ok(q.result)};q.onerror=function(){no(q.error)}}catch(e){no(e)}})}
+function putM(id,f){return mdb().then(function(d){return new Promise(function(ok,no){var t=d.transaction("f","readwrite");t.objectStore("f").put(f,id);t.oncomplete=ok;t.onerror=function(){no(t.error)}})})}
+function getM(id){return mdb().then(function(d){return new Promise(function(ok,no){var q=d.transaction("f").objectStore("f").get(id);q.onsuccess=function(){ok(q.result)};q.onerror=function(){no(q.error)}})})}
+function delM(id){mdb().then(function(d){d.transaction("f","readwrite").objectStore("f").delete(id)}).catch(function(){})}
+function hyd(root){var jobs=[];root.querySelectorAll("[data-mid]").forEach(function(el){jobs.push(getM(el.getAttribute("data-mid")).then(function(b){if(!b)return;return new Promise(function(ok){el.addEventListener("load",ok,{once:true});el.addEventListener("error",ok,{once:true});el.src=URL.createObjectURL(b);setTimeout(ok,2500)})}).catch(function(){}))});return Promise.all(jobs)}
+function fsz(n){return n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+function val(n){var r=form.querySelector('input[name="'+n+'"]:checked');return r?r.value:""}
+var NU=0;
+function addUp(){if(ups.children.length>=MAXU)return null;var n=++NU,d=document.createElement("div");d.className="tjup";d.setAttribute("data-u",n);
+d.innerHTML='<div class="gceh"><b class="gcen">Attachment</b><button type="button" class="tcl2" data-rmu="'+n+'">Remove</button></div><div class="fg"><div><label for="sv-f'+n+'">File</label><input id="sv-f'+n+'" type="file" accept="application/pdf,image/*,.doc,.docx"></div>'+sel("sv-dc"+n,"Document type",DC)+'</div>'
++'<div class="tjca"><b>Corrective action for this upload</b><label class="ck2"><input type="checkbox" id="sv-na'+n+'"> No action needed</label><div class="fg">'+inp("sv-ca"+n,"Action required",'maxlength="160" placeholder="e.g. Re-test brakes at next PMI"')+inp("sv-ow"+n,"Owner",'maxlength="40" placeholder="e.g. Workshop"')+inp("sv-du"+n,"Due date",'type="date"')+sel("sv-st"+n,"Status",ST)+'</div></div>';
+ups.appendChild(d);renum();return d}
+function renum(){var all=ups.querySelectorAll(".tjup");all.forEach(function(e,i){e.querySelector(".gcen").textContent=i===0?"Job card or main document":"Attachment "+(i+1);e.querySelector("[data-rmu]").hidden=all.length<2});$("sv-add").disabled=all.length>=MAXU}
+form.addEventListener("click",function(e){var r=e.target.closest&&e.target.closest("[data-rmu]");if(r){r.closest(".tjup").remove();renum()}});
+form.addEventListener("change",function(e){var t=e.target;if(t&&/^sv-na/.test(t.id)){var u=t.closest(".tjup");u.classList.toggle("none",t.checked);["ca","ow","du","st"].forEach(function(k){var i=$("sv-"+k+u.getAttribute("data-u"));if(i)i.disabled=t.checked})}});
+$("sv-add").onclick=function(){var d=addUp();if(d){var f=d.querySelector("input");if(f)f.focus()}};
+function init(){$("sv-dt").value=today();ups.innerHTML="";NU=0;addUp()}
+init();
+function fail(msg,el){er.textContent=msg;okm.textContent="";if(el&&el.scrollIntoView){el.scrollIntoView({block:"center",behavior:"smooth"});if(el.focus)try{el.focus({preventScroll:true})}catch(x){}}return false}
+form.addEventListener("submit",function(e){e.preventDefault();er.textContent="";okm.textContent="";
+var jt=val("sv-jt"),rg=$("sv-rg").value.replace(/\s/g,"").toUpperCase(),dt=$("sv-dt").value,sup=$("sv-sup").value.trim(),why=$("sv-why").value.trim();
+if(!jt)return fail("Choose whether this is a service or a repair",form.querySelector('input[name="sv-jt"]'));
+if(!/^[A-Z0-9\-]{2,12}$/.test(rg))return fail("Enter the vehicle registration or trailer ID",$("sv-rg"));
+if(!dt)return fail("Enter the date of the work",$("sv-dt"));
+if(!sup)return fail("Enter the garage or workshop",$("sv-sup"));
+if(!why)return fail("Say what work was carried out",$("sv-why"));
+var rows=ups.querySelectorAll(".tjup"),U=[],files=[],i;
+for(i=0;i<rows.length;i++){var n=rows[i].getAttribute("data-u"),f=$("sv-f"+n).files[0],lb=(i===0?"Job card":"Attachment "+(i+1))+": ";
+if(!f)return fail(lb+"choose a file to upload",$("sv-f"+n));
+if(!/^(image\/|application\/pdf$|application\/msword$|application\/vnd\.openxmlformats-officedocument\.wordprocessingml\.document$)/.test(f.type))return fail(lb+"“"+f.name+"” must be a PDF, photo or Word file",$("sv-f"+n));
+if(f.size>MAXB)return fail(lb+"“"+f.name+"” is over 15 MB",$("sv-f"+n));
+var none=$("sv-na"+n).checked,ca=$("sv-ca"+n).value.trim();
+if(!none&&!ca)return fail(lb+"enter the corrective action, or tick “No action needed”",$("sv-ca"+n));
+var id="tj"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+U.push({id:id,name:f.name,size:f.size,type:f.type,dc:$("sv-dc"+n).value,ca:none?{none:1}:{t:ca,own:$("sv-ow"+n).value.trim(),due:$("sv-du"+n).value,st:$("sv-st"+n).value}});files.push([id,f])}
+var x={id:"tjc"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),ts:Date.now(),reg:rg,jt:jt,dt:dt,ps:$("sv-ps").value,sup:sup,jn:$("sv-jn").value.trim(),sz:$("sv-sz").value.trim(),od:$("sv-od").value,co:$("sv-co").value,why:why,up:U};
+var btn=form.querySelector('button[type="submit"]');btn.disabled=true;
+Promise.all(files.map(function(p){return putM(p[0],p[1])})).then(function(){var L=rd();L.unshift(x);if(!wr(L)){U.forEach(function(u){delM(u.id)});btn.disabled=false;return fail("This browser could not save the job card. Clear some stored data and try again")}
+okm.textContent="Saved. The job card is now in the Servicing & Repairs log below.";form.reset();init();PGN=0;list();btn.disabled=false;var t=$("svlistcard");if(t&&t.scrollIntoView)t.scrollIntoView({block:"start",behavior:"smooth"})}).catch(function(){U.forEach(function(u){delM(u.id)});btn.disabled=false;fail("This browser could not store the files. Try fewer or smaller files")})});
+/* status helpers */
+function openN(x){return(x.up||[]).filter(function(u){return u.ca&&!u.ca.none&&u.ca.st!=="d"}).length}
+function caN(x){return(x.up||[]).filter(function(u){return u.ca&&!u.ca.none}).length}
+function status(x){var o=openN(x),c=caN(x);return o?{k:"bad",t:o+" open action"+(o>1?"s":"")}:c?{k:"ok",t:"All actions done"}:{k:"warn",t:"No actions needed"}}
+function fld(l,v){return v?'<div><dt>'+esc(l)+'</dt><dd>'+esc(v)+'</dd></div>':""}
+function stBtn(x,u,live){var s=u.ca.st||"o";return live?'<button type="button" class="pcb tjcy" data-cy="'+esc(u.id)+'" title="Click to change the status">'+esc(lab(ST,s))+'</button>':'<span class="dmchip '+(s==="d"?"ok":s==="p"?"warn":"bad")+'">'+esc(lab(ST,s))+'</span>'}
+function detail(x,live){var st=status(x);
+return'<div class="dmv"><header class="dmv-h">'+LOGO+'<div class="dmv-hm"><div class="dmv-nm">Service and repair job card: '+esc(lab(JT,x.jt))+'</div><div class="dmv-sub">'+esc(x.reg)+' · '+esc(fd(x.dt))+'</div></div><span class="dmchip '+st.k+'">'+esc(st.t)+'</span></header>'
++'<div class="dmv-s"><h4>Job details</h4><dl class="dmv-g">'+fld("Job type",lab(JT,x.jt))+fld("Vehicle / trailer",x.reg)+fld("Date of work",fd(x.dt))+fld("Area of work",x.ps)+fld("Garage / workshop",x.sup)+fld("Job card / invoice no.",x.jn)+fld("Parts / work done",x.sz)+fld("Odometer",x.od?x.od+" miles":"")+fld("Cost",x.co!==""&&x.co!=null?"£"+Number(x.co).toFixed(2):"")+'</dl>'+(x.why?'<p class="dmv-p">'+esc(x.why)+'</p>':"")+'</div>'
++'<div class="dmv-s"><h4>Attachments and corrective actions<span class="dmv-n'+(openN(x)?" bad":"")+'">'+(x.up||[]).length+' upload'+((x.up||[]).length>1?"s":"")+'</span></h4><ul class="tjul">'+(x.up||[]).map(function(u){var im=/^image\//.test(u.type);
+return'<li><figure class="gcmf">'+(im?'<img data-mid="'+esc(u.id)+'" alt="'+esc(u.name)+'">':'<div class="tqpdf" aria-hidden="true">'+(/pdf/.test(u.type)?"PDF":"DOC")+'</div>')+'<figcaption>'+esc(u.name)+' · '+fsz(u.size)+' <button type="button" class="tcl2 gcnp" data-mdl="'+esc(u.id)+'" data-nm="'+esc(u.name)+'">Download</button></figcaption></figure>'
++'<div class="tjcab"><small>'+esc(lab(DC,u.dc))+'</small>'+(u.ca&&!u.ca.none?'<b>Corrective action: '+esc(u.ca.t)+'</b><span>Owner: '+esc(u.ca.own||"Not set")+(u.ca.due?' · Due: '+esc(fd(u.ca.due)):"")+' · Status: '+stBtn(x,u,live)+'</span>':'<b>No corrective action needed</b>')+'</div></li>'}).join("")+'</ul></div></div>'}
+var PS=6,PGN=0,OPEN=null,dl=null;if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)dl=d}).catch(function(){});
+function say(m){var e=$("sv-say");e.textContent=m;if(m)setTimeout(function(){if(e.textContent===m)e.textContent=""},4000)}
+function list(){var L=rd(),all=L,on=$("sv-only").checked;if(on)L=L.filter(function(x){return openN(x)>0});
+var n=L.length,pages=Math.max(1,Math.ceil(n/PS)),el=$("sv-log");if(PGN>pages-1)PGN=pages-1;
+var pn=all.filter(function(x){return x.jt==="svc"}).length,rn=all.filter(function(x){return x.jt==="rep"}).length,oa=all.reduce(function(a,x){return a+openN(x)},0);
+$("sv-sum").innerHTML='<span class="pill" style="color:#1e8449">Services</span> '+pn+' &nbsp; <span class="pill" style="color:#15386b">Repairs</span> '+rn+' &nbsp; <span class="pill" style="color:'+(oa?"#c0392b":"#1e8449")+'">Open actions</span> '+oa;
+var A=arch().length;$("sv-arn").innerHTML=A?A+" job card"+(A>1?"s":"")+" archived. <button type=\"button\" class=\"tcl2\" data-a=\"ra\">Restore all</button>":"";
+if(!n){el.innerHTML='<p class="dmempty">'+(on?"No job cards have open corrective actions.":"No service or repair job cards saved yet. Upload one above.")+'</p>';$("sv-pg").innerHTML="";return}
+el.innerHTML='<div class="dmtw"><table class="dmtb"><thead><tr><th>Vehicle</th><th>Date</th><th>Job</th><th>Supplier</th><th>Files</th><th>Corrective actions</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
++L.slice(PGN*PS,PGN*PS+PS).map(function(x){var st=status(x),op=OPEN===x.id;return'<tr data-id="'+esc(x.id)+'"><td><b>'+esc(x.reg)+'</b><br><small>'+esc(x.ps)+'</small></td><td>'+esc(fd(x.dt))+'</td><td>'+esc(lab(JT,x.jt))+'</td><td>'+esc(x.sup)+'</td><td>'+(x.up||[]).length+'</td><td><span class="dmchip '+st.k+'">'+esc(st.t)+'</span></td><td class="dma"><button type="button" class="tcl2" data-a="v">'+(op?"Hide":"View")+'</button> <button type="button" class="tcl2" data-a="p">Print</button> <button type="button" class="tcl2" data-a="d">Download</button> <button type="button" class="tcl2" data-a="r">Archive</button> <button type="button" class="tcl2" data-a="x">Delete</button></td></tr><tr class="dmd"'+(op?"":" hidden")+'><td colspan="7">'+(op?detail(x,true):"")+'</td></tr>'}).join("")+'</tbody></table></div>';
+$("sv-pg").innerHTML=n>PS?'<button type="button" class="tcl2" data-p="-1"'+(PGN<=0?" disabled":"")+'>&larr; Previous page</button><span class="dmpn">Page '+(PGN+1)+' of '+pages+' ('+n+' job cards)</span><button type="button" class="tcl2" data-p="1"'+(PGN>=pages-1?" disabled":"")+'>Next page &rarr;</button>':"";hyd(el)}
+$("sv-only").onchange=function(){PGN=0;list()};
+function cell(v){v=v==null?"":String(v);if(/^[=+@\-]/.test(v)&&isNaN(Number(v)))v="'"+v;return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function csv(L){var rows=[["Vehicle / trailer","Date of work","Job type","Area of work","Garage / workshop","Job card / invoice no.","Parts / work done","Odometer (miles)","Cost (GBP)","Reason","Attachment","Document type","Corrective action","Owner","Due date","Status"]];
+L.forEach(function(x){(x.up||[]).forEach(function(u){var c=u.ca||{};rows.push([x.reg,fd(x.dt),lab(JT,x.jt),x.ps,x.sup,x.jn,x.sz,x.od,x.co,x.why,u.name,lab(DC,u.dc),c.none?"No action needed":c.t,c.none?"":c.own,c.none?"":fd(c.due),c.none?"":lab(ST,c.st||"o")])})});
+return rows.map(function(r){return r.map(cell).join(",")}).join("\r\n")+"\r\n"}
+function save(fn,data,n){if(dl){dl.save({filename:fn,data:data}).then(function(){say("Downloaded "+n+" job card"+(n>1?"s":"")+".")}).catch(function(e){if(e&&e.code==="declined")return;say("Could not save the file.")});return}
+try{var u=URL.createObjectURL(new Blob([data],{type:"text/csv"})),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);say("Downloaded "+n+" job card"+(n>1?"s":"")+".")}catch(e){say("Could not save the file.")}}
+$("sv-dl").onclick=function(){var L=rd();if(!L.length){say("Nothing to download yet.");return}save("fleetpride-service-job-cards-"+today()+".csv",csv(L),L.length)};
+function find(id){return rd().filter(function(x){return x.id===id})[0]}
+function prn(x){var h=$("xprint");if(!h){h=document.createElement("div");h.id="xprint";document.body.appendChild(h)}
+h.innerHTML='<h1>Service and repair job card: '+esc(lab(JT,x.jt))+'</h1><p class="xp-s">'+esc(x.reg)+' · '+esc(fd(x.dt))+' · '+esc(x.sup)+'</p><div class="dmp">'+detail(x,false)+'</div><p class="xp-f">Printed '+new Date().toLocaleDateString("en-GB")+'.</p>';
+hyd(h).then(function(){setTimeout(function(){try{window.print()}catch(e){}},50)})}
+$("sv-pg").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-p]");if(!b||b.disabled)return;PGN+=Number(b.getAttribute("data-p"));list();var t=$("svlistcard");if(t&&t.scrollIntoView)t.scrollIntoView({block:"start"})});
+$("sv-arn").addEventListener("click",function(e){if(!(e.target.closest&&e.target.closest('[data-a="ra"]')))return;wr(rd().concat(arch()).sort(function(a,b){return b.ts-a.ts}));try{localStorage.removeItem(KEY+"_archive")}catch(x){}list()});
+$("sv-log").addEventListener("click",function(e){var md=e.target.closest&&e.target.closest("[data-mdl]");if(md){var mid=md.getAttribute("data-mdl"),mn=md.getAttribute("data-nm")||"file";getM(mid).then(function(bl){if(!bl)return;if(dl){dl.save({filename:mn,data:bl}).catch(function(){})}else{var u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=mn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}});return}
+var cy=e.target.closest&&e.target.closest("[data-cy]");if(cy){var L=rd(),id=cy.getAttribute("data-cy"),i,j;for(i=0;i<L.length;i++)for(j=0;j<(L[i].up||[]).length;j++)if(L[i].up[j].id===id){var c=L[i].up[j].ca,o=["o","p","d"];c.st=o[(o.indexOf(c.st||"o")+1)%3]}wr(L);list();return}
+var b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;var tr=b.closest("tr"),id2=tr.getAttribute("data-id"),a=b.getAttribute("data-a"),x=find(id2);if(!x)return;
+if(a==="v"){OPEN=OPEN===id2?null:id2;list()}
+else if(a==="p")prn(x);
+else if(a==="d")save("fleetpride-service-job-card-"+(x.reg||"vehicle")+"-"+(x.dt||today())+".csv",csv([x]),1);
+else if(a==="r"){if(b.getAttribute("data-c")){try{localStorage.setItem(KEY+"_archive",JSON.stringify([x].concat(arch())))}catch(z){return}wr(rd().filter(function(q){return q.id!==id2}));list()}else{b.setAttribute("data-c","1");b.textContent="Confirm archive";setTimeout(function(){if(b.isConnected){b.removeAttribute("data-c");b.textContent="Archive"}},4000)}}
+else if(a==="x"){if(b.getAttribute("data-c")){(x.up||[]).forEach(function(u){delM(u.id)});wr(rd().filter(function(z){return z.id!==id2}));list()}else{b.setAttribute("data-c","1");b.textContent="Confirm delete";setTimeout(function(){if(b.isConnected){b.removeAttribute("data-c");b.textContent="Delete"}},4000)}}});
+/* sample job cards, added once (each with a generated job card image) */
+function seed(){
+function dts(n){var d=new Date();d.setDate(d.getDate()-n);return iso(d)}
+function img(t,lines){return new Promise(function(ok){var c=document.createElement("canvas");c.width=420;c.height=300;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,420,300);x.strokeStyle="#9db3ae";x.lineWidth=2;x.strokeRect(8,8,404,284);x.fillStyle="#0f5a4e";x.font="bold 20px sans-serif";x.fillText(t,24,44);x.fillStyle="#16302b";x.font="15px sans-serif";lines.forEach(function(l,i){x.fillText(l,24,82+i*26)});x.strokeStyle="#cfd8d6";for(var i=0;i<3;i++){x.beginPath();x.moveTo(24,230+i*18);x.lineTo(396,230+i*18);x.stroke()}x.fillStyle="#5b6b68";x.font="11px sans-serif";x.fillText("Sample job card (demo data)",24,284);c.toBlob(ok,"image/png")})}
+var S=[
+{reg:"LK21TRN",n:3,jt:"svc",ps:"Full service",sup:"Northern Truck Services",jn:"NTS-20871",sz:"Oil and filters, air filter, brake adjustment",co:"545.00",od:"214530",nx:"6 weeks",why:"Scheduled 6-week safety inspection and full service.",u:[["Job card (scan)","jc",{t:"Book next service in 6 weeks",own:"Transport Office",d:-38,st:"o"}]]},
+{reg:"BD70XFH",n:6,jt:"rep",ps:"Brakes",sup:"Leeds Commercial Repairs",jn:"LCR-5512",sz:"Front brake pads and discs",co:"689.00",od:"188204",why:"Brake pull to the left reported by driver. Pads and discs replaced both sides.",u:[["Job card","jc",{t:"Re-test brake efficiency at next PMI",own:"Workshop",d:-8,st:"d"}],["Invoice","inv",{none:1}]]},
+{reg:"YX19DAF",n:9,jt:"rep",ps:"Electrical",sup:"Northern Truck Services",jn:"NTS-20790",sz:"Alternator",co:"412.50",od:"302116",why:"Battery warning light. Alternator replaced and charging checked.",u:[["Job card","jc",{t:"Check charging voltage again after one week",own:"Workshop",d:-1,st:"p"}]]},
+{reg:"AB21CDE",n:12,jt:"svc",ps:"Full service",sup:"North Road Motors",jn:"NRM-7731",sz:"Oil, filters and fluids",co:"186.40",od:"60214",why:"Annual service on the van.",u:[["Job card","jc",{t:"Update the service due date on the fleet record",own:"Fleet manager",d:-5,st:"d"}],["Photo of work","ph",{none:1}]]},
+{reg:"TR4471",n:15,jt:"rep",ps:"Suspension",sup:"Leeds Commercial Repairs",jn:"LCR-5390",sz:"Air bag and bracket",co:"324.00",why:"Leaking air bag on the trailer, replaced on site.",u:[["Job card","jc",{t:"Check ride height and air lines at next PMI",own:"Workshop",d:-12,st:"d"}]]},
+{reg:"MH22VWC",n:2,jt:"svc",ps:"Gearbox / clutch",sup:"North Road Motors",jn:"NRM-7802",sz:"Gearbox oil and clutch adjustment",co:"298.00",od:"121804",why:"Service with clutch adjustment following driver report of a heavy clutch.",u:[["Job card","jc",{t:"Retest clutch feel after 500 miles",own:"Workshop",d:4,st:"o"}]]}];
+var jobs=[],L=[];
+S.forEach(function(s,i){s.u.forEach(function(u,k){var id="svseed"+i+"_"+k;u.id=id;jobs.push(img("Job card "+s.jn,["Vehicle: "+s.reg,"Area: "+s.ps,"Garage: "+s.sup,"Work: "+(s.jt==="svc"?"Service":"Repair"),"Date: "+fd(dts(s.n))]).then(function(b){return putM(id,b)}))});
+L.push({id:"svseed"+i,ts:Date.now()-s.n*864e5,reg:s.reg,jt:s.jt,dt:dts(s.n),ps:s.ps,sup:s.sup,jn:s.jn,sz:s.sz,od:s.od||"",co:s.co,why:s.why,up:s.u.map(function(u,k){var c=u[2];return{id:"svseed"+i+"_"+k,name:u[0].replace(/\s*\(scan\)/,"").replace(/ /g,"-").toLowerCase()+"-"+s.jn+".png",size:9800+i*130,type:"image/png",dc:u[1],ca:c.none?{none:1}:{t:c.t,own:c.own,due:dts(c.d),st:c.st}}})})});
+Promise.all(jobs).then(function(){if(!rd().length)wr(L);list()}).catch(function(){})}
+try{if(!localStorage.getItem("fm_vseedsv")){localStorage.setItem("fm_vseedsv","1");seed()}}catch(e){}
+list();
+})();
+},80)},0)</script>
 </body>
 </html>
