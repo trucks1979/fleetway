@@ -6206,6 +6206,12 @@ body.auditmode #auditview{display:block}
 .aqmsg{min-height:1.4em;margin:8px 0 0;font-size:14px;font-weight:600;color:var(--brand)}
 @media(max-width:820px){.aqsub{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){#auditview .card.dm{padding:16px 14px}.aqov{grid-template-columns:minmax(0,1fr);justify-items:start}.aqcnt{grid-template-columns:repeat(2,minmax(0,1fr))}.aqpr{grid-template-columns:minmax(0,1fr) 44px}.aqpr .aqbarw{grid-column:1/-1;order:3}.aqtab{flex:1 1 44%}}
+
+.aqban{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 18px;padding:14px 18px;border-radius:12px;background:linear-gradient(135deg,#0f6b5c,#1fa58f);color:#fff;text-decoration:none;box-shadow:0 4px 14px rgba(15,107,92,.25)}
+.aqban:hover{filter:brightness(1.06)}
+.aqban b{display:block;font-size:16px;color:#fff}.aqban span{display:block;font-size:13.5px;color:#eafaf6}
+.aqban i{font-style:normal;font-size:26px}.aqban em{margin-left:auto;font-style:normal;font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px;background:#fff;color:#0f6b5c;white-space:nowrap}
+.aqban .t{flex:1 1 220px;min-width:0}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -9063,5 +9069,6 @@ document.addEventListener("input",on);document.addEventListener("change",on);doc
 window.addEventListener("hashchange",route);route();
 })();
 },0)</script>
+<script>setTimeout(function(){function add(){var v=document.getElementById("dc_aud");if(!v||v.querySelector(".aqban"))return;var a=document.createElement("a");a.className="aqban";a.href="#audit-assessment";a.innerHTML='<i aria-hidden="true">✅</i><div class="t"><b>Fleetpride Standard Audit Assessment</b><span>Answer each clause of the Standard, upload your evidence and get an auditor score.</span></div><em>Start assessment &rarr;</em>';var w=v.querySelector(".wrap")||v;w.insertBefore(a,w.firstChild)}add();window.addEventListener("hashchange",function(){setTimeout(add,50)});new MutationObserver(function(){if(!document.querySelector("#dc_aud .aqban"))add()}).observe(document.body,{childList:true,subtree:true})},0)</script>
 </body>
 </html>
