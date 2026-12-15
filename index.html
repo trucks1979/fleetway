@@ -3029,7 +3029,7 @@ if(!k&&was){var t=h&&document.getElementById(h);if(t)t.scrollIntoView();else win
 was=!!k}
 window.addEventListener("hashchange",sr);sr()})();
 (function(){var was=false;
-function tr(){var h=location.hash.slice(1),m=/^training-([1-3])$/.exec(h),k=m?m[1]:null;
+function tr(){var h=location.hash.slice(1),m=/^training-([1-4])$/.exec(h),k=m?m[1]:null;
 document.body.classList.toggle("trainmode",!!k);
 document.querySelectorAll("#trainview .art").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-n")===k)});
 if(k&&!was)window.scrollTo(0,0);
@@ -5815,6 +5815,90 @@ body.membermode #mcontent .mtiles .mtile.mtg small{display:inline;font-size:14px
 .bflib{margin:12px 0 4px}
 .bflib .bfsub{grid-column:1 / -1;margin:0;font-weight:700;color:var(--muted);font-size:14px}
 .bflib .bfc{background:var(--surface,#fff)}
+
+#trainview:has(.art[data-n="4"].on) .moretrain{display:none}
+#trainview:has(.art[data-n="4"].on)>.wrap{max-width:1100px!important}
+#trainview .art[data-n="4"] p{max-width:none}
+body.trainmode:has(#trainview .art.on[data-n="4"]) :is(.top,header.main,#trainview,footer) .wrap{max-width:none!important;padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important}
+.ralink{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0 6px}
+.ralink span{font-size:14px;color:var(--muted);flex:1 1 220px}
+.raf{margin:18px 0;padding:18px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface,#fff)}
+.raf h3,.raout h3{margin:18px 0 8px;font-size:18px;color:var(--brand)}
+.raf h3:first-child{margin-top:0}
+.rachips{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.rach2{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg,#fff);min-width:0}
+.rach2:has(input:checked){border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--bg,#fff))}
+.rach2 input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto}
+.rach2 b{display:block;font-size:15px;color:var(--ink);line-height:1.25}
+.rach2 small{display:block;margin-top:2px;font-size:13px;color:var(--muted);line-height:1.35}
+.rafg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.rafg label,.rals label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--muted);min-width:0}
+.rafg input,.rals select{font:inherit;font-weight:400;font-size:15px;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg,#fff);min-width:0;width:100%;box-sizing:border-box}
+.raact{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
+.raact .btn{width:auto;padding:9px 16px;font-size:14.5px}
+.raact .btn:disabled{opacity:.5;cursor:not-allowed}
+.ramsg{font-size:14px;font-weight:600;color:var(--brand)}
+.raemp{margin:8px 0;padding:14px;border:1.5px dashed var(--line);border-radius:12px;color:var(--muted);font-size:14.5px}
+.rasum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 6px}
+.rasc{padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface,#fff);color:var(--ink)}
+.rasc small{display:block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.rasc b{display:block;font-size:24px;margin:2px 0;line-height:1.1}
+.rasc span{font-size:13px;color:var(--muted)}
+.rasc.h{background:#f6b3ad;border-color:#d9534f}.rasc.m{background:#ffe39a;border-color:#e0a800}.rasc.l{background:#c3ebcc;border-color:#3f9f58}
+.rasc.h *,.rasc.m *,.rasc.l *{color:#1a1a1a!important}
+.rahd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.rahd h3{margin:10px 0 6px}
+.raseg{display:flex;border:1.5px solid var(--brand);border-radius:999px;overflow:hidden}
+.raseg button{font:inherit;font-size:13.5px;font-weight:700;padding:7px 14px;border:0;background:transparent;color:var(--brand);cursor:pointer}
+.raseg button.on{background:var(--brand);color:#fff}
+.ramx{display:grid;grid-template-columns:24px minmax(0,1fr);grid-template-rows:auto 22px;gap:4px;max-width:620px}
+.ray{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12px;font-weight:700;color:var(--muted);grid-row:1}
+.ramg{display:grid;grid-template-columns:22px repeat(5,minmax(0,1fr));gap:3px}
+.rax{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted)}
+.rax2{grid-column:2;text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+.rac{position:relative;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:3px;min-height:54px;padding:4px;border-radius:8px;color:#1a1a1a}
+.rac.l{background:#c3ebcc}.rac.m{background:#ffe39a}.rac.h{background:#f6b3ad}
+.rac .ras{position:absolute;right:5px;top:2px;font-size:10px;opacity:.65;font-weight:700}
+.rad{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 4px;border-radius:999px;background:#1b1b1b;color:#fff;font-size:12px;font-weight:700;box-sizing:border-box}
+.rad.big{min-width:30px;height:30px;font-size:14px;flex:0 0 auto}
+.ralg{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.ralg .rach{margin-right:6px}
+.rach{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;color:#1a1a1a}
+.rach.l{background:#c3ebcc}.rach.m{background:#ffe39a}.rach.h{background:#f6b3ad}
+.raop{margin:18px 0 8px;font-size:16px;color:var(--ink);padding-bottom:4px;border-bottom:2px solid var(--line)}
+.rah{padding:12px 14px;margin:0 0 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface,#fff)}
+.rahh{display:flex;gap:10px;align-items:flex-start}
+.rahh b{display:block;font-size:15.5px;color:var(--ink);line-height:1.3}
+.rahh small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.rals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0;align-items:end}
+.rals>div small{display:block;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.ran{margin:0 0 6px;font-size:13px;color:var(--muted);font-style:italic}
+.rac2{margin:8px 0 4px;font-size:13px;font-weight:700;color:var(--muted)}
+.rack{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 14px}
+.rack label{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;color:var(--ink);cursor:pointer}
+.rack input{width:18px;height:18px;margin:2px 0 0;flex:0 0 auto}
+.ratw{overflow-x:auto}
+.ratb{width:100%;border-collapse:collapse;font-size:14px}
+.ratb th{padding:8px 10px;text-align:left;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--line)}
+.ratb td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
+@media (max-width:760px){
+.ratb,.ratb tbody,.ratb tr,.ratb td{display:block;width:100%;box-sizing:border-box}.ratb thead{display:none}
+.ratb tr{padding:10px 0;border-bottom:1px solid var(--line)}.ratb td{border:0;padding:2px 0}
+.ratb td::before{content:attr(data-l) ": ";font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.rac{min-height:46px}.rad{min-width:20px;height:20px;font-size:11px}}
+.rasl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rasl li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.rasl b{display:block;font-size:15px;color:var(--ink)}.rasl small{display:block;font-size:13px;color:var(--muted)}
+.rasl .btn{width:auto;padding:6px 12px;font-size:13.5px}
+@media print{
+#xprint .rar{--ink:#111;--muted:#555;--line:#ccc;--surface:#fff;--brand:#0f5a4e;color:#111;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#xprint .rar *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#xprint .rar h1{font-size:24px;margin:0 0 4px}#xprint .rapm{margin:0 0 12px;color:#555}
+#xprint .rah,#xprint .ratb tr{break-inside:avoid;page-break-inside:avoid}
+#xprint .rack li{font-size:12px;color:#111}#xprint .rack li.out{font-weight:700}
+#xprint .rals>div b{font-size:16px}
+#xprint .ratb{display:table}#xprint .ratb thead{display:table-header-group}#xprint .ratb tbody{display:table-row-group}#xprint .ratb tr{display:table-row}#xprint .ratb td,#xprint .ratb th{display:table-cell}#xprint .ratb td::before{content:none}
+}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -7380,6 +7464,163 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 if(k==="v")open(F[+i],b);else if(k==="d")save(F[+i]);else if(k==="p")prn(F[+i]);else if(k==="x")close();else if(k==="d2"&&cur)save(cur);else if(k==="p2"&&cur){close();prn(cur)}});
 ov.addEventListener("click",function(e){if(e.target===ov)close()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!ov.hidden)close()});
+})();
+},0)</script>
+<script>setTimeout(function(){(function(){
+var tv=document.getElementById("trainview");if(!tv)return;
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+/* Automatic risk assessment generator: Risk Assessment Library, Training 3 */
+var MODS=[["night","Night or early-morning work"],["ped","Pedestrians or the public nearby"],["inexp","New or inexperienced drivers"],["old","Older or high-mileage vehicles"],["press","Tight schedules or high volumes"],["wx","Winter or poor-weather working"]];
+var OWN={tm:"Transport manager",ws:"Workshop manager",ys:"Yard supervisor",fd:"Fleet director",hs:"H&S adviser"};
+/* hazard: [hazard, who is at risk, likelihood, severity, owner, tags, controls] */
+var OPS=[
+["yard","Depot yard vehicle movements","Vehicles, pedestrians and plant moving in the yard.",[
+["Collision between vehicles and pedestrians","Yard staff, drivers, visitors",3,5,"ys",["ped","night","press"],["Marked pedestrian walkways and crossings","One-way system and site speed limit of 5 mph","Hi-vis clothing mandatory in the yard","Visitor briefing and escort"]],
+["Vehicle-to-vehicle collision","Drivers, yard staff",3,3,"ys",["night","press","inexp"],["Clear yard layout, signs and road markings","Designated parking and waiting areas","Good yard lighting","Yard induction for every driver"]],
+["Slips and trips on wet, icy or contaminated surfaces","All yard users",3,3,"ys",["wx","night"],["Gritting and winter plan","Spillage clean-up kits and reporting","Suitable non-slip footwear","Regular surface inspection"]]]],
+["load","Loading and unloading","Loading, unloading and securing the load.",[
+["Struck by moving vehicle or forklift","Drivers, loaders",3,5,"ys",["ped","press","inexp"],["Segregated loading zones","Handbrake, chocks and vehicle restraints","Drivers stay in a safe waiting area","Forklift operators trained and licensed"]],
+["Manual handling injury","Drivers, loaders",4,3,"ys",["press","inexp"],["Lifting aids, trolleys and hoists","Manual handling training","Team lifts for heavy or awkward items","Loads kept to a safe weight"]],
+["Load shift or falling load","Drivers, public",3,4,"tm",["press","inexp","old"],["Correct restraints, rated and in good condition","Load distribution plan within axle limits","Re-check the load after the first few miles","Driver load security training"]],
+["Vehicle moves while being loaded","Drivers, loaders",2,5,"ys",["press","old"],["Wheel chocks used every time","Dock locks or vehicle restraint systems","Keys held by the loader or supervisor","Parking brake test before loading"]]]],
+["tail","Tail lift operation","Using a tail lift or lifting equipment.",[
+["Crushing or trapping between platform and vehicle","Operators, loaders",3,4,"tm",["inexp","press"],["Operator training and authorisation","Pre-use check of controls and safety signs","Keep hands and feet clear of moving parts","Cones or barriers round the lift area"]],
+["Fall from the platform edge","Operators, loaders",3,4,"tm",["wx","press","night"],["Edge protection or anti-fall flaps","Load stays within the rated plate","Non-slip platform surface","Never ride the platform unless it is designed for it"]],
+["Hydraulic failure or fault in service","Operators, public",2,4,"ws",["old"],["LOLER thorough examination every 6 months","Defects reported and lift tagged out","Planned maintenance by an approved contractor","Emergency lowering procedure known"]]]],
+["couple","Coupling and uncoupling trailers","Connecting and disconnecting tractor units and trailers.",[
+["Trailer runaway or unintended movement","Drivers, yard staff",2,5,"tm",["inexp","press","wx"],["Park on firm level ground","Trailer brake applied and landing legs lowered","Wheel chocks where there is any slope","Step-by-step coupling procedure and pull test"]],
+["Crushing between unit and trailer","Drivers",2,5,"tm",["inexp","press"],["Nobody between unit and trailer during reversing","Slow, controlled reversing to the fifth wheel","Clear communication or a banksman","Training for all coupling drivers"]],
+["Air and electrical line faults leading to brake or light failure","Drivers, public",3,4,"ws",["old","inexp"],["Check air and electrical connections after coupling","Brake and lights test before moving off","Damaged hoses and cables replaced at once","Defect reporting on the walkround sheet"]]]],
+["rev","Reversing","Reversing vehicles in yards, at customer sites and on the road.",[
+["Reversing collision with a pedestrian","Pedestrians, yard staff, drivers",3,5,"tm",["ped","night","press"],["Banksman used whenever possible","Reversing camera and audible alarm","Avoid reversing through route and layout planning","Pedestrians kept clear of reversing areas"]],
+["Collision with a structure or another vehicle","Drivers, property",3,3,"tm",["night","inexp","press"],["Reversing sensors and cameras fitted and working","Pull-forward bays and one-way systems","Driver assessment of reversing skills","Get out and look (GOAL) before reversing"]]]],
+["long","Long-distance and motorway driving","Long journeys, trunking and motorway driving.",[
+["Driver fatigue causing a collision","Drivers, public",3,5,"tm",["night","press","inexp"],["Realistic schedules and rest planning","Drivers' hours and tachograph monitoring","Fatigue awareness training","No-blame reporting when tired"]],
+["Collision at speed in traffic or roadworks","Drivers, public",3,5,"tm",["press","wx","inexp"],["Speed limiters and telematics monitoring","Safe following distance training","Route planning to avoid known hazards","Driver risk coaching"]],
+["Tyre or mechanical failure at speed","Drivers, public",2,5,"ws",["old","press"],["Daily walkround checks and defect reporting","Tyre pressure and tread checks","Planned preventive maintenance","Vehicles taken off the road when defective"]]]],
+["urban","Urban multi-drop delivery","Delivering in towns and cities with frequent stops.",[
+["Collision with a pedestrian or cyclist","Vulnerable road users",3,5,"tm",["ped","night","press"],["Cameras, sensors and Direct Vision or blind spot aids","Cycle safety and vulnerable road user training","Route planning to avoid busy cycle routes","Left-turn and blind spot warnings"]],
+["Collision when parking or manoeuvring","Drivers, public, property",3,3,"tm",["press","inexp"],["Safe delivery locations agreed with customers","Reversing assistance and banksman where needed","Realistic delivery time slots","Telematics review of harsh events"]],
+["Driver distraction, including phones and in-cab devices","Drivers, public",3,4,"tm",["press"],["Hands-free policy with a no-phone rule when driving","In-cab devices secured and used only when stopped","Disciplinary and coaching process","Journey planning before moving off"]]]],
+["night","Night and early-morning working","Driving and yard work during hours of darkness.",[
+["Fatigue and reduced alertness","Drivers, public",4,5,"tm",["inexp","press"],["Shift patterns that allow proper rest","Breaks planned and taken","Fatigue risk training","Avoid very early starts after late finishes"]],
+["Poor visibility in the yard or on the road","Drivers, yard staff",3,4,"ys",["wx","ped"],["Good yard and loading bay lighting","High-visibility clothing","Clean windows, mirrors and lights on every vehicle","Reduced speed in the dark"]],
+["Lone working in an unmanned site","Drivers",3,4,"tm",["inexp"],["Check-in procedure with a named contact","Site security and lighting","Emergency contact numbers carried","Personal safety training"]]]],
+["lone","Lone driver working","Drivers working alone away from the depot.",[
+["Medical emergency or accident with no help nearby","Drivers",2,5,"tm",["night","inexp"],["Regular check-ins with the transport office","Vehicle tracking and emergency alert","First aid kit in the cab","Driver health and fitness checks"]],
+["Assault or threatening behaviour","Drivers",2,4,"tm",["night","ped"],["Safe stopping places planned in advance","Customer risk information shared","Emergency contact and panic alarm","Conflict management training"]]]],
+["adr","Carrying hazardous goods (ADR)","Transporting dangerous goods by road.",[
+["Spill, leak, fire or explosion","Drivers, public, environment",2,5,"hs",["old","inexp","press"],["ADR-trained drivers with valid certificates","Correct vehicle approval, labelling and documents","Emergency instructions in the cab and spill kit","Safety adviser appointed and consulted"]],
+["Exposure to harmful substances","Drivers, loaders",2,4,"hs",["inexp"],["Safety data sheets available and read","Suitable PPE issued and worn","Loading and unloading procedures","Health surveillance where required"]]]],
+["height","Sheeting and working at height","Sheeting, roping or climbing on vehicles and loads.",[
+["Fall from the vehicle or load","Drivers, loaders",3,5,"tm",["wx","night","press"],["Avoid working at height by using ground-operated sheeting","Approved access steps and hand rails","Never climb on a wet or icy load","Working at height training"]],
+["Struck by overhead cables or structures","Drivers",1,5,"tm",["inexp"],["Site rules on overhead hazards","Route and site risk information","Vehicle height known and displayed in the cab","Safe zones agreed for sheeting"]]]],
+["work","Vehicle maintenance and workshop","Inspection, repair and servicing of vehicles.",[
+["Crushing under a vehicle or by a lifting jack","Technicians",2,5,"ws",["inexp","press"],["Vehicle supported on axle stands or a lift","Authorised, trained technicians only","Lifting equipment examined under LOLER","Isolation and lock-out procedures"]],
+["Exposure to oils, fumes and chemicals","Technicians",3,3,"ws",["old"],["COSHH assessments and safety data sheets","Ventilation and fume extraction","Suitable gloves and PPE","Health surveillance where needed"]],
+["Brake or wheel fault after maintenance","Drivers, public",2,5,"ws",["press","inexp"],["Work signed off by a competent person","Wheel nut re-torque after wheel refit","Brake test and road test after repairs","Records kept and available for audit"]]]],
+["break","Breakdown and recovery","Breakdowns on motorways and busy roads.",[
+["Struck by passing traffic","Drivers, recovery staff",3,5,"tm",["night","wx"],["Driver training on safe stopping and exiting","Hazard lights, warning triangles and hi-vis","Wait behind the barrier on a motorway","Fast call-out agreement with a recovery contractor"]],
+["Unsafe roadside repair","Drivers",2,4,"tm",["wx","inexp"],["No roadside repairs on motorways","Recovery contractor attends by agreement","Breakdown procedure in the cab","Out-of-hours contact number issued"]]]],
+["ev","Electric vehicles and charging","Electric vehicles, charging and battery handling.",[
+["Electric shock or arc during charging","Drivers, technicians",2,5,"fd",["wx","inexp"],["Approved chargers installed by a qualified electrician","Driver training on safe charging","Damaged cables and connectors reported and withdrawn","Isolation procedure before any maintenance"]],
+["Battery fire or thermal runaway","Drivers, yard staff, public",1,5,"fd",["old"],["Charging area away from other vehicles and buildings","Fire detection and a suitable response plan","Damaged battery quarantine procedure","Emergency responder information available"]],
+["Trip hazards from charging cables","Drivers, yard staff, public",3,2,"ys",["ped","night","wx"],["Cable management and overhead or retractable systems","Marked charging bays","Good lighting in the charging area","Cables returned after use"]]]]
+];
+var S={ops:{},mods:{},ov:{},ct:{},view:"res",meta:{org:"",site:"",by:"",date:""}};
+var KEY="fm_ra_saved";
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function fd(s){if(!/^\d{4}-\d\d-\d\d$/.test(s||""))return s||"";var p=s.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function addDays(n){var d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function lvl(s){return s>=15?"High":s>=8?"Medium":"Low"}
+function lcls(s){return s>=15?"h":s>=8?"m":"l"}
+var LL=["Rare","Unlikely","Possible","Likely","Almost certain"],SL=["Minor","Moderate","Serious","Major","Fatal or catastrophic"];
+S.meta.date=today();
+/* ---- build the list of hazards for the selected operations ---- */
+function haz(){var out=[],n=0;OPS.forEach(function(o){if(!S.ops[o[0]])return;o[3].forEach(function(h,i){n++;var k=o[0]+"."+i,L=h[2],bump=0;h[5].forEach(function(t){if(S.mods[t])bump++});bump=Math.min(2,bump);var Li=Math.min(5,L+bump),ov=S.ov[k]||{},Lx=ov.L||Li,Sx=ov.S||h[3];
+var ct=S.ct[k]||{},tick=0;h[6].forEach(function(c,j){if(ct[j])tick++});var Lr=Math.max(1,Lx-tick);
+out.push({n:n,k:k,op:o[1],h:h[0],who:h[1],base:L,bump:bump,L:Lx,S:Sx,own:OWN[h[4]],ctl:h[6],ct:ct,tick:tick,Lr:Lr,si:Lx*Sx,sr:Lr*Sx,ovr:!!(ov.L||ov.S)})})});return out}
+function actions(H){var A=[];H.forEach(function(h){h.ctl.forEach(function(c,j){if(!h.ct[j])A.push({n:h.n,h:h.h,a:"Put in place: "+c,p:h.sr>=15?"Urgent":h.sr>=8?"Soon":"Routine",own:h.own,due:addDays(h.sr>=15?7:h.sr>=8?30:90),sr:h.sr})})});var rk={Urgent:0,Soon:1,Routine:2};A.sort(function(a,b){return rk[a.p]-rk[b.p]||b.sr-a.sr||a.n-b.n});return A}
+/* ---- markup helpers ---- */
+function matrix(H,mode){var cells="";for(var s=5;s>=1;s--){cells+='<div class="rax">'+s+'</div>';for(var l=1;l<=5;l++){var sc=l*s,m=H.filter(function(h){return mode==="ini"?(h.L===l&&h.S===s):(h.Lr===l&&h.S===s)});
+cells+='<div class="rac '+lcls(sc)+'" title="Likelihood '+l+', severity '+s+', score '+sc+'"><span class="ras">'+sc+'</span>'+m.map(function(h){return'<b class="rad" title="'+esc(h.h)+'">'+h.n+'</b>'}).join("")+'</div>'}}
+var foot='<div></div>';for(var l2=1;l2<=5;l2++)foot+='<div class="rax">'+l2+'</div>';
+return'<div class="ramx" role="img" aria-label="5 by 5 risk matrix, likelihood across and severity up, with each hazard numbered in its cell">'+'<div class="ray">Severity</div><div class="ramg">'+cells+foot+'</div><div class="rax2">Likelihood</div></div>'}
+function chip(s){return'<span class="rach '+lcls(s)+'">'+lvl(s)+' ('+s+')</span>'}
+function sel(id,v,labels){var o="";for(var i=1;i<=5;i++)o+='<option value="'+i+'"'+(i===v?" selected":"")+'>'+i+' – '+labels[i-1]+'</option>';return'<select id="'+id+'" data-ra="'+id+'">'+o+'</select>'}
+function summary(H,A){var hi=0,me=0,lo=0,mx=0;H.forEach(function(h){var c=lcls(h.sr);if(c==="h")hi++;else if(c==="m")me++;else lo++;mx=Math.max(mx,h.sr)});
+var ov=mx>=15?"High":mx>=8?"Medium":"Low",rev=mx>=15?3:mx>=8?6:12;
+return{hi:hi,me:me,lo:lo,mx:mx,ov:ov,rev:rev,revd:addDays(rev*30)}}
+function resultsHTML(forPrint){var H=haz();if(!H.length)return'<p class="raemp">Choose at least one operation above and your risk assessment appears here.</p>';var A=actions(H),sm=summary(H,A),m=S.meta;
+var h='<div class="rar'+(forPrint?" rarp":"")+'">';
+if(forPrint)h+='<h1>Risk assessment</h1><p class="rapm">'+[m.org,m.site,m.by?"Assessor: "+m.by:"",m.date?"Date: "+fd(m.date):""].filter(Boolean).map(esc).join(" · ")+'</p>';
+h+='<div class="rasum"><div class="rasc '+lcls(sm.mx)+'"><small>Overall residual risk</small><b>'+sm.ov+'</b><span>highest score '+sm.mx+' of 25</span></div><div class="rasc"><small>Hazards assessed</small><b>'+H.length+'</b><span>'+sm.hi+' high · '+sm.me+' medium · '+sm.lo+' low</span></div><div class="rasc"><small>Suggested actions</small><b>'+A.length+'</b><span>'+A.filter(function(a){return a.p==="Urgent"}).length+' urgent</span></div><div class="rasc"><small>Review by</small><b>'+fd(sm.revd)+'</b><span>within '+sm.rev+' months</span></div></div>';
+h+='<div class="rahd"><h3>Risk matrix</h3>'+(forPrint?'':'<div class="raseg" role="group" aria-label="Matrix view"><button type="button" data-rv="res" class="'+(S.view==="res"?"on":"")+'">After controls</button><button type="button" data-rv="ini" class="'+(S.view==="ini"?"on":"")+'">Before controls</button></div>')+'</div>';
+h+=matrix(H,forPrint?"res":S.view)+'<p class="ralg"><span class="rach l">Low 1–6</span><span class="rach m">Medium 8–12</span><span class="rach h">High 15–25</span> Score = likelihood × severity. Numbers in the matrix are the hazard numbers below.</p>';
+h+='<h3>Hazards, controls and scores</h3>';
+var cur="";H.forEach(function(x){if(x.op!==cur){cur=x.op;h+='<h4 class="raop">'+esc(cur)+'</h4>'}
+h+='<div class="rah"><div class="rahh"><span class="rad big">'+x.n+'</span><div><b>'+esc(x.h)+'</b><small>At risk: '+esc(x.who)+'</small></div></div><div class="rals">'
++(forPrint?'<div><small>Likelihood</small><b>'+x.L+'</b></div><div><small>Severity</small><b>'+x.S+'</b></div>':'<label>Likelihood'+sel("L."+x.k,x.L,LL)+'</label><label>Severity'+sel("S."+x.k,x.S,SL)+'</label>')
++'<div><small>Before controls</small>'+chip(x.si)+'</div><div><small>After controls</small>'+chip(x.sr)+'</div></div>'
++(x.bump?'<p class="ran">Likelihood raised by '+x.bump+' for the operating conditions you selected.</p>':'')
++'<p class="rac2">Controls in place ('+x.tick+' of '+x.ctl.length+'). Each control in place lowers the likelihood by 1, to a minimum of 1.</p><ul class="rack">'+x.ctl.map(function(c,j){return forPrint?'<li class="'+(x.ct[j]?"in":"out")+'">'+(x.ct[j]?"In place: ":"Not in place: ")+esc(c)+'</li>':'<li><label><input type="checkbox" data-ct="'+x.k+'.'+j+'"'+(x.ct[j]?" checked":"")+'> <span>'+esc(c)+'</span></label></li>'}).join("")+'</ul></div>'});
+h+='<h3>Suggested corrective actions</h3>';
+if(!A.length)h+='<p class="raemp">All suggested controls are in place. Review this assessment by '+fd(sm.revd)+'.</p>';
+else h+='<div class="ratw"><table class="ratb"><thead><tr><th>Priority</th><th>Hazard</th><th>Suggested action</th><th>Owner</th><th>Due by</th></tr></thead><tbody>'+A.map(function(a){return'<tr><td data-l="Priority"><span class="rach '+(a.p==="Urgent"?"h":a.p==="Soon"?"m":"l")+'">'+a.p+'</span></td><td data-l="Hazard">'+a.n+'. '+esc(a.h)+'</td><td data-l="Action">'+esc(a.a)+'</td><td data-l="Owner">'+esc(a.own)+'</td><td data-l="Due by">'+fd(a.due)+'</td></tr>'}).join("")+'</tbody></table></div><p class="ralg">Urgent actions are for high residual risks (within 7 days), Soon for medium (within 30 days) and Routine for low (within 90 days). Adjust owners and dates to suit your operation.</p>';
+h+='</div>';return h}
+/* ---- article ---- */
+var art=document.createElement("article");art.className="art";art.setAttribute("data-n","4");art.id="ra-art";
+art.innerHTML='<a href="#training-3" class="more" style="margin:0 0 14px;display:inline-block">&larr; Back to the Risk Assessment Library</a><div class="arth" style="background:linear-gradient(120deg,#6b4fc9,#8b6fd6 55%,#c9b8ff)"></div><h2>Risk assessment generator</h2>'
++'<p>Choose your fleet operations and the conditions you work in. The generator lists the common hazards, scores each one, plots them on a risk matrix and suggests corrective actions. Tick the controls you already have in place and the scores update straight away.</p>'
++'<div class="raf"><h3>1. Choose your operations</h3><div class="rachips" id="ra-ops" role="group" aria-label="Fleet operations">'+OPS.map(function(o){return'<label class="rach2"><input type="checkbox" data-op="'+o[0]+'"><span><b>'+esc(o[1])+'</b><small>'+esc(o[2])+'</small></span></label>'}).join("")+'</div>'
++'<h3>2. Operating conditions</h3><p class="ralg" style="margin-top:0">Each condition you select raises the likelihood of the hazards it affects by 1.</p><div class="rachips mods" id="ra-mods" role="group" aria-label="Operating conditions">'+MODS.map(function(m){return'<label class="rach2"><input type="checkbox" data-md="'+m[0]+'"><span><b>'+esc(m[1])+'</b></span></label>'}).join("")+'</div>'
++'<h3>3. Assessment details</h3><div class="rafg"><label>Company / operator<input id="ra-org" maxlength="60" autocomplete="organization"></label><label>Site or depot<input id="ra-site" maxlength="60"></label><label>Assessor<input id="ra-by" maxlength="60" autocomplete="name"></label><label>Date<input id="ra-date" type="date"></label></div></div>'
++'<div class="raout"><div class="raact"><button type="button" class="btn" id="ra-save">Save assessment</button><button type="button" class="btn ghost" id="ra-prn">Print</button><button type="button" class="btn ghost" id="ra-csv">Download CSV</button><button type="button" class="btn ghost" id="ra-clr">Start again</button><span class="ramsg" id="ra-msg" role="status" aria-live="polite"></span></div><div id="ra-res"></div></div>'
++'<div class="raf" id="ra-sv"></div><p class="note" style="text-align:left">Generated assessments are a starting point. A competent person must check them against your own operation, add site-specific hazards and sign them off.</p>';
+var more=tv.querySelector(".moretrain");if(more)more.parentNode.insertBefore(art,more);else tv.appendChild(art);
+function msg(t){var m=$("ra-msg");m.textContent=t;if(t)setTimeout(function(){if(m.textContent===t)m.textContent=""},4000)}
+function readMeta(){S.meta={org:$("ra-org").value.trim(),site:$("ra-site").value.trim(),by:$("ra-by").value.trim(),date:$("ra-date").value}}
+$("ra-date").value=S.meta.date;
+function render(){var ae=document.activeElement,key=ae&&ae.getAttribute&&(ae.getAttribute("data-ra")||ae.getAttribute("data-ct")),st=$("ra-res").scrollTop;$("ra-res").innerHTML=resultsHTML(false);
+if(key){var q=$("ra-res").querySelector('[data-ra="'+key+'"],[data-ct="'+key+'"]');if(q)try{q.focus({preventScroll:true})}catch(e){}}
+var has=haz().length>0;["ra-save","ra-prn","ra-csv"].forEach(function(i){$(i).disabled=!has})}
+art.addEventListener("change",function(e){var t=e.target;
+if(t.hasAttribute("data-op")){S.ops[t.getAttribute("data-op")]=t.checked;render();return}
+if(t.hasAttribute("data-md")){S.mods[t.getAttribute("data-md")]=t.checked;render();return}
+if(t.hasAttribute("data-ct")){var p=t.getAttribute("data-ct"),i=p.lastIndexOf("."),k=p.slice(0,i),j=+p.slice(i+1);S.ct[k]=S.ct[k]||{};S.ct[k][j]=t.checked;render();return}
+var da=t.getAttribute("data-ra");if(da){var f=da.charAt(0),k2=da.slice(2);S.ov[k2]=S.ov[k2]||{};S.ov[k2][f]=+t.value;render()}});
+art.addEventListener("input",function(e){if(/^ra-(org|site|by|date)$/.test(e.target.id))readMeta()});
+art.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rv]");if(b){S.view=b.getAttribute("data-rv");render()}});
+/* print, csv, save */
+function prn(){readMeta();var h=$("xprint");if(!h){h=document.createElement("div");h.id="xprint";document.body.appendChild(h)}h.innerHTML=resultsHTML(true);setTimeout(function(){try{window.print()}catch(e){}},60)}
+$("ra-prn").onclick=prn;
+function cell(v){v=v==null?"":String(v);if(/^[=+@\-]/.test(v)&&isNaN(Number(v)))v="'"+v;return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+var dlc=null;if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)dlc=d}).catch(function(){});
+$("ra-csv").onclick=function(){readMeta();var H=haz(),A=actions(H),r=[["Hazard no.","Operation","Hazard","Who is at risk","Likelihood","Severity","Score before controls","Rating before","Controls in place","Controls total","Likelihood after","Score after controls","Rating after"]];
+H.forEach(function(h){r.push([h.n,h.op,h.h,h.who,h.L,h.S,h.si,lvl(h.si),h.tick,h.ctl.length,h.Lr,h.sr,lvl(h.sr)])});r.push([]);r.push(["Priority","Hazard no.","Hazard","Suggested action","Owner","Due by"]);A.forEach(function(a){r.push([a.p,a.n,a.h,a.a,a.own,a.due])});
+var data=r.map(function(x){return x.map(cell).join(",")}).join("\r\n")+"\r\n",fn="Fleetpride_risk_assessment_"+today()+".csv";
+if(dlc){dlc.save({filename:fn,data:data}).then(function(){msg("Downloaded.")}).catch(function(e){if(!(e&&e.code==="declined"))msg("Could not save the file.")});return}
+try{var u=URL.createObjectURL(new Blob([data],{type:"text/csv"})),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);msg("Downloaded.")}catch(x){msg("Could not save the file.")}};
+function rdS(){try{var a=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function wrS(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
+function lst(){var L=rdS();$("ra-sv").innerHTML='<h3>Saved risk assessments</h3>'+(L.length?'<ul class="rasl">'+L.map(function(x){return'<li><span><b>'+esc(x.title)+'</b><small>'+esc(fd(x.date))+' · '+x.n+' hazards · '+esc(x.ov)+' residual risk</small></span><span><button type="button" class="btn ghost" data-sl="'+esc(x.id)+'">Open</button> <button type="button" class="btn ghost" data-sd="'+esc(x.id)+'">Delete</button></span></li>'}).join("")+'</ul>':'<p class="raemp">Nothing saved yet. Saved assessments stay in this browser.</p>')}
+$("ra-save").onclick=function(){readMeta();var H=haz();if(!H.length)return;var sm=summary(H,actions(H)),ops=OPS.filter(function(o){return S.ops[o[0]]}).map(function(o){return o[1]});
+var rec={id:"ra"+Date.now().toString(36),title:(S.meta.site||S.meta.org||"Risk assessment")+": "+(ops.length>2?ops.slice(0,2).join(", ")+" and "+(ops.length-2)+" more":ops.join(", ")),date:S.meta.date||today(),n:H.length,ov:sm.ov,S:JSON.parse(JSON.stringify({ops:S.ops,mods:S.mods,ov:S.ov,ct:S.ct,meta:S.meta}))};
+var L=rdS();L.unshift(rec);L=L.slice(0,30);if(!wrS(L)){msg("This browser could not save it.");return}lst();msg("Saved below.")};
+$("ra-sv").addEventListener("click",function(e){var o=e.target.getAttribute("data-sl"),d=e.target.getAttribute("data-sd");
+if(o){var x=rdS().filter(function(r){return r.id===o})[0];if(!x)return;S.ops=x.S.ops||{};S.mods=x.S.mods||{};S.ov=x.S.ov||{};S.ct=x.S.ct||{};S.meta=x.S.meta||S.meta;
+[].forEach.call(art.querySelectorAll("[data-op]"),function(c){c.checked=!!S.ops[c.getAttribute("data-op")]});[].forEach.call(art.querySelectorAll("[data-md]"),function(c){c.checked=!!S.mods[c.getAttribute("data-md")]});
+$("ra-org").value=S.meta.org||"";$("ra-site").value=S.meta.site||"";$("ra-by").value=S.meta.by||"";$("ra-date").value=S.meta.date||today();render();$("ra-res").scrollIntoView({block:"start"})}
+else if(d){if(e.target.getAttribute("data-c")){wrS(rdS().filter(function(r){return r.id!==d}));lst()}else{e.target.setAttribute("data-c","1");e.target.textContent="Confirm delete";setTimeout(function(){if(e.target.isConnected){e.target.removeAttribute("data-c");e.target.textContent="Delete"}},4000)}}});
+$("ra-clr").onclick=function(){S.ops={};S.mods={};S.ov={};S.ct={};[].forEach.call(art.querySelectorAll("[data-op],[data-md]"),function(c){c.checked=false});render()};
+render();lst();
+/* link button on the Risk Assessment Library section */
+var libs=document.querySelectorAll("#trainview .libs .lib"),ra=libs[3];
+if(ra){var p=ra.querySelector("p");var WH='<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1500"/><circle cx="16" cy="16" r="12.6" fill="none" stroke="#5b4a1f" stroke-width="1"/><circle cx="16" cy="16" r="10" fill="#ffe7b8"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#1b1500" stroke-width="1"/><g fill="#1b1500"><circle cx="22.2" cy="16" r="1.4"/><circle cx="20.4" cy="20.4" r="1.4"/><circle cx="16" cy="22.2" r="1.4"/><circle cx="11.6" cy="20.4" r="1.4"/><circle cx="9.8" cy="16" r="1.4"/><circle cx="11.6" cy="11.6" r="1.4"/><circle cx="16" cy="9.8" r="1.4"/><circle cx="20.4" cy="11.6" r="1.4"/><circle cx="16" cy="16" r="3.3"/></g><circle cx="16" cy="16" r="1.2" fill="#ffe7b8"/></svg>';
+var w=document.createElement("div");w.className="ralink";w.innerHTML='<a class="btn wh" href="#training-4" style="width:auto">'+WH+'Create a risk assessment automatically</a><span>Pick your fleet operations and get a scored risk matrix with suggested corrective actions.</span>';
+if(p)p.insertAdjacentElement("afterend",w);else ra.insertBefore(w,ra.firstChild)}
+if(location.hash==="#training-4")window.dispatchEvent(new Event("hashchange"));
 })();
 },0)</script>
 </body>
