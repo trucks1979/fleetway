@@ -1872,7 +1872,7 @@ body.whymode :is(.top,header.main,#whyview,footer) .wrap{max-width:none!importan
 <section id="licence"><div class="wrap"></div></section>
 <section id="induction"><div class="wrap"></div></section>
 <section id="pdp"><div class="wrap"></div></section>
-<section id="dcd"><div class="wrap"></div></section><section id="checklist"><div class="wrap"></div></section><section id="licencecheck"><div class="wrap"></div></section><section id="inductionform"><div class="wrap"></div></section>
+<section id="dcd"><div class="wrap"></div></section><section id="checklist"><div class="wrap"></div></section><section id="licencecheck"><div class="wrap"></div></section><section id="inductionform"><div class="wrap"></div></section><section id="pdpform"><div class="wrap"></div></section>
 </div>
 
 <div id="newsview"><div class="wrap" style="max-width:820px;padding-top:36px;padding-bottom:56px">
@@ -2964,14 +2964,14 @@ else if(a==="demo"){c.sample.forEach(function(s){mk(norm(s[0]),off(s[1]),s[2],s[
 else if(a==="only"){only=e.target.checked;PGg=0;render()}};
 render()});
 })();
-(function(){var was=false,IDS=["eyes","health","licence","induction","pdp","dcd","checklist","licencecheck","inductionform"];
+(function(){var was=false,IDS=["eyes","health","licence","induction","pdp","dcd","checklist","licencecheck","inductionform","pdpform"];
 function dr(){var h=location.hash.slice(1),k=null;
 if(h.indexOf("drivers-")===0)k=h.slice(8);
 if(k==="health"){location.replace("#drivers-eyes");return}
 if(IDS.indexOf(k)<0)k=null;
 document.body.classList.toggle("drivermode",!!k);var hm=h==="drivers";document.body.classList.toggle("drvhomemode",hm);
 IDS.forEach(function(s){document.getElementById(s).classList.toggle("on",s===k||(k==="eyes"&&s==="health"))});
-document.querySelectorAll("#driverview .fmenu a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-f")===k||(k==="checklist"&&a.getAttribute("data-f")==="eyes")||(k==="licencecheck"&&a.getAttribute("data-f")==="licence")||(k==="inductionform"&&a.getAttribute("data-f")==="induction"))});
+document.querySelectorAll("#driverview .fmenu a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-f")===k||(k==="checklist"&&a.getAttribute("data-f")==="eyes")||(k==="licencecheck"&&a.getAttribute("data-f")==="licence")||(k==="inductionform"&&a.getAttribute("data-f")==="induction")||(k==="pdpform"&&a.getAttribute("data-f")==="pdp"))});
 document.getElementById("ndr").classList.toggle("on",!!k||hm);
 if((k||hm)&&!was)window.scrollTo(0,0);
 if(!k&&!hm&&was){var t=h&&document.getElementById(h);if(t)t.scrollIntoView();else window.scrollTo(0,0)}
@@ -5752,6 +5752,19 @@ body.membermode #mcontent .mtiles .mtile.mtg small{display:inline;font-size:14px
 .dm .inmi input{box-sizing:border-box;width:100%;height:46px;margin:0;text-align:center;text-transform:uppercase}
 @media (max-width:560px){.dm .inm{grid-template-columns:1fr 1fr}.dm .inmt{grid-column:1 / -1}}
 .dm .inmi label{white-space:nowrap}
+
+#pdp .wrap>div.card:not(.dmlist){display:none!important}
+#pdp .wrap>div.card.dmlist{display:block!important;position:relative;min-width:0;max-width:100%}
+#pdp .wrap>div.dmgdpr{display:block!important}
+#pdp .wrap>.xnote{display:none!important}
+#pdpform .wrap>div.card.dm{position:relative;min-width:0;max-width:100%}
+#pdpform .dmback{display:inline-block;margin:6px 0 10px;font-weight:700;color:var(--brand);text-decoration:none}
+.dm .pda{padding:12px 0;border-bottom:1px solid var(--line)}
+.dm .pda .inmt{margin-bottom:8px}
+.dm .pda textarea{margin-top:4px}
+.dm .pdo{padding:12px 0;border-bottom:1px solid var(--line)}
+.dm .pdoh{display:block;margin-bottom:8px;font-size:14.5px;color:var(--ink)}
+.dm .pdo .ck2{margin-top:10px}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -7091,6 +7104,170 @@ mdi:MD.map(function(m,j){return inc&&j>5?"":ini}),mai:MD.map(function(m,j){retur
 veh:["18t rigid LK61 XYZ","44t artic LK62 HJK","26t rigid LK60 ABC"][i%3],road:rt?"retrain":"pass",coup:rt||i%3===1?(rt?"retrain":"pass"):"na",cm:rt?"Reversing and coupling need more practice. Retrain and reassess.":i%2?"Confident and safe throughout.":"",dsg:sg(i+20),dd:dt(n[3]),
 ca:CAS[i],cao:"Karen Doyle",cad:fut([7,14,14,10,5,10][i]),
 vo:vo,an:vo?["Helen Marsh","Paul Fenton"][i%2]:"",mn:vo?"Karen Doyle":"",rvn:"",rvd:vo?dt(n[3]-2):"",asg:vo?sg(i+40):"",msg:vo?sg(i+60):""}});
+wr(L)}}}catch(e){}
+refresh();list();
+})();
+},0)</script>
+<script>setTimeout(function(){(function(){
+var $=function(i){return document.getElementById(i)};
+/* UK HGV Driver Personal Development Plan (PDP) Record: Driver Progress page */
+var LC=["C1","C1+E","C","C+E"];
+var AR=[["Drivers’ hours and tachograph compliance","Infringement rate, manual entries, WTD adherence"],["Vehicle walkaround and defect reporting","Quality of daily checks, timely reporting, cab care"],["Safe and fuel-efficient driving (telematics)","MPG, idling, harsh braking and acceleration, speed compliance"],["Load security and health and safety","Strapping and restraint standards, PPE use, yard and site rules"],["Customer service and paperwork accuracy","POD completion, delivery timeliness, professionalism"]];
+var RT=[["exceeds","Exceeds"],["meets","Meets"],["develop","Develop"]];
+var RL={exceeds:"Exceeds",meets:"Meets",develop:"Develop"};
+var NO=4;
+var KEY="fm_pdpf";
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fd(s){if(!/^\d{4}-\d\d-\d\d$/.test(s||""))return s||"";var p=s.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function today(){return iso(new Date())}
+function rd(){try{var a=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function wr(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
+function arch(){try{var a=JSON.parse(localStorage.getItem(KEY+"_archive")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+var sec=$("pdp"),wrap=sec&&sec.querySelector(".wrap"),cs=$("pdpform"),cw0=cs&&cs.querySelector(".wrap");if(!wrap||!cw0)return;
+var XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',OI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var LOGO='<div class="dmlogo"><svg viewBox="0 0 34 34" width="44" height="44" aria-hidden="true"><rect width="34" height="34" rx="9" fill="currentColor"/><path d="M9 17.5l5.5 5.5L25 11.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Fleetpride</b><small>EXCELLENCE SCHEME</small></div></div>';
+var WH='<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1500"/><circle cx="16" cy="16" r="12.6" fill="none" stroke="#5b4a1f" stroke-width="1"/><circle cx="16" cy="16" r="10" fill="#ffe7b8"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#1b1500" stroke-width="1"/><g fill="#1b1500"><circle cx="22.2" cy="16" r="1.4"/><circle cx="20.4" cy="20.4" r="1.4"/><circle cx="16" cy="22.2" r="1.4"/><circle cx="11.6" cy="20.4" r="1.4"/><circle cx="9.8" cy="16" r="1.4"/><circle cx="11.6" cy="11.6" r="1.4"/><circle cx="16" cy="9.8" r="1.4"/><circle cx="20.4" cy="11.6" r="1.4"/><circle cx="16" cy="16" r="3.3"/></g><circle cx="16" cy="16" r="1.2" fill="#ffe7b8"/></svg>';
+function rad(name,lab,opts,id){return'<span class="tcq" id="'+id+'">'+lab+'</span><div class="tcrad" role="radiogroup" aria-labelledby="'+id+'">'+opts.map(function(o){return'<label><input type="radio" name="'+name+'" value="'+esc(o[0])+'"> '+esc(o[1])+'</label>'}).join("")+'</div>'}
+function pad(id,lab){return'<span class="tcq" id="'+id+'-l">'+lab+'</span><div class="tcsg"><canvas id="'+id+'" role="img" aria-labelledby="'+id+'-l"></canvas><span class="ph" id="'+id+'-ph">Sign here with your finger or mouse</span></div><div class="tcp"><button type="button" class="tcl2" data-clr="'+id+'">Clear signature</button></div>'}
+function inp(id,l,x){return'<div><label for="'+id+'">'+l+'</label><input id="'+id+'" '+(x||"")+'></div>'}
+function ar(i){var a=AR[i];return'<div class="pda" data-q="a'+i+'"><div class="inmt"><b>'+(i+1)+'. '+esc(a[0])+'</b><small>'+esc(a[1])+'</small></div>'+rad("pd-r"+i,"Rating",RT,"pd-rl"+i)+'<label for="pd-o'+i+'">Key observations / evidence</label><textarea id="pd-o'+i+'" rows="2" maxlength="300"></textarea></div>'}
+function ob(i){return'<div class="pdo" data-q="o'+i+'"><b class="pdoh">Objective '+(i+1)+(i?"":" (required)")+'</b><div class="fg">'+inp("pd-ob"+i,"Development objective / need",'maxlength="120"')+inp("pd-ac"+i,"Planned action / course (e.g. JAUPT CPC)",'maxlength="120"')+inp("pd-su"+i,"Support / resources",'maxlength="120"')+inp("pd-tg"+i,"Target date",'type="date"')+'</div><label class="ck2"><input type="checkbox" id="pd-cm'+i+'"> <span>Completed</span></label></div>'}
+var card=document.createElement("div");card.className="card dm";card.id="pdcard";
+card.innerHTML=LOGO+'<div class="dmt">UK HGV Driver Personal Development Plan (PDP) Record</div><p class="dms">Driver performance review, CPC training tracker and career development</p>'
++'<p class="dmn"><b>Important note:</b> this plan records a driver’s performance, training needs and career goals. It contains personal data, so only authorised managers can view it once saved.</p>'
++'<form class="tcf" novalidate>'
++'<fieldset><legend>Review details</legend><div class="fg">'+inp("pd-op","Company / operator name",'maxlength="60" autocomplete="organization"')+inp("pd-dp","Depot / operating centre",'maxlength="60"')+inp("pd-rd","Review date",'type="date"')+inp("pd-nx","Next review due",'type="date"')+'</div></fieldset>'
++'<fieldset><legend>Section 1: Driver and reviewer details</legend><div class="fg">'+inp("pd-nm","Driver full name",'maxlength="80" autocomplete="name"')+inp("pd-jt","Job title / role",'maxlength="60"')+inp("pd-cx","Driver CPC expiry date",'type="date"')+inp("pd-ch","CPC periodic hours completed (out of 35)",'type="number" min="0" max="35" step="1" inputmode="numeric"')+inp("pd-lm","Line manager / assessor",'maxlength="60"')+'</div>'
++'<span class="tcq" id="pd-lcl">Licence categories held</span><div class="tcrad" role="group" aria-labelledby="pd-lcl">'+LC.map(function(c,i){return'<label><input type="checkbox" name="pd-lc" value="'+esc(c)+'"> '+esc(c)+'</label>'}).join("")+'</div>'
++rad("pd-adr","ADR certificate held",[["yes","Yes"],["no","No"]],"pd-adrl")+'</fieldset>'
++'<fieldset><legend>Section 2: Current performance and compliance summary</legend><p class="tcsub">Reviewed jointly using telematics, tachograph and compliance data from the review period.</p><div class="tcp"><span><b id="pd-ac">0</b> of '+AR.length+' areas rated</span></div>'+AR.map(function(a,i){return ar(i)}).join("")+'</fieldset>'
++'<fieldset><legend>Section 3: Driver career goals and training interests</legend><label for="pd-st">Driver’s strengths and recent achievements</label><textarea id="pd-st" rows="3" maxlength="600"></textarea><label for="pd-sp" style="margin-top:12px">Areas where the driver would like support or further training</label><textarea id="pd-sp" rows="3" maxlength="600"></textarea><label for="pd-as" style="margin-top:12px">Longer-term career aspirations (e.g. Class 1 C+E upgrade, ADR, Moffett/HIAB, driver assessor/mentor)</label><textarea id="pd-as" rows="3" maxlength="600"></textarea></fieldset>'
++'<fieldset><legend>Section 4: Agreed development objectives and action plan</legend><p class="tcsub">Set SMART targets for the next 6 to 12 months, including mandatory Driver CPC modules.</p>'+[0,1,2,3].map(function(i){return ob(i)}).join("")+'</fieldset>'
++'<fieldset><legend>Section 5: Formal review sign-off</legend><p class="tcsub">We confirm that this Personal Development Plan has been discussed and agreed upon jointly, and both parties understand the actions and timescales required.</p><label for="pd-dc">Driver comments (optional)</label><textarea id="pd-dc" rows="3" maxlength="500"></textarea><label class="ck2 dmu" style="margin-top:12px"><input type="checkbox" id="pd-agree"> <span>The driver confirms the statement above.</span></label>'+pad("pd-ds","Driver signature")+'<div class="fg"><div><label for="pd-dd">Date signed</label><input id="pd-dd" type="date"></div></div><p class="tcsub">The line manager or assessor reviews this plan after it is saved, then signs it off from the list. There is no manager signature on this form.</p></fieldset>'
++'<div class="err" role="alert"></div><p class="tcok" role="status" aria-live="polite"></p><button class="btn" type="submit" style="width:auto;padding:11px 22px">Save development plan</button></form>';
+cw0.innerHTML='<a class="dmback" href="#drivers-pdp">&larr; Driver Progress</a><h2>Personal development plan</h2><p class="lead">Complete the plan with the driver. When you save it, it is added to the list on the Driver Progress page, where the line manager reviews and signs it off.</p>';
+cw0.appendChild(card);
+var lc=document.createElement("div");lc.className="card dm dmlist";lc.id="pdlistcard";
+lc.innerHTML='<h3>Driver personal development plans</h3><p class="dmgo"><a class="btn wh" href="#drivers-pdpform" style="width:auto">'+WH+'Start a new development plan</a> <button type="button" class="tcl2" id="pd-dl">Download list (CSV)</button> <span class="dmsay" id="pd-say" role="status" aria-live="polite"></span></p><div id="pd-log"></div><div id="pd-pg" class="dmpg"></div><p class="dmarn" id="pd-arn"></p>';
+var gd=document.createElement("div");gd.className="dmgdpr";gd.setAttribute("role","note");gd.innerHTML="<b>Restricted records.</b> Completed development plans contain personal data, including driver names, licence categories, CPC and ADR details, performance ratings, career goals, comments and signatures, which are protected under UK GDPR. Plans listed below may have a restricted view and may need managerial or administrative permission to open.";
+var h2=wrap.querySelector("h2"),ld=wrap.querySelector("p.lead");if(h2)h2.textContent="Driver Progress";if(ld)ld.textContent="Personal development plans in one place. Start a development plan and every completed one is listed below.";
+var nt=wrap.querySelector(".xnote");if(nt)nt.style.display="none";
+var nav=wrap.querySelector("nav.fmenu-in");
+if(nav&&nav.nextSibling){wrap.insertBefore(gd,nav.nextSibling);wrap.insertBefore(lc,gd.nextSibling)}else if(ld){ld.insertAdjacentElement("afterend",gd);wrap.insertBefore(lc,gd.nextSibling)}else{wrap.appendChild(gd);wrap.appendChild(lc)}
+var form=card.querySelector("form"),er=form.querySelector(".err"),okm=form.querySelector(".tcok");
+$("pd-rd").value=today();$("pd-dd").value=today();
+var P={};
+function mk(id){var cv=$(id),cx=cv.getContext("2d"),SG=[],cur=null,cw=0,ch=0;
+function fit(){var r=cv.getBoundingClientRect();if(!r.width)return false;var dp=window.devicePixelRatio||1,w=Math.round(r.width),h=Math.round(r.height);if(w!==cw||h!==ch){cw=w;ch=h;cv.width=w*dp;cv.height=h*dp;cx.setTransform(dp,0,0,dp,0,0)}return true}
+function stroke(c2,w,h){c2.lineWidth=c2.canvas===cv?2.4:3.2;c2.lineCap=c2.lineJoin="round";c2.strokeStyle="#0b2f2a";SG.forEach(function(s){c2.beginPath();s.forEach(function(p,i){var x=p[0]*w,y=p[1]*h;if(i)c2.lineTo(x,y);else c2.moveTo(x,y)});if(s.length===1)c2.lineTo(s[0][0]*w+.1,s[0][1]*h);c2.stroke()})}
+function repaint(){if(fit()){cx.clearRect(0,0,cw,ch);stroke(cx,cw,ch)}$(id+"-ph").style.display=SG.length?"none":""}
+function pos(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
+cv.addEventListener("pointerdown",function(e){if(e.button>0||!fit())return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}cur=[pos(e)];SG.push(cur);repaint()});
+cv.addEventListener("pointermove",function(e){if(!cur)return;cur.push(pos(e));repaint()});
+cv.addEventListener("pointerup",function(){cur=null});cv.addEventListener("pointercancel",function(){cur=null});
+window.addEventListener("resize",function(){if(cv.offsetWidth)repaint()});
+return{n:function(){return SG.length},clear:function(){SG=[];repaint()},png:function(){if(!SG.length)return"";var c=document.createElement("canvas");c.width=600;c.height=150;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,600,150);stroke(x,600,150);return c.toDataURL("image/png")}}}
+P["pd-ds"]=mk("pd-ds");
+form.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-clr]");if(b&&P[b.getAttribute("data-clr")])P[b.getAttribute("data-clr")].clear()});
+function val(n,root){var r=(root||form).querySelector('input[name="'+n+'"]:checked');return r?r.value:""}
+function refresh(){var c=0,i;for(i=0;i<AR.length;i++)if(val("pd-r"+i))c++;$("pd-ac").textContent=c}
+form.addEventListener("input",refresh);form.addEventListener("change",refresh);
+function build(){var i,o=[];for(i=0;i<NO;i++)o.push({o:$("pd-ob"+i).value.trim(),a:$("pd-ac"+i).value.trim(),s:$("pd-su"+i).value.trim(),t:$("pd-tg"+i).value,c:$("pd-cm"+i).checked});
+return{op:$("pd-op").value.trim(),dp:$("pd-dp").value.trim(),d:$("pd-rd").value,nx:$("pd-nx").value,nm:$("pd-nm").value.trim(),jt:$("pd-jt").value.trim(),cx:$("pd-cx").value,ch:$("pd-ch").value.trim(),lm:$("pd-lm").value.trim(),
+lic:[].slice.call(form.querySelectorAll('input[name="pd-lc"]:checked')).map(function(e){return e.value}),adr:val("pd-adr"),
+rt:AR.map(function(a,j){return val("pd-r"+j)}),ro:AR.map(function(a,j){return $("pd-o"+j).value.trim()}),
+st:$("pd-st").value.trim(),sp:$("pd-sp").value.trim(),as:$("pd-as").value.trim(),ob:o,dc:$("pd-dc").value.trim(),dsg:P["pd-ds"].png(),dd:$("pd-dd").value,vo:"",mn:"",rvn:"",rvd:"",msg:""}}
+function nobj(x){return(x.ob||[]).filter(function(o){return o.o}).length}
+function ndone(x){return(x.ob||[]).filter(function(o){return o.o&&o.c}).length}
+function ndev(x){return(x.rt||[]).filter(function(r){return r==="develop"}).length}
+function status(x){if(x.vo==="revise")return{k:"bad",t:"Needs revising"};if(x.vo==="agreed")return{k:"ok",t:"Signed off"};return{k:"warn",t:"Awaiting manager sign-off"}}
+function fail(msg,el){er.textContent=msg;okm.textContent="";if(el&&el.scrollIntoView){el.scrollIntoView({block:"center",behavior:"smooth"});if(el.focus)try{el.focus({preventScroll:true})}catch(x){}}return false}
+form.addEventListener("submit",function(e){e.preventDefault();er.textContent="";okm.textContent="";var x=build(),i;
+if(!x.d)return fail("Enter the review date",$("pd-rd"));
+if(!x.nm)return fail("Enter the driver’s full name",$("pd-nm"));
+if(!x.lm)return fail("Enter the line manager or assessor",$("pd-lm"));
+if(x.nx&&x.nx<=x.d)return fail("The next review must be after the review date",$("pd-nx"));
+if(x.ch!==""&&(isNaN(Number(x.ch))||Number(x.ch)<0||Number(x.ch)>35))return fail("CPC hours must be between 0 and 35",$("pd-ch"));
+for(i=0;i<AR.length;i++)if(!x.rt[i])return fail("Rate assessment area "+(i+1)+": "+AR[i][0],form.querySelector('input[name="pd-r'+i+'"]'));
+if(!x.ob[0].o)return fail("Enter at least one development objective",$("pd-ob0"));
+if(!$("pd-agree").checked)return fail("Tick the box to confirm the driver statement",$("pd-agree"));
+if(!x.dsg)return fail("The driver must sign in the box",$("pd-ds"));
+if(!x.dd)return fail("Enter the date signed",$("pd-dd"));
+x.id="pd"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);x.ts=Date.now();
+var L=rd();L.unshift(x);if(!wr(L))return fail("This browser could not save the plan. Clear some stored data and try again");
+okm.innerHTML="Saved. It now appears in the list on the <a href=\"#drivers-pdp\">Driver Progress</a> page.";reset();list()});
+function reset(){form.reset();$("pd-rd").value=today();$("pd-dd").value=today();P["pd-ds"].clear();refresh()}
+function fld(l,v){return v?'<div><dt>'+esc(l)+'</dt><dd>'+esc(v)+'</dd></div>':""}
+function img(src,l){return/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(src||"")?'<figure class="dmv-sg"><img alt="'+esc(l)+'" src="'+src+'"><figcaption>'+esc(l)+'</figcaption></figure>':'<figure class="dmv-sg none"><span>Not signed</span><figcaption>'+esc(l)+'</figcaption></figure>'}
+function detail(x){var st=status(x),nd=ndev(x),no=nobj(x),dn=ndone(x);
+return'<div class="dmv"><header class="dmv-h">'+LOGO+'<div class="dmv-hm"><div class="dmv-nm">'+esc(x.nm)+'</div><div class="dmv-sub">Review '+esc(fd(x.d))+(x.jt?" · "+esc(x.jt):"")+'</div></div><span class="dmchip '+st.k+'">'+esc(st.t)+'</span></header>'
++'<div class="dmv-k"><div class="dmv-kc '+(nd?"bad":"ok")+'"><small>Areas to develop</small><b>'+nd+' of '+AR.length+'</b></div><div class="dmv-kc '+(no&&dn===no?"ok":"")+'"><small>Objectives completed</small><b>'+dn+' of '+no+'</b></div><div class="dmv-kc"><small>CPC periodic hours</small><b>'+(x.ch!==""&&x.ch!=null?esc(x.ch)+' / 35':"-")+'</b></div></div>'
++'<div class="dmv-s"><h4>Driver and reviewer details</h4><dl class="dmv-g">'+fld("Company / operator",x.op)+fld("Depot / operating centre",x.dp)+fld("Job title / role",x.jt)+fld("Licence categories",(x.lic||[]).join(", "))+fld("ADR certificate held",x.adr==="yes"?"Yes":x.adr==="no"?"No":"")+fld("Driver CPC expiry",fd(x.cx))+fld("Line manager / assessor",x.lm)+fld("Next review due",fd(x.nx))+'</dl></div>'
++'<div class="dmv-s"><h4>Performance and compliance summary<span class="dmv-n'+(nd?" bad":"")+'">'+nd+' to develop</span></h4><ul class="dmv-q">'+AR.map(function(a,i){var r=(x.rt||[])[i],dv=r==="develop";return'<li class="'+(dv?"y":"")+'"><span class="dmv-m '+(dv?"d":"o")+'" aria-hidden="true">'+(dv?XI:OI)+'</span><span class="dmv-t">'+esc(a[0])+((x.ro||[])[i]?'<small class="lcdt">'+esc(x.ro[i])+'</small>':"")+'</span><b class="dmv-a">'+esc(RL[r]||"Not rated")+'</b></li>'}).join("")+'</ul></div>'
++((x.st||x.sp||x.as)?'<div class="dmv-s"><h4>Career goals and training interests</h4>'+(x.st?'<p class="dmv-p"><b>Strengths and achievements.</b> '+esc(x.st)+'</p>':"")+(x.sp?'<p class="dmv-p"><b>Support or further training wanted.</b> '+esc(x.sp)+'</p>':"")+(x.as?'<p class="dmv-p"><b>Career aspirations.</b> '+esc(x.as)+'</p>':"")+'</div>':"")
++'<div class="dmv-s"><h4>Development objectives and action plan<span class="dmv-n'+(no&&dn===no?"":" bad")+'">'+dn+' of '+no+' completed</span></h4><ul class="dmv-q">'+(x.ob||[]).filter(function(o){return o.o}).map(function(o,i){return'<li class="'+(o.c?"":"y")+'"><span class="dmv-m '+(o.c?"o":"d")+'" aria-hidden="true">'+(o.c?OI:XI)+'</span><span class="dmv-t">'+esc(o.o)+'<small class="lcdt">'+[o.a?"Action: "+esc(o.a):"",o.s?"Support: "+esc(o.s):"",o.t?"Target: "+esc(fd(o.t)):""].filter(Boolean).join(" · ")+'</small></span><b class="dmv-a">'+(o.c?"Completed":"Open")+'</b></li>'}).join("")+'</ul></div>'
++'<div class="dmv-s"><h4>Driver sign-off<span class="dmv-n">Agreed</span></h4><p class="dmv-p">The driver confirmed this plan on '+esc(fd(x.dd))+'.</p>'+(x.dc?'<p class="dmv-p"><b>Driver comments.</b> '+esc(x.dc)+'</p>':"")+img(x.dsg,"Driver signature")+'</div>'
++'<div class="dmv-s"><h4>Manager / assessor sign-off<span class="dmv-n'+(x.vo?"":" bad")+'">'+(x.vo?"Signed off":"Awaiting sign-off")+'</span></h4>'
++(x.vo?'<p class="dmv-r '+(x.vo==="agreed"?"ok":"bad")+'">'+esc(x.vo==="agreed"?"Agreed: the plan has been discussed and agreed jointly, and both parties understand the actions and timescales":"Needs revising: the plan must be reworked and reviewed again")+'</p><dl class="dmv-g">'+fld("Manager / assessor",x.mn)+fld("Signed off on",fd(x.rvd))+'</dl>'+(x.rvn?'<p class="dmv-p">'+esc(x.rvn)+'</p>':"")+img(x.msg,"Manager / assessor signature")
+:'<p class="dmv-p">This plan has not been signed off yet. The manager or assessor signature is added once the review is complete.</p>')+'</div></div>'}
+function rvform(x){return'<div class="dmrv" data-id="'+esc(x.id)+'"><h4>Manager / assessor sign-off</h4><p class="tcsub">Check the ratings, goals and objectives, choose an outcome and sign. The signature is only added once the review is complete.</p>'
++rad("pd-rv-o","Outcome",[["agreed","Agreed: discussed and agreed jointly"],["revise","Needs revising: rework and review again"]],"pd-rv-ol")
++'<div class="fg" style="margin-top:12px">'+inp("pd-rv-mn","Manager / assessor name",'maxlength="60"')+'</div>'
++'<label for="pd-rv-nt" style="margin-top:12px">Review notes (optional)</label><textarea id="pd-rv-nt" rows="3" maxlength="500"></textarea>'+pad("pd-rv-ms","Manager / assessor signature")+'<div class="err" role="alert" id="pd-rv-er"></div><button type="button" class="btn" data-a="rv" style="width:auto;padding:11px 22px">Sign off</button></div>'}
+var PS=6,PGN=0,dl=null;if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)dl=d}).catch(function(){});
+function say(m){var e=$("pd-say");e.textContent=m;if(m)setTimeout(function(){if(e.textContent===m)e.textContent=""},4000)}
+function list(){var L=rd(),el=$("pd-log"),n=L.length,pages=Math.max(1,Math.ceil(n/PS));if(PGN>pages-1)PGN=pages-1;
+var A=arch().length;$("pd-arn").innerHTML=A?A+" plan"+(A>1?"s":"")+" archived. <button type=\"button\" class=\"tcl2\" data-a=\"ra\">Restore all</button>":"";
+if(!n){el.innerHTML='<p class="dmempty">No development plans saved yet. Completed plans appear here.</p>';$("pd-pg").innerHTML="";return}
+el.innerHTML='<div class="dmtw"><table class="dmtb"><thead><tr><th>Review date</th><th>Driver</th><th>Next review</th><th>Objectives</th><th>Status</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
++L.slice(PGN*PS,PGN*PS+PS).map(function(x){var st=status(x);return'<tr data-id="'+esc(x.id)+'"><td>'+esc(fd(x.d))+'</td><td>'+esc(x.nm)+'</td><td>'+esc(fd(x.nx)||"-")+'</td><td>'+ndone(x)+' of '+nobj(x)+' done</td><td><span class="dmchip '+st.k+'">'+esc(st.t)+'</span></td><td class="dma"><button type="button" class="tcl2" data-a="v">View</button> <button type="button" class="tcl2" data-a="p">Print</button> <button type="button" class="tcl2" data-a="r">Archive</button> <button type="button" class="tcl2" data-a="x">Delete</button></td></tr><tr class="dmd" hidden><td colspan="6"></td></tr>'}).join("")+'</tbody></table></div>';
+$("pd-pg").innerHTML=n>PS?'<button type="button" class="tcl2" data-p="-1"'+(PGN<=0?" disabled":"")+'>&larr; Previous page</button><span class="dmpn">Page '+(PGN+1)+' of '+pages+' ('+n+' plans)</span><button type="button" class="tcl2" data-p="1"'+(PGN>=pages-1?" disabled":"")+'>Next page &rarr;</button>':""}
+function cell(v){v=v==null?"":String(v);if(/^[=+@\-]/.test(v)&&isNaN(Number(v)))v="'"+v;return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function csv(L){var rows=[["Review date","Driver","Job title","Company","Depot","Line manager","Licence categories","ADR","CPC expiry","CPC hours"].concat(AR.map(function(a,i){return"Area "+(i+1)+" rating"})).concat(["Areas to develop","Objectives","Objectives completed","Next review due","Outcome","Signed off by","Signed off on","Status"])];
+L.forEach(function(x){rows.push([fd(x.d),x.nm,x.jt,x.op,x.dp,x.lm,(x.lic||[]).join(" "),x.adr,fd(x.cx),x.ch].concat(AR.map(function(a,i){return RL[(x.rt||[])[i]]||""})).concat([ndev(x),nobj(x),ndone(x),fd(x.nx),x.vo,x.mn,fd(x.rvd),status(x).t]))});
+return rows.map(function(r){return r.map(cell).join(",")}).join("\r\n")+"\r\n"}
+$("pd-dl").onclick=function(){var L=rd();if(!L.length){say("Nothing to download yet.");return}var fn="fleetpride-driver-development-plans-"+today()+".csv",data=csv(L);
+if(dl){dl.save({filename:fn,data:data}).then(function(){say("Downloaded "+L.length+" plan"+(L.length>1?"s":"")+".")}).catch(function(e){if(e&&e.code==="declined")return;say("Could not save the file.")});return}
+try{var u=URL.createObjectURL(new Blob([data],{type:"text/csv"})),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}catch(e){say("Could not save the file.")}};
+function find(id){return rd().filter(function(x){return x.id===id})[0]}
+function prn(x){var h=$("xprint");if(!h){h=document.createElement("div");h.id="xprint";document.body.appendChild(h)}
+var st=status(x);h.innerHTML='<h1>UK HGV Driver Personal Development Plan</h1><p class="xp-s">'+esc(x.nm)+' · '+esc(fd(x.d))+' · '+esc(st.t)+'</p><div class="dmp">'+detail(x)+'</div><p class="xp-f">Printed '+new Date().toLocaleDateString("en-GB")+'. Contains personal data: handle under UK GDPR.</p>';
+setTimeout(function(){try{window.print()}catch(e){}},50)}
+$("pd-pg").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-p]");if(!b||b.disabled)return;PGN+=Number(b.getAttribute("data-p"));list();var t=$("pdlistcard");if(t&&t.scrollIntoView)t.scrollIntoView({block:"start"})});
+$("pd-arn").addEventListener("click",function(e){if(!(e.target.closest&&e.target.closest('[data-a="ra"]')))return;wr(rd().concat(arch()).sort(function(a,b){return b.ts-a.ts}));try{localStorage.removeItem(KEY+"_archive")}catch(x){}list()});
+$("pd-log").addEventListener("click",function(e){var cb=e.target.closest&&e.target.closest("[data-clr]");if(cb&&P[cb.getAttribute("data-clr")]){P[cb.getAttribute("data-clr")].clear();return}
+var rb=e.target.closest&&e.target.closest('[data-a="rv"]');if(rb){var bx=rb.closest(".dmrv"),L=rd(),i,x;for(i=0;i<L.length;i++)if(L[i].id===bx.getAttribute("data-id"))x=L[i];if(!x)return;
+var e2=$("pd-rv-er"),vo=val("pd-rv-o",bx),mn=$("pd-rv-mn").value.trim();e2.textContent="";
+if(!vo){e2.textContent="Choose the outcome";return}
+if(!mn){e2.textContent="Enter the manager or assessor’s name";$("pd-rv-mn").focus();return}
+if(!P["pd-rv-ms"]||!P["pd-rv-ms"].n()){e2.textContent="The manager or assessor must sign in the box";return}
+x.vo=vo;x.mn=mn;x.rvn=$("pd-rv-nt").value.trim();x.rvd=today();x.msg=P["pd-rv-ms"].png();
+if(!wr(L)){e2.textContent="This browser could not save the sign-off";return}
+list();say("Development plan signed off for "+x.nm+".");return}
+var b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;var tr=b.closest("tr"),id=tr.getAttribute("data-id"),a=b.getAttribute("data-a"),x=find(id);if(!x)return;
+if(a==="v"){var d=tr.nextElementSibling,open=!d.hidden;d.hidden=open;b.textContent=open?"View":"Hide";if(!open){d.firstChild.innerHTML=detail(x)+(x.vo?"":rvform(x));if(!x.vo)P["pd-rv-ms"]=mk("pd-rv-ms")}}
+else if(a==="p")prn(x);
+else if(a==="r"){if(b.getAttribute("data-c")){try{localStorage.setItem(KEY+"_archive",JSON.stringify([x].concat(arch())))}catch(z){return}wr(rd().filter(function(q){return q.id!==id}));list()}else{b.setAttribute("data-c","1");b.textContent="Confirm archive";setTimeout(function(){if(b.isConnected){b.removeAttribute("data-c");b.textContent="Archive"}},4000)}}
+else if(a==="x"){if(b.getAttribute("data-c")){wr(rd().filter(function(z){return z.id!==id}));list()}else{b.setAttribute("data-c","1");b.textContent="Confirm delete";setTimeout(function(){if(b.isConnected){b.removeAttribute("data-c");b.textContent="Delete"}},4000)}}});
+/* sample plans, added once */
+try{if(!localStorage.getItem("fm_vseedpd")){localStorage.setItem("fm_vseedpd","1");if(!rd().length){
+function sg(seed){var c=document.createElement("canvas");c.width=600;c.height=150;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,600,150);x.strokeStyle="#0b2f2a";x.lineWidth=3.2;x.lineCap=x.lineJoin="round";x.beginPath();var px=40+seed*3,i;x.moveTo(px,95);for(i=0;i<7;i++){px+=50+(seed*7+i*11)%25;x.quadraticCurveTo(px-25,(i%2?35:120)+(seed*5)%20,px,85+((seed+i)*13)%30)}x.stroke();return c.toDataURL("image/png")}
+function dt(n){var d=new Date();d.setDate(d.getDate()-n);return iso(d)}
+function fut(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+var N=[["Dave Hargreaves","Class 1 driver",["C","C+E"],"yes",35,"m","signed"],["Priya Nair","Class 2 driver",["C1","C"],"no",28,"m","signed"],["Tom Whitaker","Class 1 driver",["C","C+E"],"yes",21,"d","wait"],["Lee Burrows","Multi-drop driver",["C1","C"],"no",14,"d","wait"],["Sarah Okafor","Class 1 driver",["C","C+E"],"yes",33,"e","signed"],["Mick Dunne","Class 2 driver",["C"],"no",9,"d","revise"],["Hannah Reeves","Night trunk driver",["C","C+E"],"no",35,"e","signed"],["Callum Fraser","Tipper driver",["C"],"no",18,"d","wait"]];
+var GO=[["Complete the Drivers’ hours and tachograph CPC module","JAUPT CPC course, 7 hours","Online course and depot time",30],["Reduce idling and harsh braking","Telematics coaching with the transport office","Monthly scorecard",60],["Gain ADR basic certificate","ADR basic course and exam","Company funded, paid time",120],["Improve load restraint checks","Load security refresher with the loading supervisor","Strapping kit and DVSA code",45]];
+var CA=["Keep getting the best fuel figures in the depot and rarely any defects.","Praised by customers for tidy deliveries. Zero infringements in the last six months.","Quick learner, always helps new starters find their way around the yard.","Reliable and punctual. Reported a worn tyre early and avoided a breakdown.","Ready to mentor new drivers and wants to become a driver assessor."];
+var AS=["More CPC hours towards 35. Would like a Moffett forklift course.","Wants help with reversing into tight sites and with the new telematics.","Would like ADR training and more time on tankers.","Needs support with paperwork accuracy and POD completion."];
+var CR=["Class 1 C+E upgrade and a later move to driver assessor or mentor.","Moffett / HIAB certificate to widen the work.","Move into transport planning within five years.","Stay on the road and train to become a driver assessor."];
+var L=N.map(function(n,i){var k=n[6],kind=n[5],rt=AR.map(function(a,j){var r=kind==="e"?(j%2?"exceeds":"meets"):kind==="m"?(j===(i%5)?"develop":"meets"):(j%3===0?"develop":j%3===1?"meets":"develop");return r}),dd=[6,12,19,28,36,45,54,63][i];
+var obs=GO.map(function(g,j){return{o:g[0],a:g[1],s:g[2],t:fut(g[3]+i*3),c:(k==="signed"&&j<2)||(kind==="e"&&j<3)}});
+if(kind==="m"||kind==="e")obs=obs.slice(0,3);
+var vo=k==="signed"?"agreed":k==="revise"?"revise":"";
+return{id:"pdseed"+i,ts:Date.now()-dd*864e5,op:"Northway Haulage Ltd",dp:["Leeds depot","Wakefield depot","Doncaster depot"][i%3],d:dt(dd),nx:fut(180-dd),nm:n[0],jt:n[1],lic:n[2],adr:n[3],cx:fut(120+i*45),ch:String(n[4]),lm:["Helen Marsh","Paul Fenton"][i%2],
+rt:rt,ro:rt.map(function(r,j){return r==="develop"?["Four manual entries this period","Two late defect reports","Idling above target","Straps not checked after the first drop","Two PODs returned incomplete"][j]:r==="exceeds"?["No infringements","Thorough daily checks","Best MPG on the depot","Excellent restraint standards","Customers praise professionalism"][j]:""}),
+st:CA[i%CA.length],sp:AS[i%AS.length],as:CR[i%CR.length],ob:obs,dc:i%2?"Happy with the plan.":"",dsg:sg(i+20),dd:dt(dd),
+vo:vo,mn:vo?"Karen Doyle":"",rvn:vo==="revise"?"Objectives are too vague. Add dates and rework with the driver, then review again in two weeks.":"",rvd:vo?dt(dd-2):"",msg:vo?sg(i+60):""}});
 wr(L)}}}catch(e){}
 refresh();list();
 })();
