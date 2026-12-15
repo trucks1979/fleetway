@@ -6234,6 +6234,12 @@ body.auditmode #auditview{display:block}
 .aqban.off{background:#5d6a73;border-color:#aab4bb;box-shadow:none;animation:none;cursor:default}.aqban.off:hover{filter:none;transform:none}.aqban.off small{color:#dfe5e9}.aqban.off em{background:#e4e9ec;color:#3b4850}
 .aqsaved{margin:6px 0 0;font-size:13px;color:var(--muted)}.aqresume{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0;padding:14px 16px;border-radius:12px;background:#fff7d6;border:2px solid #ffd23f;color:#3b2f00}.aqresume .btn{margin:0 0 0 auto}.aqresume[hidden]{display:none}
 #fleetview a[href="#fleet-testcard"],#fmgrview a[href="#fleet-testcard"],a[data-f="testcard"]{display:none!important}
+.apc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;margin:0 0 18px;padding:18px 20px;border-radius:14px;background:#fff;border:2px solid #1fa58f;box-shadow:0 4px 14px rgba(15,107,92,.12)}
+.apc h2{margin:0 0 2px;font-size:18px;color:var(--head)}.apc p{margin:0;font-size:14px;color:var(--muted)}
+.apc .apb{grid-column:1/-1;height:12px;border-radius:7px;background:var(--line);overflow:hidden}.apc .apb i{display:block;height:100%;background:linear-gradient(90deg,#17a58a,#3cc9a8)}
+.apc .apm{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink)}.apc .apm b{font-variant-numeric:tabular-nums}
+.apc .btn{white-space:nowrap}.apc .apo{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:800;background:#1e8449;color:#fff}.apc .apo.off{background:#5d6a73}
+@media(max-width:560px){.apc{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -9116,5 +9122,26 @@ function adm(){var l=document.getElementById("admlist");if(!l)return;var o=isOpe
  if(c.getAttribute("data-s")!==(o?"1":"0")){c.innerHTML=h;c.setAttribute("data-s",o?"1":"0");c.querySelector("button").addEventListener("click",function(){window.fmAqSet(!isOpen())})}}
 changed();window.addEventListener("hashchange",function(){setTimeout(function(){ban();adm()},60)});
 new MutationObserver(function(){ban();adm()}).observe(document.body,{childList:true,subtree:true})},0)</script>
+<script>setTimeout(function(){
+var W={c:100,o:75,m:40,x:0};
+function mem(){try{var m=JSON.parse(localStorage.getItem("fm_member")||"null");return m&&m.email?m:null}catch(e){return null}}
+function data(m){try{var j=JSON.parse(localStorage.getItem("fm_audit_v1_"+String(m.email).toLowerCase())||"null");return j&&j.a?j:null}catch(e){return null}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function build(m){var j=data(m),open=window.fmAqOpen?window.fmAqOpen():true,tot=j&&j.level==="plus"?164:140,done=0,n=0,sum=0;
+ if(j)Object.keys(j.a).forEach(function(k){var a=j.a[k]||{};if(a.ok&&a.t&&String(a.t).trim())done++;if(a.r){n++;sum+=W[a.r]}});
+ var pc=Math.round(done/tot*100),st=j?j.status:"draft",score=n?Math.round(sum/n)+"%":"Not yet scored";
+ var stT=st==="audited"?"Audit complete":st==="submitted"?"Submitted, waiting for the auditor":(done?"In progress (draft)":"Not started");
+ var saved=j&&j.savedAt?new Date(j.savedAt).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"}):"";
+ var btn=!open&&st==="draft"?'<span class="apo off">Assessment Not Yet Ready</span>':'<a class="btn" href="#audit-assessment">'+(st==="draft"?(done?"Continue assessment":"Start assessment"):"View assessment")+'</a>';
+ var sig=[done,tot,st,n,sum,saved,open].join("|");
+ var h='<div><h2>Audit assessment progress</h2><p>'+(open?'<span class="apo">Assessment Now Open</span> ':'<span class="apo off">Assessment Not Yet Ready</span> ')+esc(stT)+'</p></div>'+btn+
+ '<div class="apb" role="progressbar" aria-label="Audit assessment progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'"><i style="width:'+pc+'%"></i></div>'+
+ '<div class="apm"><span><b>'+done+'</b> of <b>'+tot+'</b> sub-clauses confirmed ('+pc+'%)</span><span>Auditor findings: <b>'+n+'</b></span><span>Score: <b>'+esc(score)+'</b></span>'+(saved?'<span>Last saved '+esc(saved)+'</span>':'')+'</div>';
+ return[sig,h]}
+function upd(){var c=document.getElementById("mcontent");if(!c||!c.querySelector(".mh"))return;var m=mem();if(!m)return;var b=build(m),ex=c.querySelector(".apc");
+ if(ex&&ex.getAttribute("data-sig")===b[0]&&ex.previousElementSibling===c.querySelector(".mh"))return;if(ex)ex.remove();
+ var d=document.createElement("div");d.className="apc";d.setAttribute("data-sig",b[0]);d.innerHTML=b[1];var mh=c.querySelector(".mh");mh.parentNode.insertBefore(d,mh.nextSibling)}
+upd();window.addEventListener("hashchange",function(){setTimeout(upd,80)});window.addEventListener("fmaq",upd);window.addEventListener("storage",upd);
+new MutationObserver(upd).observe(document.body,{childList:true,subtree:true})},0)</script>
 </body>
 </html>
