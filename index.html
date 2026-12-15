@@ -4333,6 +4333,8 @@ return{head:(x.i||"Insurance")+" · "+(x.c||""),badge:n<0?{t:"EXPIRED",k:"bad"}:
 pmi:{veh:1,title:"PMI Record",file:"pmi-record",build:function(x){var d=new Date(x.l+"T00:00:00");d.setDate(d.getDate()+(+x.w||6)*7);var nd=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2),n=dleft(nd);
 var r=[["Registration",x.r],["Vehicle",x.n||"Vehicle"],["Inspection interval","Every "+x.w+" weeks"],["Last inspection",fmt(x.l)],["Next inspection due",fmt(nd)+" ("+(n<0?Math.abs(n)+" days overdue":n===0?"today":n+" days left")+")"]];
 if(x.t)r.push(["Inspector or workshop",x.t]);if(x.h)r.push(["Inspections logged",String(x.h)]);
+(function(){var a=x.ca||[];if(!a.length){r.push(["Corrective actions","None recorded"]);return}var op=a.filter(function(c){return c.st!=="Done"}).length;r.push(["Corrective actions",a.length+" recorded, "+op+" still open"]);
+a.forEach(function(c,i){var od=c.st!=="Done"&&c.due<today();r.push(["Action "+(i+1),c.t+". Owner: "+(c.own||"not set")+". Due: "+fmt(c.due)+(od?" (overdue)":"")+". Status: "+c.st+"."])})})();
 return{head:x.n||"Vehicle",badge:n<0?{t:"OVERDUE",k:"bad"}:n<=7?{t:"DUE SOON",k:"warn"}:{t:"IN DATE",k:"ok"},rows:r}}},
 brake:{veh:1,title:"Brake Check",file:"brake-check",build:function(x){var v=x.v||{},ok=+v.s>=+v.ms&&+v.p>=+v.mp,r=[["Registration",x.r],["Date of test",fmt(x.d)],["Service brake efficiency",v.s+"% (minimum "+v.ms+"%)"],["Parking brake efficiency",v.p+"% (minimum "+v.mp+"%)"]];
 if(v.w)r.push(["Tester or workshop",v.w]);r.push(["Result",ok?"Pass":"Fail"]);if(x.n)r.push(["Notes",x.n]);return{head:"Brake test",badge:{t:ok?"PASS":"FAIL",k:ok?"ok":"bad"},rows:r}}},
