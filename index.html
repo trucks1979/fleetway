@@ -5766,6 +5766,24 @@ body.membermode #mcontent .mtiles .mtile.mtg small{display:inline;font-size:14px
 .dm .pdoh{display:block;margin-bottom:8px;font-size:14.5px;color:var(--ink)}
 .dm .pdo .ck2{margin-top:10px}
 .dcxp{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
+
+@media (max-width:900px){
+.dmtb,.dmtb tbody,.dmtb tr,.dmtb td{display:block;width:100%;box-sizing:border-box}
+.dmtb thead{display:none}
+.dmtb tr{padding:12px 0;border-bottom:1px solid var(--line)}
+.dmtb tr[hidden]{display:none}
+.dmtb td{border:0;padding:2px 0;font-size:14px}
+.dmtb td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.dm .dmtb td{border:0!important}
+.dmtb td:nth-child(2){font-weight:700;font-size:15.5px}
+.dmtb td:nth-child(2)::before{content:none}
+.dmtb td.dma{padding-top:8px}
+.dmtb td.dma::before{content:none}
+.dmtb tr.dmd{padding:0}
+.dmtb tr.dmd td{padding:0}
+.dmtb tr.dmd td::before{content:none}
+}
+#dcd .dcgd{display:block!important;margin:0 0 16px}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -6161,7 +6179,7 @@ saveB(blob,fn);xnote("Exported "+recs.length+" record"+(recs.length>1?"s":"")+".
 function note(t,c){var m=$("dcdm");if(m){m.textContent=t;m.className="dcmsg "+(c||"")}}
 
 function build(){
-wrap.innerHTML='<h2>Driver card downloads</h2><p class="lead">Upload raw driver card downloads, find them by driver, attach any Driver Infringement report and record the corrective actions taken.</p>'+
+wrap.innerHTML='<h2>Driver card downloads</h2><p class="lead">Upload raw driver card downloads, find them by driver, attach any Driver Infringement report and record the corrective actions taken.</p><div class="dmgdpr dcgd" role="note"><b>Restricted records.</b> Driver card downloads and infringement reports contain personal data, including driver names, tachograph activity, driving and rest times, infringements and corrective actions, which are protected under UK GDPR. Records listed below may have a restricted view and may need managerial or administrative permission to open, download or export.</div>'+
 '<div class="dcc"><h3>Upload a driver card download</h3><p>Choose the driver and add the raw file exactly as it came from the download device. The original file is stored unchanged. Saved in this browser only.</p>'+
 '<form id="dcdform" novalidate><div class="dcg"><label class="dcl">Driver<select id="dcdd" required></select></label><label class="dcl" id="dcdnw" hidden>New driver name<input id="dcdn" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Jane Smith"></label><label class="dcl">Period covered from (optional)<input id="dcdfr" type="date"></label><label class="dcl">Period covered to (optional)<input id="dcdto" type="date"></label></div>'+
 '<label class="dcl" style="margin-top:14px">Notes (optional)<input id="dcdnt" type="text" maxlength="200" placeholder="e.g. Routine 28 day download"></label>'+
@@ -7297,5 +7315,8 @@ wr(L)}}}catch(e){}
 refresh();list();
 })();
 },0)</script>
+<script>setTimeout(function(){(function(){function lab(t){var h=[].map.call(t.querySelectorAll("thead th"),function(x){return x.textContent.trim()});t.querySelectorAll("tbody tr").forEach(function(r){[].forEach.call(r.children,function(c,i){if(h[i]&&!c.hasAttribute("data-l")&&!c.classList.contains("dma")&&h[i])c.setAttribute("data-l",h[i])})})}
+function all(){document.querySelectorAll("table.dmtb").forEach(lab)}
+new MutationObserver(all).observe(document.body,{childList:true,subtree:true});all()})();},0)</script>
 </body>
 </html>
