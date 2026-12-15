@@ -5657,6 +5657,59 @@ body.membermode #mcontent .mtiles .mtile.mtg small{display:inline;font-size:14px
 .dm .dmsay{font-size:14px;font-weight:700;color:var(--tco)}
 .dmgdpr{margin:0 0 14px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);font-size:14.5px;line-height:1.45;color:var(--ink)}
 #eyes .wrap>div.dmgdpr{display:block!important}
+.dmv{display:grid;gap:14px;margin:8px 0 14px;padding:16px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg)}
+.dmv-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.dmv-h .dmlogo{margin:0}
+.dmv-hm{flex:1;min-width:160px}
+.dmv-nm{font-size:20px;font-weight:800;color:var(--head)}
+.dmv-sub{font-size:14px;color:var(--muted)}
+.dmv-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dmv-kc{padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface)}
+.dmv-kc small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.dmv-kc b{font-size:20px;color:var(--ink)}
+.dmv-kc.ok{border-color:var(--tco)}.dmv-kc.ok b{color:var(--tco)}
+.dmv-kc.bad{border-color:var(--tcd)}.dmv-kc.bad b{color:var(--tcd)}
+.dmv-s{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);min-width:0}
+.dmv-s h4{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:0 0 8px;font-size:16px;color:var(--head)}
+.dmv-n{padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:800;background:color-mix(in srgb,var(--tco) 16%,transparent);color:var(--tco)}
+.dmv-n.bad{background:color-mix(in srgb,var(--tcd) 16%,transparent);color:var(--tcd)}
+.dmv-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 16px;margin:0}
+.dmv-g dt{font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.dmv-g dd{margin:1px 0 0;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.dmv-q{list-style:none;margin:0;padding:0}
+.dmv-q li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.dmv-q li:first-child{border-top:0}
+.dmv-q li.y{background:color-mix(in srgb,var(--tcd) 8%,transparent)}
+.dmv-m{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:2.5px solid var(--c)}
+.dmv-m.d{--c:var(--tcd);background:var(--tcd);color:var(--tcf)}
+.dmv-m.o{--c:var(--tco);color:var(--tco)}
+.dmv-m svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dmv-a{font-size:13px;color:var(--tco)}
+.dmv-q li.y .dmv-a{color:var(--tcd)}
+.dmv-p{margin:0 0 8px;color:var(--ink)}
+.dmv-r{margin:0 0 10px;padding:10px 14px;border-radius:10px;font-weight:700}
+.dmv-r.ok{background:color-mix(in srgb,var(--tco) 14%,transparent);color:var(--tco)}
+.dmv-r.bad{background:color-mix(in srgb,var(--tcd) 14%,transparent);color:var(--tcd)}
+.dmv-sg{margin:12px 0 0}
+.dmv-sg img{display:block;width:260px;max-width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+.dmv-sg.none span{display:block;width:260px;max-width:100%;padding:28px 0;border:1.5px dashed var(--line);border-radius:10px;text-align:center;color:var(--muted)}
+.dmv-sg figcaption{margin-top:4px;font-size:12.5px;color:var(--muted)}
+@media (max-width:560px){.dmv{padding:10px}.dmv-k{grid-template-columns:1fr}}
+#xprint .dmv{border:0;padding:0;background:#fff;gap:10px}
+#xprint .dmv-h .dmchip{display:none}
+#xprint .dmv-h .dmlogo{display:flex;color:#157a68;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#xprint .dmv-h .dmlogo svg{width:56px;height:56px;display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#xprint .dmv-h .dmlogo b{color:#111;font-size:24px}
+#xprint .dmv-h .dmlogo small{color:#555}
+#xprint .dmv-m,#xprint .dmv-kc,#xprint .dmv-n,#xprint .dmv-r{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#xprint .dmv-k{grid-template-columns:repeat(3,1fr)}
+#xprint .dmv-kc,#xprint .dmv-s{border:1px solid #ccc;background:#fff;break-inside:avoid;color:#111}
+#xprint .dmv-q li{font-size:12px;padding:4px 0;grid-template-columns:auto 1fr auto}
+#xprint .dmv-m{width:18px;height:18px;border-width:2px}#xprint .dmv-m svg{width:10px;height:10px}
+#xprint .dmv-m.d{background:#c0392b;color:#fff;--c:#c0392b}#xprint .dmv-m.o{--c:#1e8449;color:#1e8449}
+#xprint .dmv-g dd,#xprint .dmv-nm,#xprint .dmv-p,#xprint .dmv-kc b,#xprint .dmv-s h4{color:#111}
+#xprint .dmv-sg img{width:200px}
+@media print{.wcbtn,.wctip,.wchat,[class^="wc"]{display:none!important}}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -6580,16 +6633,20 @@ function reset(){form.reset();$("dm-d").value=today();$("dm-dd").value=today();O
 function rows(x){var r=[["Company / operator",x.op],["Depot / operating centre",x.dp],["Date of check",fd(x.d)],["Driver",x.nm],["Date of birth",fd(x.dob)],["Licence number",x.ln],["Licence categories",(x.cat||[]).join(", ")],["Last DVLA D4 medical",fd(x.d4)],["Last optician eye test",fd(x.ot)],
 ["Glasses / contact lenses",{glasses:"Glasses",lenses:"Contact lenses",no:"No"}[x.gl]||""],["Code 01 endorsed",{yes:"Yes",no:"No",na:"N/A"}[x.c01]||""],["20 metres verified",x.dist?"Yes":"No"],["Plate read",x.pl],["Practical check result",(x.res||"").toUpperCase()],["Assessor",x.an]];
 return r.filter(function(z){return z[1]})}
-function qlist(t,arr,ans){return'<div class="tcv"><h4>'+t+'</h4><ul class="tcvl">'+arr.map(function(q,i){var a=ans[i];return'<li class="'+(a==="yes"?"d":"o")+'"><i aria-hidden="true">'+(a==="yes"?"✗":"✓")+'</i><span class="vh">'+(a==="yes"?"Yes: ":"No: ")+'</span>'+esc(q)+' <b>'+(a==="yes"?"YES":"No")+'</b></li>'}).join("")+'</ul></div>'}
-function detail(x){var st=status(x);
-return'<dl class="dmdl">'+rows(x).map(function(z){return'<dt>'+esc(z[0])+'</dt><dd>'+esc(z[1])+'</dd>'}).join("")+'</dl>'
-+(x.asg&&/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(x.asg)?'<div class="sg"><span>Assessor signature</span><img alt="Assessor signature" src="'+x.asg+'"></div>':"")
+function qlist(t,arr,ans){var y=ans.filter(function(v){return v==="yes"}).length;return'<div class="dmv-s"><h4>'+t+'<span class="dmv-n'+(y?' bad':'')+'">'+(y?y+' Yes':'All No')+'</span></h4><ul class="dmv-q">'+arr.map(function(q,i){var a=ans[i]==="yes";return'<li class="'+(a?"y":"")+'"><span class="dmv-m '+(a?"d":"o")+'" aria-hidden="true">'+(a?XI:OI)+'</span><span class="dmv-t">'+esc(q)+'</span><b class="dmv-a">'+(a?"Yes":"No")+'</b></li>'}).join("")+'</ul></div>'}
+function fld(l,v){return v?'<div><dt>'+esc(l)+'</dt><dd>'+esc(v)+'</dd></div>':""}
+function img(src,l){return/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(src||"")?'<figure class="dmv-sg"><img alt="'+esc(l)+'" src="'+src+'"><figcaption>'+esc(l)+'</figcaption></figure>':'<figure class="dmv-sg none"><span>Not signed</span><figcaption>'+esc(l)+'</figcaption></figure>'}
+function detail(x){var st=status(x),ys=(x.a||[]).concat(x.b||[]).filter(function(v){return v==="yes"}).length,pass=x.res==="pass";
+return'<div class="dmv">'
++'<header class="dmv-h">'+LOGO+'<div class="dmv-hm"><div class="dmv-nm">'+esc(x.nm)+'</div><div class="dmv-sub">Checked '+esc(fd(x.d))+(x.dp?" · "+esc(x.dp):"")+'</div></div><span class="dmchip '+st.k+'">'+esc(st.t)+'</span></header>'
++'<div class="dmv-k"><div class="dmv-kc '+(pass?"ok":"bad")+'"><small>Number plate check</small><b>'+(x.res?esc(x.res.toUpperCase()):"-")+'</b></div><div class="dmv-kc '+(ys?"bad":"ok")+'"><small>Yes answers</small><b>'+ys+'</b></div><div class="dmv-kc"><small>Next check due</small><b>'+(x.nx?esc(fd(x.nx)):"Not set")+'</b></div></div>'
++'<div class="dmv-s"><h4>Driver details</h4><dl class="dmv-g">'+fld("Company / operator",x.op)+fld("Depot / operating centre",x.dp)+fld("Date of birth",fd(x.dob))+fld("Licence number",x.ln)+fld("Licence categories",(x.cat||[]).join(", "))+fld("Last DVLA D4 medical",fd(x.d4))+fld("Last optician eye test",fd(x.ot))+'</dl></div>'
++'<div class="dmv-s"><h4>Practical eyesight check<span class="dmv-n '+(pass?"":"bad")+'">'+(x.res?esc(x.res.toUpperCase()):"")+'</span></h4><dl class="dmv-g">'+fld("Glasses / contact lenses",{glasses:"Glasses",lenses:"Contact lenses",no:"No"}[x.gl]||"")+fld("Code 01 endorsed",{yes:"Yes",no:"No",na:"N/A"}[x.c01]||"")+fld("20 metres verified",x.dist?"Yes":"No")+fld("Plate read",x.pl)+fld("Assessor",x.an)+'</dl>'+img(x.asg,"Assessor signature")+'</div>'
 +qlist("Group 2 vision standards",S3,x.a||[])+qlist("Medical fitness to drive",S4,x.b||[])
-+(x.det?'<div class="tcv"><h4>Details given</h4><p>'+esc(x.det)+'</p></div>':"")
-+'<div class="tcv"><h4>Driver legal declaration</h4><p>The driver confirmed all '+UD.length+' statements on '+esc(fd(x.dd))+'.</p></div>'
-+(/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(x.dsg||"")?'<div class="sg"><span>Driver signature</span><img alt="Driver signature" src="'+x.dsg+'"></div>':"")
-+'<div class="tcv"><h4>Manager review</h4><p>'+esc(x.mr==="cleared"?"Driver cleared to drive company HGV vehicles":x.mr==="referred"?"Driver referred to optician / GP / D4 medical examiner (suspended from driving duties until clearance provided)":"Not yet reviewed")+(x.mn?" · "+esc(x.mn):"")+(x.nx?" · Next check due "+esc(fd(x.nx)):"")+'</p></div>'
-+(/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(x.msg||"")?'<div class="sg"><span>Manager signature</span><img alt="Manager signature" src="'+x.msg+'"></div>':"")}
++(x.det?'<div class="dmv-s"><h4>Details given</h4><p class="dmv-p">'+esc(x.det)+'</p></div>':"")
++'<div class="dmv-s"><h4>Driver legal declaration<span class="dmv-n">'+UD.length+' of '+UD.length+' confirmed</span></h4><p class="dmv-p">Confirmed by the driver on '+esc(fd(x.dd))+'.</p>'+img(x.dsg,"Driver signature")+'</div>'
++'<div class="dmv-s"><h4>Manager review</h4>'+(x.mr?'<p class="dmv-r '+(x.mr==="cleared"?"ok":"bad")+'">'+esc(x.mr==="cleared"?"Driver cleared to drive company HGV vehicles":"Driver referred to optician / GP / D4 medical examiner (suspended from driving duties until clearance provided)")+'</p>':'<p class="dmv-p">Not yet reviewed.</p>')+'<dl class="dmv-g">'+fld("Manager",x.mn)+fld("Next check due",fd(x.nx))+'</dl>'+(x.mr?img(x.msg,"Manager signature"):"")+'</div>'
++'</div>'}
 var PS=6,PGN=0,dl=null;if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)dl=d}).catch(function(){});
 function arch(){try{var a=JSON.parse(localStorage.getItem(KEY+"_archive")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function say(m){var e=$("dm-say");e.textContent=m;if(m)setTimeout(function(){if(e.textContent===m)e.textContent=""},4000)}
@@ -6609,7 +6666,7 @@ if(dl){dl.save({filename:fn,data:data}).then(function(){say("Downloaded "+L.leng
 try{var u=URL.createObjectURL(new Blob([data],{type:"text/csv"})),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}catch(e){say("Could not save the file.")}};
 function find(id){return rd().filter(function(x){return x.id===id})[0]}
 function prn(x){var h=$("xprint");if(!h){h=document.createElement("div");h.id="xprint";document.body.appendChild(h)}
-var st=status(x);h.innerHTML='<div class="xp-h"><b>Fleetpride</b><span>EXCELLENCE SCHEME</span></div><h1>UK HGV Driver Eyesight &amp; Medical Declaration</h1><p class="xp-s">'+esc(x.nm)+' · '+esc(fd(x.d))+' · '+esc(st.t)+'</p><div class="dmp">'+detail(x)+'</div><p class="xp-f">Printed '+new Date().toLocaleDateString("en-GB")+'. Internal fleet compliance record; does not replace the DVLA D4 medical.</p>';
+var st=status(x);h.innerHTML='<h1>UK HGV Driver Eyesight &amp; Medical Declaration</h1><p class="xp-s">'+esc(x.nm)+' · '+esc(fd(x.d))+' · '+esc(st.t)+'</p><div class="dmp">'+detail(x)+'</div><p class="xp-f">Printed '+new Date().toLocaleDateString("en-GB")+'. Internal fleet compliance record; does not replace the DVLA D4 medical.</p>';
 setTimeout(function(){try{window.print()}catch(e){}},50)}
 $("dm-pg").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-p]");if(!b||b.disabled)return;PGN+=Number(b.getAttribute("data-p"));list();var t=$("dmlistcard");if(t&&t.scrollIntoView)t.scrollIntoView({block:"start"})});
 $("dm-arn").addEventListener("click",function(e){if(!(e.target.closest&&e.target.closest('[data-a="ra"]')))return;wr(rd().concat(arch()).sort(function(a,b){return b.ts-a.ts}));try{localStorage.removeItem(KEY+"_archive")}catch(x){}list()});
