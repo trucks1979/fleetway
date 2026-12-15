@@ -2826,7 +2826,7 @@ function getF(id){return idb().then(function(d){return new Promise(function(ok,n
 function delF(id){idb().then(function(d){d.transaction("f","readwrite").objectStore("f").delete(id)}).catch(function(){})}
 var PDL=null;if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)PDL=d}).catch(function(){});
 function fsz(n){return n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
-function rpt(x){return x.f?'<span class="pat"><span class="pill" style="color:#1e8449">Report attached</span> <span class="pan">'+esc(x.f.name)+' ('+fsz(x.f.size)+')</span> <button type="button" class="pcb" data-af="'+esc(x.r)+'">Open</button></span>':""}
+function rpt(x){return x.f?'<span class="pat"><span class="pill" style="color:#1e8449">Report attached</span> <span class="pan">'+esc(x.f.name)+' ('+fsz(x.f.size)+')</span> <button type="button" class="pcb" data-af="'+esc(x.r)+'">Download</button></span>':""}
 function render(){
 L.sort(function(a,b){return nxt(a)<nxt(b)?-1:1});PPG=fmPg.clamp(PPG,L.length);
 var c=[0,0,0];L.forEach(function(x){var n=days(nxt(x));c[n<0?2:n<=7?1:0]++});
@@ -2850,7 +2850,11 @@ function seedCA(){var F="fm_pmi_ca4";try{if(localStorage.getItem(F))return}catch
 function o(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d)}
 var M={RJ70XFH:["Replace worn nearside front brake pads","Workshop",3,"Open"],PN20RTK:["Repair air leak at rear brake chamber","In-house workshop",-2,"Open"],YX19DAF:["Re-torque wheel nuts after tyre change","Transport manager",7,"In progress"],FD21KLM:["Replace cracked marker light lens","Workshop",-10,"Done"]},ch=false;
 L.forEach(function(x){var m=M[x.r];if(m&&!x.ca){x.ca=[{t:m[0],own:m[1],due:o(m[2]),st:m[3]}];ch=true}});if(ch)save();try{localStorage.setItem(F,"1")}catch(e){}}
-load();seed6();seedCA();render();window.fmRl_pmi=function(){load();seed6();seedCA();render()};
+function sheet(x){return new Promise(function(ok){var c=document.createElement("canvas");c.width=420;c.height=300;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,420,300);g.strokeStyle="#9db3ae";g.lineWidth=2;g.strokeRect(8,8,404,284);g.fillStyle="#0f5a4e";g.font="bold 18px sans-serif";g.fillText("PMI inspection report",24,44);g.fillStyle="#16302b";g.font="15px sans-serif";["Vehicle: "+x.r,"Description: "+(x.n||""),"Inspection every "+x.w+" weeks","Inspected by: "+(x.t||"")].forEach(function(l,i){g.fillText(l,24,84+i*28)});g.fillStyle="#5b6b68";g.font="11px sans-serif";g.fillText("Sample inspection report (demo data)",24,284);c.toBlob(ok,"image/png")})}
+function seedF(){var F="fm_pmi_att16";try{if(localStorage.getItem(F))return;localStorage.setItem(F,"1")}catch(e){return}
+var need=L.filter(function(x){return!x.f});if(!need.length)return;
+Promise.all(need.map(function(x){return sheet(x).then(function(b){var id="pf"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);return putF(id,b).then(function(){x.f={id:id,name:"pmi-inspection-report-"+x.r+".png",size:b.size,type:"image/png"}})})})).then(function(){save();render()}).catch(function(){})}
+load();seed6();seedCA();render();seedF();window.fmRl_pmi=function(){load();seed6();seedCA();render()};
 })();
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -8704,5 +8708,33 @@ Promise.all(pick.map(function(r){return img(r).then(function(b){return mdb().the
 var w=document.querySelector("#v5 .wrap");if(w){var n=document.createElement("span");n.hidden=true;w.appendChild(n);n.remove()}}).catch(function(){})}catch(e){}})();
 },900)},0)</script>
 <script>(function(){var w=document.querySelector("#torque .wrap");if(!w)return;function hd(){[].slice.call(w.querySelectorAll("h3")).forEach(function(h){if(/^(Torque Check (log|documents)|Record a check)$/i.test(h.textContent.trim())){var c=h.closest(".card");if(c&&c.style.display!=="none")c.style.display="none"}})}hd();setTimeout(hd,600);setTimeout(hd,2500)})();</script>
+<script>setTimeout(function(){setTimeout(function(){(function(){
+var sec=document.getElementById("brake"),wrap=sec&&sec.querySelector(".wrap");if(!wrap)return;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+function fs(n){return n<1024?n+" B":n<1048576?Math.round(n/1024)+" KB":(n/1048576).toFixed(1)+" MB"}
+function db(){return new Promise(function(ok,no){try{var q=indexedDB.open("fm_docs",1);q.onupgradeneeded=function(){q.result.createObjectStore("f",{keyPath:"id"})};q.onsuccess=function(){ok(q.result)};q.onerror=function(){no(q.error)}}catch(e){no(e)}})}
+function all(){return db().then(function(d){return new Promise(function(ok,no){var q=d.transaction("f").objectStore("f").getAll();q.onsuccess=function(){ok(q.result||[])};q.onerror=function(){no(q.error)}})})}
+function put(r){return db().then(function(d){return new Promise(function(ok,no){var t=d.transaction("f","readwrite");t.objectStore("f").put(r);t.oncomplete=ok;t.onerror=function(){no(t.error)}})})}
+function get(id){return db().then(function(d){return new Promise(function(ok,no){var q=d.transaction("f").objectStore("f").get(id);q.onsuccess=function(){ok(q.result)};q.onerror=function(){no(q.error)}})})}
+var dl=null;if(window.claude&&window.claude.use)window.claude.use("downloads").then(function(d){if(d)dl=d}).catch(function(){});
+var DOCS=[],busy=false;
+function ts(i){if(!/^[0-9a-z]{12}$/.test(i||""))return 0;var n=parseInt(i.slice(0,8),36);return n>1.5e12&&n<2.6e12?n:0}
+function deco(){var rows=[].slice.call(wrap.querySelectorAll(".trow"));rows.forEach(function(r){var b=r.querySelector("[data-x]");r._i=b?b.getAttribute("data-x"):"";r._reg=((r.querySelector(".plate")||{}).textContent||"").toUpperCase().replace(/\s/g,"")});
+var map={};DOCS.forEach(function(d){var c=rows.filter(function(r){return r._reg===d.driver});if(!c.length)return;var best=null,bd=1e18;c.forEach(function(r){var t=ts(r._i);if(t){var df=Math.abs(t-d.added);if(df<bd){bd=df;best=r}}});if(!best||bd>60000){var nt=c.filter(function(r){return!ts(r._i)});best=nt[0]||c[0]}(map[best._i]=map[best._i]||[]).push(d)});
+rows.forEach(function(r){var want=(map[r._i]||[]).map(function(d){return d.id}).join(","),old=r.querySelector(".v5att");if(old&&old.getAttribute("data-ids")===want)return;if(old)old.remove();if(!want)return;var nm=r.querySelector(".nm");if(!nm)return;
+var s=document.createElement("span");s.className="v5att";s.setAttribute("data-ids",want);s.innerHTML=map[r._i].map(function(d){return'<span class="v5pill">Attachment</span> <span class="v5fn">'+esc(d.name)+' · '+fs(d.size)+'</span> <button type="button" class="v5dl" data-bkdl="'+esc(d.id)+'">Download</button>'}).join('<br>');nm.appendChild(s)})}
+function load(){if(busy)return;busy=true;all().then(function(a){DOCS=a.filter(function(r){return r.page==="brake"}).sort(function(x,y){return x.added-y.added});busy=false;deco()}).catch(function(){busy=false})}
+var tm=null;new MutationObserver(function(){if(tm)return;tm=setTimeout(function(){tm=null;deco()},50)}).observe(wrap,{childList:true,subtree:true});
+document.addEventListener("submit",function(e){if(wrap.contains(e.target))setTimeout(load,800)},true);
+wrap.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bkdl]");if(!b)return;get(b.getAttribute("data-bkdl")).then(function(r){if(!r)return;if(dl){dl.save({filename:r.name,data:r.blob}).catch(function(){})}else{var u=URL.createObjectURL(r.blob),a=document.createElement("a");a.href=u;a.download=r.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}})});
+/* sample brake test sheets, added once */
+function cert(reg,res){return new Promise(function(ok){var c=document.createElement("canvas");c.width=420;c.height=300;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,420,300);x.strokeStyle="#9db3ae";x.lineWidth=2;x.strokeRect(8,8,404,284);x.fillStyle="#0f5a4e";x.font="bold 18px sans-serif";x.fillText("Roller brake test printout",24,44);x.fillStyle="#16302b";x.font="15px sans-serif";["Vehicle: "+reg,"Service brake: "+res.s+"%","Parking brake: "+res.p+"%","Tested on a calibrated roller brake tester"].forEach(function(l,i){x.fillText(l,24,84+i*28)});x.fillStyle="#5b6b68";x.font="11px sans-serif";x.fillText("Sample test sheet (demo data)",24,284);c.toBlob(ok,"image/png")})}
+function seed(){var R;try{R=JSON.parse(localStorage.getItem("fm_brake")||"[]")}catch(e){R=[]}if(!Array.isArray(R))R=[];var seen={},S=[];R.forEach(function(r){if(!seen[r.r]&&S.length<8){seen[r.r]=1;S.push(r)}});
+return Promise.all(S.map(function(r,i){var v=r.v||{};return cert(r.r,{s:v.s!=null?v.s:58,p:v.p!=null?v.p:24}).then(function(b){return put({id:"bkdoc"+i,page:"brake",driver:r.r,name:"brake-test-sheet-"+r.r+".png",type:"image/png",size:b.size,added:Date.now()-i*864e5*3,note:"",th:"",blob:b})})}))}
+var go=function(){load()};
+try{if(!localStorage.getItem("fm_vseedbkdoc")){localStorage.setItem("fm_vseedbkdoc","1");seed().then(go).catch(go)}else go()}catch(e){go()}
+})();
+},750)},0)</script>
+<script>(function(){var w=document.querySelector("#pmi .wrap");if(!w)return;function hd(){[].slice.call(w.querySelectorAll("h3")).forEach(function(h){if(/^PMI documents$/i.test(h.textContent.trim())){var c=h.closest(".card");if(c&&c.style.display!=="none")c.style.display="none"}})}hd();setTimeout(hd,600);setTimeout(hd,2500);new MutationObserver(hd).observe(w,{childList:true,subtree:true})})();</script>
 </body>
 </html>
