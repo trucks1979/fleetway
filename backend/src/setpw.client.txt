@@ -1,0 +1,4 @@
+(function(){var f=document.getElementById("f"),m=document.getElementById("m"),t=new URLSearchParams(location.search).get("t")||"";
+f.addEventListener("submit",function(e){e.preventDefault();var a=document.getElementById("p1").value,b=document.getElementById("p2").value;
+if(a!==b){m.textContent="The two passwords do not match.";return}
+fetch("/api/set-password",{method:"POST",headers:{"Content-Type":"application/json","X-FP":"1"},body:JSON.stringify({token:t,password:a})}).then(function(r){return r.json().then(function(j){return[r.ok,j]})}).then(function(x){if(x[0]){f.hidden=true;m.hidden=false;document.querySelector("h1").textContent="Password saved";document.querySelector("p").textContent="You can now sign in at fleetpride.co.uk with your email and new password."}else m.textContent=x[1].error||"Could not save the password."}).catch(function(){m.textContent="Could not reach the server."})})})();

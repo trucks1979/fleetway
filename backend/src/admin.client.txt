@@ -1,0 +1,73 @@
+(function(){
+var app=document.getElementById("app"),nav=document.getElementById("nav"),who=document.getElementById("who"),me=null,tab="users";
+var RL={c:"Compliant",o:"OFI",m:"Minor NCR",x:"Major NCR"},W={c:100,o:75,m:40,x:0};
+function h(t,a,k){var e=document.createElement(t);a=a||{};Object.keys(a).forEach(function(n){if(n==="on")Object.keys(a.on).forEach(function(v){e.addEventListener(v,a.on[v])});else if(n==="text")e.textContent=a[n];else if(n==="value")e.value=a[n];else if(a[n]===true)e.setAttribute(n,"");else if(a[n]!==false&&a[n]!=null)e.setAttribute(n,a[n])});
+ (k||[]).forEach(function(c){if(c==null)return;e.appendChild(typeof c==="string"?document.createTextNode(c):c)});return e}
+function api(m,p,b){var o={method:m,credentials:"same-origin",headers:{"X-FP":"1"}};if(b!==undefined){o.headers["Content-Type"]="application/json";o.body=JSON.stringify(b)}
+ return fetch(p,o).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j.error||"Request failed");e.status=r.status;throw e}return j})})}
+function d(ts){return ts?new Date(ts).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"}):"–"}
+function clear(e){while(e.firstChild)e.removeChild(e.firstChild)}
+function note(el,t,err){clear(el);if(t)el.appendChild(h("div",{class:"msg"+(err?" e":""),text:t}))}
+function show(k){clear(app);app.appendChild(k)}
+
+function login(){var n=h("div");var m=h("div");
+ var f=h("form",{class:"card narrow",on:{submit:function(e){e.preventDefault();api("POST","/api/login",{email:f.em.value,password:f.pw.value}).then(function(j){me=j.user;start()}).catch(function(x){note(m,x.message,1)})}}},[h("h1",{text:"Staff sign-in"}),
+ h("label",{for:"em",text:"Email"}),h("input",{id:"em",name:"em",type:"email",autocomplete:"username",required:true}),h("label",{for:"pw",text:"Password"}),h("input",{id:"pw",name:"pw",type:"password",autocomplete:"current-password",required:true}),h("button",{class:"btn",type:"submit",text:"Sign in"}),m,
+ h("p",{},[h("a",{href:"#",text:"First-time setup",on:{click:function(e){e.preventDefault();setup()}}})])]);
+ f.style.maxWidth="460px";show(f)}
+function setup(){var m=h("div");var f=h("form",{class:"card",on:{submit:function(e){e.preventDefault();api("POST","/api/setup",{token:f.tk.value,name:f.nm.value,email:f.em.value,password:f.pw.value}).then(function(){note(m,"Administrator created. You can sign in now.");setTimeout(login,1500)}).catch(function(x){note(m,x.message,1)})}}},[
+ h("h1",{text:"Create the first administrator"}),h("p",{text:"Only works while there are no accounts. You need the setup token that was stored as a secret on the server."}),
+ h("label",{for:"tk",text:"Setup token"}),h("input",{id:"tk",name:"tk",type:"password",required:true}),h("label",{for:"nm",text:"Your name"}),h("input",{id:"nm",name:"nm",required:true}),
+ h("label",{for:"em",text:"Email"}),h("input",{id:"em",name:"em",type:"email",required:true}),h("label",{for:"pw",text:"Password (12+ characters)"}),h("input",{id:"pw",name:"pw",type:"password",minlength:12,required:true}),
+ h("button",{class:"btn",type:"submit",text:"Create administrator"}),m]);f.style.maxWidth="460px";show(f)}
+
+function start(){nav.hidden=false;clear(nav);
+ var tabs=me.role==="admin"?[["users","Members"],["asm","Assessments"],["log","Activity log"]]:[["asm","Assessments"]];if(me.role!=="admin")tab="asm";
+ tabs.forEach(function(t){nav.appendChild(h("button",{class:tab===t[0]?"on":"",text:t[1],on:{click:function(){tab=t[0];start()}}}))});
+ clear(who);who.appendChild(document.createTextNode(me.name+" ("+me.role+")"));who.appendChild(h("button",{class:"btn s",text:"Sign out",on:{click:function(){api("POST","/api/logout",{}).then(function(){me=null;nav.hidden=true;clear(who);login()})}}}));
+ if(tab==="users")users();else if(tab==="asm")asms();else logv()}
+
+function users(){var out=h("div"),m=h("div");show(h("div",{},[h("h1",{text:"Members and staff"}),create(m,load),m,h("h2",{text:"All accounts"}),out]));load();
+ function load(){api("GET","/api/admin/users").then(function(j){clear(out);var tb=h("tbody");j.users.forEach(function(u){
+  var tr=h("tr",{},[h("td",{},[h("b",{text:u.name}),h("br"),h("small",{text:u.email})]),h("td",{text:u.company}),h("td",{},[h("select",{"aria-label":"Role for "+u.email,disabled:u.id===me.id,on:{change:function(e){patch(u,{role:e.target.value})}}},["member","auditor","admin"].map(function(r){var o=h("option",{value:r,text:r});if(r===u.role)o.selected=true;return o}))]),
+  h("td",{},[h("span",{class:"pill "+(!u.active?"r":u.hasPassword?"g":""),text:!u.active?"Disabled":u.hasPassword?"Active":"Invited"})]),h("td",{text:d(u.lastLogin)}),h("td",{text:u.assessment||"–"}),
+  h("td",{},[u.id===me.id?null:h("button",{class:"btn s",text:u.active?"Disable":"Enable",on:{click:function(){patch(u,{active:!u.active})}}})," ",h("button",{class:"btn s",text:"Reset link",on:{click:function(){api("POST","/api/admin/users/"+u.id+"/reset",{}).then(function(r){note(m,(r.emailed?"Email sent. ":"Send this link to "+u.email+": ")+r.inviteLink);scrollTo(0,0)}).catch(function(x){note(m,x.message,1)})}}})," ",u.id===me.id?null:h("button",{class:"btn s d",text:"Delete",on:{click:function(e){var b=e.target;if(b.dataset.s!=="1"){b.dataset.s="1";b.textContent="Confirm delete";return}api("DELETE","/api/admin/users/"+u.id).then(load).catch(function(x){note(m,x.message,1)})}}})])]);tb.appendChild(tr)});
+  out.appendChild(h("div",{class:"card tw"},[h("table",{},[h("thead",{},[h("tr",{},["Name","Company","Role","Status","Last sign-in","Assessment",""].map(function(x){return h("th",{text:x})}))]),tb])]))}).catch(function(x){note(m,x.message,1)})}
+ function patch(u,b){api("PATCH","/api/admin/users/"+u.id,b).then(load).catch(function(x){note(m,x.message,1);load()})}}
+function create(m,after){var f=h("form",{class:"card",on:{submit:function(e){e.preventDefault();api("POST","/api/admin/users",{name:f.nm.value,email:f.em.value,company:f.co.value,role:f.ro.value}).then(function(r){note(m,(r.emailed?"Account created and invite emailed to "+r.user.email+". ":"Account created. Send this link to "+r.user.email+" so they can choose a password (valid 7 days): ")+(r.emailed?"":r.inviteLink));f.reset();after()}).catch(function(x){note(m,x.message,1)})}}},[
+ h("h2",{text:"Create an account"}),h("div",{class:"row"},[h("div",{},[h("label",{for:"nm",text:"Name"}),h("input",{id:"nm",name:"nm",required:true})]),h("div",{},[h("label",{for:"em",text:"Email"}),h("input",{id:"em",name:"em",type:"email",required:true})]),
+ h("div",{},[h("label",{for:"co",text:"Company"}),h("input",{id:"co",name:"co"})]),h("div",{},[h("label",{for:"ro",text:"Role"}),h("select",{id:"ro",name:"ro"},["member","auditor","admin"].map(function(r){return h("option",{value:r,text:r})}))])]),
+ h("button",{class:"btn",type:"submit",text:"Create account"})]);return f}
+
+function asms(){var out=h("div"),sw=h("div");show(h("div",{},[h("h1",{text:"Audit assessments"}),sw,out]));
+ function drawSw(o){clear(sw);var card=h("div",{class:"card",style:"display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px"},[h("span",{class:"pill "+(o?"g":""),text:o?"Assessment Now Open":"Assessment Not Yet Ready"}),h("span",{text:o?"Members can answer the Standard and upload evidence.":"Members see Assessment Not Yet Ready and cannot save or submit."}),
+  me.role==="admin"?h("button",{class:"btn s",style:"margin-left:auto",text:o?"Close assessment":"Open assessment",on:{click:function(){api("PUT","/api/admin/settings",{assessmentOpen:!o}).then(function(j){drawSw(j.assessmentOpen)}).catch(function(x){sw.appendChild(h("div",{class:"msg e",text:x.message}))})}}}):null]);sw.appendChild(card)}
+ api("GET","/api/admin/settings").then(function(j){drawSw(j.assessmentOpen)}).catch(function(){});
+ api("GET","/api/admin/assessments").then(function(j){if(!j.assessments.length){out.appendChild(h("p",{text:"No assessments yet."}));return}
+  var tb=h("tbody");j.assessments.forEach(function(a){tb.appendChild(h("tr",{},[h("td",{},[h("b",{text:a.company||a.name}),h("br"),h("small",{text:a.email})]),h("td",{text:a.level==="plus"?"Plus":"Fleetpride"}),h("td",{},[h("span",{class:"pill "+(a.status==="audited"?"g":a.status==="submitted"?"b":""),text:a.status})]),h("td",{text:a.rated+" rated"}),h("td",{text:d(a.submitted_at)}),h("td",{},[h("button",{class:"btn s",text:"Open",on:{click:function(){review(a.user_id)}}})])]))});
+  out.appendChild(h("div",{class:"card tw"},[h("table",{},[h("thead",{},[h("tr",{},["Member","Level","Status","Progress","Submitted",""].map(function(x){return h("th",{text:x})}))]),tb])]))}).catch(function(x){out.appendChild(h("div",{class:"msg e",text:x.message}))})}
+
+function review(uid){var m=h("div"),box=h("div"),sum=h("div");show(h("div",{},[h("p",{},[h("a",{href:"#",text:"← All assessments",on:{click:function(e){e.preventDefault();asms()}}})]),m,sum,box]));
+ api("GET","/api/admin/assessments/"+uid).then(function(j){var A=j.assessment,locked=A.status==="draft";
+  function score(keys){var n=0,t=0;keys.forEach(function(k){var a=A.a[k];if(a&&a.r){n++;t+=W[a.r]}});return n?Math.round(t/n):null}
+  var all=[];STD.forEach(function(p){if(p.plus&&A.level!=="plus")return;p.r.forEach(function(r){r.i.forEach(function(_,n){all.push(r.c+"."+(n+1))})})});
+  function upd(){var s=score(all),rated=all.filter(function(k){return A.a[k]&&A.a[k].r}).length;clear(sum);
+   sum.appendChild(h("div",{class:"card"},[h("h1",{text:(j.user.company||j.user.name)+" · "+(A.level==="plus"?"Fleetpride Plus":"Fleetpride")}),h("p",{text:"Status: "+A.status+" · Overall score: "+(s===null?"–":s+"%")+" · "+rated+" of "+all.length+" rated"}),
+    A.status==="submitted"?h("button",{class:"btn",text:"Mark audit complete",on:{click:function(){api("POST","/api/admin/assessments/"+uid+"/complete",{}).then(function(){review(uid)}).catch(function(x){note(m,x.message,1)})}}}):null," ",
+    A.status!=="draft"?h("button",{class:"btn s",text:"Return to member",on:{click:function(){api("POST","/api/admin/assessments/"+uid+"/return",{}).then(function(){review(uid)}).catch(function(x){note(m,x.message,1)})}}}):null]))}
+  upd();clear(box);
+  if(locked)box.appendChild(h("div",{class:"msg",text:"The member has not submitted this assessment yet, so it is read-only."}));
+  STD.forEach(function(p){if(p.plus&&A.level!=="plus")return;var c=h("div",{class:"card"},[h("h2",{text:p.p})]);
+   p.r.forEach(function(r){c.appendChild(h("h3",{text:r.c+" "+r.t}));r.i.forEach(function(t,n){var k=r.c+"."+(n+1),a=A.a[k]||{t:"",f:[],r:"",c:""};
+    var sel=h("select",{"aria-label":"Finding for "+k,disabled:locked,on:{change:save}},[h("option",{value:"",text:"Not rated"})].concat(["c","o","m","x"].map(function(x){var o=h("option",{value:x,text:RL[x]});if(a.r===x)o.selected=true;return o})));
+    var cm=h("textarea",{rows:2,"aria-label":"Comment for "+k,placeholder:"Finding, evidence seen, action required",value:a.c||"",disabled:locked,on:{change:save}});
+    function save(){var ex=A.a[k]||(A.a[k]={t:"",f:[],r:"",c:""});ex.r=sel.value;ex.c=cm.value;api("PUT","/api/admin/assessments/"+uid+"/review",{clause:k,rating:sel.value,comment:cm.value}).then(function(){note(m,"");upd()}).catch(function(x){note(m,x.message,1)})}
+    c.appendChild(h("div",{class:"cl"},[h("div",{},[h("b",{text:k+" "}),document.createTextNode(t),h("div",{class:"ans",text:a.t||"No answer"}),h("small",{text:a.ok?"Member confirmed":"Not confirmed"}),
+     h("div",{},(a.f||[]).map(function(f){return h("a",{href:"/api/files/"+f.id,text:f.name+" ",style:"display:inline-block;margin:4px 10px 0 0"})}))]),h("div",{},[sel,cm])]))})});box.appendChild(c)})}).catch(function(x){note(m,x.message,1)})}
+
+function logv(){var out=h("div");show(h("div",{},[h("h1",{text:"Activity log"}),out]));
+ api("GET","/api/admin/log?limit=300").then(function(j){var tb=h("tbody");j.log.forEach(function(l){tb.appendChild(h("tr",{},[h("td",{text:d(l.ts)}),h("td",{text:l.actor||""}),h("td",{text:l.action}),h("td",{text:l.target||""}),h("td",{text:l.detail||""}),h("td",{text:l.ip||""})]))});
+  out.appendChild(h("div",{class:"card tw"},[h("table",{},[h("thead",{},[h("tr",{},["Time","Who","Action","Target","Detail","IP"].map(function(x){return h("th",{text:x})}))]),tb])]))}).catch(function(x){out.appendChild(h("div",{class:"msg e",text:x.message}))})}
+
+api("GET","/api/me").then(function(j){if(!["admin","auditor"].includes(j.user.role)){clear(app);app.appendChild(h("p",{text:"This area is for Fleetpride staff."}));return}me=j.user;start()}).catch(function(){login()});
+})();
