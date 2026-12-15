@@ -2569,8 +2569,22 @@ if(r.every(Boolean)){location.hash="register-interest"}};
 })();
 (function(){
 var K="fm_mot",L=[],$=function(i){return document.getElementById(i)},cur=null;
+function seedDemo(){try{if(localStorage.getItem("fm_mot_demo8"))return;localStorage.setItem("fm_mot_demo8","1")}catch(e){return}
+var T=iso(new Date()),D=[
+["LK22 DEM","Example: DAF XF 480 tractor unit",210,-155,"PASSED",58210,[]],
+["BD70 DEM","Example: Volvo FH16 tractor unit",24,-341,"PASSED",212400,[["ADVISORY","Nearside Front Tyre worn close to legal limit (5.2.3 (e))"],["ADVISORY","Rear Brake pad(s) wearing thin (1.1.13 (a) (ii))"]]],
+["YC19 DEM","Example: Iveco Daily 3.5t van",-9,-9,"FAILED",147930,[["DANGEROUS","Offside Front brake pipe excessively corroded, likely to fail (1.1.11 (a))"],["MAJOR","Nearside Rear Tyre tread depth below the requirements (5.2.3 (e))"],["ADVISORY","Front Play in steering rack inner joint(s)"]]],
+["PX21 DEM","Example: Mercedes Actros rigid",120,-245,"PASSED",96540,[["ADVISORY","Offside Rear Suspension arm pin or bush worn but not resulting in excessive movement (5.3.3 (b))"]]],
+["NA68 DEM","Example: Renault Master van",6,-359,"PASSED",132080,[["MINOR","Rear registration plate deteriorated but still legible (7.1.1 (a))"],["ADVISORY","Offside Front Tyre worn close to legal limit (5.2.3 (e))"]]],
+["GF20 DEM","Example: Scania R450 tractor unit",330,-35,"PASSED",301775,[["PRS","Nearside Headlamp aim too high (4.1.1 (a)), corrected during the test"]]],
+["WM18 DEM","Example: Ford Transit 350 van",-35,-35,"FAILED",178260,[["MAJOR","Exhaust emissions exceed the limits for the vehicle (8.2.1.2 (d))"],["MAJOR","Engine MIL indicates a malfunction (8.2.1.2 (h))"],["ADVISORY","Nearside Front Service brake disc worn, pitted or scored (1.1.14 (b))"]]],
+["SJ71 DEM","Example: MAN TGX tractor unit",65,-300,"PASSED",119320,[["ADVISORY","Offside Rear Air suspension bag slightly perished (5.3.6 (a))"],["ADVISORY","Rear Brake disc worn, pitted or scored (1.1.14 (b))"]]]];
+D.forEach(function(r){var reg=norm(r[0]);if(L.some(function(x){return x.r===reg}))return;
+ var ds=r[6].map(function(x){return{type:x[0],text:x[1]}}),fl=r[4]==="FAILED",ad=ds.some(function(x){return x.type==="ADVISORY"||x.type==="MINOR"||x.type==="PRS"});
+ L.push({r:reg,n:r[1],d:addD(T,r[2]),demo:true,dn:{},f:{date:addD(T,r[3]),miles:r[5],unit:"MI",result:fl?"Fail":(ad?"Pass with advisories":"Pass"),failed:fl,chk:T,defects:ds}})});save()}
+
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
-function load(){try{L=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){L=[]}if(!Array.isArray(L))L=[]}
+function load(){try{L=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){L=[]}if(!Array.isArray(L))L=[];seedDemo()}
 function save(){try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}}
 function fmt(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -6219,6 +6233,7 @@ body.auditmode #auditview{display:block}
 @media(max-width:560px){.aqban{padding:18px 16px}.aqban b{font-size:19px}.aqban em{margin-left:0;width:100%;text-align:center}}
 .aqban.off{background:#5d6a73;border-color:#aab4bb;box-shadow:none;animation:none;cursor:default}.aqban.off:hover{filter:none;transform:none}.aqban.off small{color:#dfe5e9}.aqban.off em{background:#e4e9ec;color:#3b4850}
 .aqsaved{margin:6px 0 0;font-size:13px;color:var(--muted)}.aqresume{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0;padding:14px 16px;border-radius:12px;background:#fff7d6;border:2px solid #ffd23f;color:#3b2f00}.aqresume .btn{margin:0 0 0 auto}.aqresume[hidden]{display:none}
+#fleetview a[href="#fleet-testcard"],#fmgrview a[href="#fleet-testcard"],a[data-f="testcard"]{display:none!important}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -9085,7 +9100,7 @@ window.addEventListener("hashchange",route);window.addEventListener("fmaq",funct
 },0)</script>
 <script>setTimeout(function(){
 var K="fm_aq_open",API="",srv=null;
-function isOpen(){if(srv!==null)return srv;try{return localStorage.getItem(K)==="1"}catch(e){return false}}
+function isOpen(){if(srv!==null)return srv;try{return localStorage.getItem(K)!=="0"}catch(e){return true}}
 window.fmAqOpen=isOpen;
 function changed(){window.dispatchEvent(new Event("fmaq"));ban();adm()}
 window.fmAqSet=function(v){try{localStorage.setItem(K,v?"1":"0")}catch(e){}changed()};
