@@ -2487,7 +2487,7 @@ body.mkmode>footer{margin-top:auto}
 <p class="note"><a href="#" id="fp" style="text-decoration:underline">Forgot your password?</a></p>
 </form>
 <form id="fs" novalidate hidden>
-<h2>Create your account</h2><p style="color:var(--muted);margin:4px 0 0">Register your company in a few minutes.</p>
+<h2>Request an account</h2><p style="color:var(--muted);margin:4px 0 0">Accounts are created by the Fleetpride team. Send your details and we will set you up and email you from hello@fleetpride.co.uk.</p>
 <div class="row2"><div><label for="sn">Your name</label><input id="sn" autocomplete="name"><div class="err" data-for="sn"></div></div>
 <div><label for="sc">Company</label><input id="sc" autocomplete="organization"><div class="err" data-for="sc"></div></div></div>
 <label for="se">Work email</label><input id="se" type="email" autocomplete="email"><div class="err" data-for="se"></div>
@@ -2498,7 +2498,7 @@ body.mkmode>footer{margin-top:auto}
 <label for="sp">Password</label><div class="pw"><input id="sp" type="password" autocomplete="new-password"><button type="button" data-eye="sp">Show</button></div><div class="meter"><i id="mt"></i></div><div class="err" data-for="sp"></div>
 <label for="sq">Confirm password</label><input id="sq" type="password" autocomplete="new-password"><div class="err" data-for="sq"></div>
 <label class="ck"><input type="checkbox" id="st"> <span>I agree to the scheme terms and privacy policy</span></label><div class="err" data-for="st"></div>
-<button class="btn" type="submit">Create account</button><div id="so"></div>
+<button class="btn" type="submit">Request account</button><div id="so"></div>
 </form>
 </div></div></div>
 <script>(function(){var f=document.getElementById("fs");if(!f)return;function grp(host){var kids=[].slice.call(host.children),cur=null;kids.forEach(function(n){if(n.tagName==="LABEL"&&!n.classList.contains("ck")){cur=document.createElement("div");cur.className="fg";host.insertBefore(cur,n);cur.appendChild(n)}else if(cur&&(n.tagName==="INPUT"||n.tagName==="SELECT"||n.tagName==="TEXTAREA"||(n.tagName==="DIV"&&(n.classList.contains("pw")||n.classList.contains("meter")||n.classList.contains("err"))))){cur.appendChild(n)}else cur=null})}
@@ -2545,14 +2545,14 @@ if(ac0&&ac0.pwh){try{crypto.subtle.digest("SHA-256",new TextEncoder().encode(p))
 window.fmLogin({email:e1});return}
 function bad(){err("lp","Incorrect username or password")}
 try{crypto.subtle.digest("SHA-256",new TextEncoder().encode(p)).then(function(h){var x=Array.from(new Uint8Array(h)).map(function(v){return v.toString(16).padStart(2,"0")}).join("");
-if(isU){if(x==="39b715e4b5ef49fd41d0600954c9acf0e40113c12feeb36e14afea1416d7e18b")window.fmLogin({email:"steve",name:"Steve",admin:true});else bad()}
+if(isU){bad()}
 else if(x===dm[0])window.fmLogin({email:e1.toLowerCase(),name:dm[1],company:dm[2]});else bad()}).catch(bad)}catch(x){bad()}};
 document.getElementById("fp").onclick=function(e){e.preventDefault();var v=document.getElementById("le").value.trim();
 document.getElementById("lo").innerHTML=em.test(v)?'<div class="ok">A reset link would be sent to '+v.replace(/[<>&]/g,"")+'.</div>':"";if(!em.test(v))err("le","Enter your email first, then choose reset")};
 FS.onsubmit=function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value.trim()};
 var r=[err("sn",g("sn")?"":"Required"),err("sc",g("sc")?"":"Required"),err("se",em.test(g("se"))?"":"Enter a valid email address"),err("sf",g("sf")?"":"Choose a fleet size"),err("sph",(function(v){return v.replace(/\D/g,"").length>=7&&/^[+()\d][\d\s()+-]*$/.test(v)})(g("sph"))?"":"Enter a valid telephone number"),err("sw",(function(v){if(!v)return true;try{var u=new URL(/^https?:\/\//i.test(v)?v:"https://"+v);return u.hostname.indexOf(".")>0}catch(e){return false}})(g("sw"))?"":"Enter a valid website address"),
 err("sp",document.getElementById("sp").value.length>=8?"":"Use at least 8 characters"),err("sq",document.getElementById("sq").value===document.getElementById("sp").value?"":"Passwords do not match"),err("st",document.getElementById("st").checked?"":"Please accept to continue")];
-if(r.every(Boolean))window.fmLogin({email:g("se"),name:g("sn"),company:g("sc"),fresh:true})};
+if(r.every(Boolean)){location.hash="register-interest"}};
 })();
 (function(){
 var K="fm_mot",L=[],$=function(i){return document.getElementById(i)},cur=null;
@@ -3896,7 +3896,7 @@ var MK="fm_member",was=false;
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
 function rd(k){try{var a=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
-function getM(){try{var m=JSON.parse(localStorage.getItem(MK)||"null");return m&&typeof m==="object"&&m.email?m:null}catch(e){return null}}
+function getM(){try{var m=JSON.parse(localStorage.getItem(MK)||"null");if(m&&typeof m==="object"&&m.email){delete m.admin;return m}return null}catch(e){return null}}
 function setM(m){try{if(m)localStorage.setItem(MK,JSON.stringify(m));else localStorage.removeItem(MK)}catch(e){}}
 var mem=getM();
 function getMem(){var m=getM();return m||mem}
@@ -3912,7 +3912,7 @@ hb[0].parentNode.appendChild(box)}
 [].forEach.call(hb,function(b){if(b.parentNode===(box&&box.parentNode)&&b.closest("#hm")===null)b.style.display=on?"none":""});
 if(box)box.style.display=on?"flex":"none";
 var tl=document.querySelector('.top nav a[href="#login"],.top nav a[href="#members"]');if(tl){tl.textContent=on?"Members area":"Member login";tl.setAttribute("href",on?"#members":"#login");tl.style.display=on?"none":""}}
-window.fmLogin=function(m){m.at=Date.now();if(!m.admin)acTouch(m);mem=m;setM(m);hdr();location.hash=window.fmNext||"members";window.fmNext=null};
+window.fmLogin=function(m){delete m.admin;m.at=Date.now();acTouch(m);mem=m;setM(m);hdr();location.hash=window.fmNext||"members";window.fmNext=null};
 function logout(){mem=null;setM(null);hdr();location.hash=""}
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".lo2"))logout()});
 var BK="fm_bookings",cy=null,cm=0,sel="",bkMsg="";
