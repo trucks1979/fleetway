@@ -1,8 +1,0 @@
-token set: True, account id secret set: False
-verify: active
-accounts visible: 1
-zone fleetpride.co.uk found: True status=active
-dns list: HTTP 403 ['Authentication error']
-pages read ok: fleetpride-admin
-access read ok: 0 apps
-access idps: 
