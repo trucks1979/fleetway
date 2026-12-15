@@ -2829,7 +2829,11 @@ $("pf").onsubmit=function(e){e.preventDefault();var r=norm($("pr").value),l=$("p
 if(!/^[A-Z0-9]{2,8}$/.test(r)){$("pe").textContent="Enter a valid registration";return}
 if(!l){$("pe").textContent="Choose the last inspection date";return}
 $("pe").textContent="";add({r:r,n:$("pn").value.trim(),w:+$("pi").value,l:l,t:$("pt").value.trim(),h:0});$("pf").reset();$("pi").value="6"};
-load();render();window.fmRl_pmi=function(){load();render()};
+function seed6(){var F="fm_pmi_seed6";try{if(localStorage.getItem(F))return}catch(e){return}
+var D=[["FD21KLM","Leeds artic 01",6,-50,"Leeds Truck Services",7],["RJ70XFH","Rigid 18t, Bradford",6,-40,"In-house workshop",5],["YX19DAF","DAF tractor unit",8,-20,"DAF Dealer",4],["MH22VWC","Curtainsider 02",13,-60,"In-house workshop",3],["PN20RTK","Box van, Manchester",4,-35,"Pennine Fleet Care",9],["WX71GHL","Tipper 03",6,-3,"In-house workshop",6]];
+D.forEach(function(d){if(L.some(function(x){return x.r===d[0]}))return;var t=new Date();t.setDate(t.getDate()+d[3]);L.push({r:d[0],n:d[1],w:d[2],l:iso(t),t:d[4],h:d[5]})});
+save();try{localStorage.setItem(F,"1")}catch(e){}}
+load();seed6();render();window.fmRl_pmi=function(){load();seed6();render()};
 })();
 (function(){
 var $=function(i){return document.getElementById(i)};
