@@ -6038,6 +6038,7 @@ body.trainmode:has(#trainview .art.on[data-n="4"]) :is(.top,header.main,#trainvi
 .v5up{margin:12px 0}.v5up input[type=file]{max-width:100%}
 .v5att{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;font-size:13.5px}.v5pill{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:800;font-size:12px;color:#1e8449;background:color-mix(in srgb,#1e8449 12%,transparent);border:1px solid #1e8449}.v5fn{color:var(--muted);overflow-wrap:anywhere}.v5dl{font:inherit;font-size:.8rem;font-weight:700;padding:.15rem .7rem;border-radius:99px;border:1px solid currentColor;background:none;color:var(--brand,#0b6b57);cursor:pointer}
 #tacho .wrap>.card:not(.dm){display:none!important}
+#loler .card:has(#up-loler-x),#loler .card:has(#up-loler-le){display:none!important}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -8645,5 +8646,24 @@ list();
 <script>
 (function(){var sec=document.getElementById("loler");if(!sec)return;function fix(){[].slice.call(sec.querySelectorAll("h3")).forEach(function(h){if(/^Record a check$/i.test(h.textContent.trim()))h.textContent="Upload a LOLER Inspection record"})}fix();setTimeout(fix,500);setTimeout(fix,2000)})();
 </script>
+<script>setTimeout(function(){
+(function(){try{if(localStorage.getItem("fm_vseedlo10"))return;localStorage.setItem("fm_vseedlo10","1");
+function iso(n){var d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+var D=[["FD20LPO",12,"Tail lift","TL-401",1000,"6 months","No defects","LiftSafe Ltd",""],
+["PN20RTK",45,"Tail lift","TL-402",750,"6 months","No defects","LiftSafe Ltd",""],
+["WX71GHL",165,"Tail lift","TL-403",1000,"6 months","Minor defects","Northern Lift Services","Cracked platform edge guard, replaced"],
+["RJ70XFH",200,"Crane (HIAB)","HB-92",4500,"12 months","No defects","Crane Inspect UK",""],
+["KS69NTU",5,"Passenger lift","PL-11",300,"6 months","No defects","Northern Lift Services",""],
+["GH22VBC",330,"Hoist","HO-07",1500,"12 months","No defects","Crane Inspect UK",""],
+["WR71HJK",190,"Lifting accessory","LA-21",2500,"6 months","Minor defects","LiftSafe Ltd","Chain sling tag illegible, re-tagged"],
+["AB21CDE",15,"Tail lift","TL-415",500,"6 months","Dangerous defect found","LiftSafe Ltd","Hydraulic ram leaking, taken out of use"],
+["MT68RDF",380,"Crane (HIAB)","HB-95",3500,"12 months","No defects","Crane Inspect UK","Examination now overdue, book re-examination"],
+["PN22KLM",90,"Lifting accessory","LA-24",2000,"6 months","No defects","Northern Lift Services",""]];
+var L;try{L=JSON.parse(localStorage.getItem("fm_loler")||"[]");if(!Array.isArray(L))L=[]}catch(e){L=[]}
+D.forEach(function(r,i){var bad=/Dangerous/.test(r[6]);L.push({i:"lo10"+i+Date.now().toString(36),r:r[0],d:iso(r[1]),v:{eq:r[2],id:r[3],sw:r[4],iv:r[5],res:r[6],ex:r[7]},n:r[8],ok:!bad,t:bad?"Dangerous defect found":""})});
+localStorage.setItem("fm_loler",JSON.stringify(L));
+if(window.fmRl_loler)window.fmRl_loler()}catch(e){}})();
+},300)</script>
+<script>(function(){var w=document.querySelector("#loler .wrap");if(!w)return;function rm(){[].slice.call(w.querySelectorAll("h3")).forEach(function(h){if(/^LOLER documents$/i.test(h.textContent.trim())){var c=h.closest(".card");if(c)c.remove()}})}rm();setTimeout(rm,600);setTimeout(rm,2500)})();</script>
 </body>
 </html>
