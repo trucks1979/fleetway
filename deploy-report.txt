@@ -2,8 +2,8 @@ r2 bucket: exit 0
 schema: exit 0
 deploy: exit 0
   Please update to the latest version to prevent critical errors.
-Uploaded fleetpride-admin-api (1.32 sec)
-Deployed fleetpride-admin-api triggers (0.98 sec)
-SETUP_TOKEN repo secret missing
+Uploaded fleetpride-admin-api (1.71 sec)
+Deployed fleetpride-admin-api triggers (0.18 sec)
+SETUP_TOKEN secret set: exit 0
 RESEND_API_KEY not provided (invite links will be shown instead of emailed)
 live check: 000
