@@ -13,6 +13,8 @@ database_id = "3481afb3-e648-4d1c-862b-49010cfc4c69"
 binding = "EVIDENCE"
 bucket_name = "fleetpride-evidence"
 
+routes = [{ pattern = "api.fleetpride.co.uk", custom_domain = true }]
+
 [vars]
 # Origins allowed to call the API from a browser (comma separated)
 ALLOWED_ORIGINS = "https://fleetpride.co.uk,https://admin.fleetpride.co.uk"
