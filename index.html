@@ -4067,7 +4067,7 @@ var veh=Object.keys(regs).length,drv=["eyes","health","licence","induction","pdp
 var tiles=[["🚚","Fleet Management","VED, MOT, insurance, checks and more","#fleet-manager","#1fa58f"],["👤","Driver Records","Eyesight, licence, health and inductions","#drivers","#f2a31b"],["🎓","The Fleetpride Training","eLearning and manager courses","#member-training","#3d8fd9"],["📊","Training Matrix","Staff and driver training, and refreshers due","#training-matrix","#c2578a"],["📘","Toolkits &amp; guides","Templates and checklists","#training-3","#e8734a"],["🎁","Member benefits","Your exclusive discounts","#member-offers","#8b6fd6"],["📰","Latest Fleet News","Stories from accredited fleets","#news","#4caf6a"]];
 if(m.admin)tiles.push(["🔑","Account Management","Add or Remove Accounts","#member-accounts","#1fa58f"]);
 if(m.admin)tiles.push(["⚙️","Admin","Hide or show site features","#admin","#5b6b82"]);
-tiles.push(["✅","Audit Assessment","Answer the Standard and upload evidence","#audit-assessment","#1fa58f"]); tiles.push(["📋","Fleet Policies &amp; Procedures","Your policies, reviews and signed copies","#fleet-policies","#3d8fd9"]);
+tiles.push(["✅","Audit Assessment",(window.fmAqOpen&&window.fmAqOpen()?"Assessment Now Open":"Assessment Not Yet Ready"),"#audit-assessment","#1fa58f"]); tiles.push(["📋","Fleet Policies &amp; Procedures","Your policies, reviews and signed copies","#fleet-policies","#3d8fd9"]);
 tiles.push(["🛡️","Fleet Certificates, Memberships and Insurance","Renewal dates and documents","#fleet-documents","#8b6fd6"]);
 tiles.push(["🔍","External Audits &amp; Assessments","Audit reports, results and next due dates","#fleet-audits","#2f9a9a"]);
 tiles.push(["🤝","Contractor Approval","Approved contractors and re-approval dates","#fleet-contractors","#c2578a"]);
@@ -6207,11 +6207,18 @@ body.auditmode #auditview{display:block}
 @media(max-width:820px){.aqsub{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){#auditview .card.dm{padding:16px 14px}.aqov{grid-template-columns:minmax(0,1fr);justify-items:start}.aqcnt{grid-template-columns:repeat(2,minmax(0,1fr))}.aqpr{grid-template-columns:minmax(0,1fr) 44px}.aqpr .aqbarw{grid-column:1/-1;order:3}.aqtab{flex:1 1 44%}}
 
-.aqban{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 18px;padding:14px 18px;border-radius:12px;background:linear-gradient(135deg,#0f6b5c,#1fa58f);color:#fff;text-decoration:none;box-shadow:0 4px 14px rgba(15,107,92,.25)}
-.aqban:hover{filter:brightness(1.06)}
-.aqban b{display:block;font-size:16px;color:#fff}.aqban span{display:block;font-size:13.5px;color:#eafaf6}
-.aqban i{font-style:normal;font-size:26px}.aqban em{margin-left:auto;font-style:normal;font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px;background:#fff;color:#0f6b5c;white-space:nowrap}
-.aqban .t{flex:1 1 220px;min-width:0}
+.aqban{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:18px 0 22px;padding:22px 26px;border-radius:16px;background:linear-gradient(120deg,#0a5a4d,#17a58a 60%,#3cc9a8);color:#fff;text-decoration:none;border:3px solid #ffd23f;box-shadow:0 8px 26px rgba(15,107,92,.4),0 0 0 6px rgba(255,210,63,.28);animation:aqglow 2.4s ease-in-out infinite}
+.aqban:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.aqban b{display:block;font-size:22px;line-height:1.2;color:#fff}.aqban span{display:block;font-size:15px;color:#eafaf6;margin-top:3px}
+.aqban small{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;color:#ffd23f;margin-bottom:4px}
+.aqban i{font-style:normal;font-size:40px;line-height:1}
+.aqban em{margin-left:auto;font-style:normal;font-weight:800;font-size:16px;padding:12px 22px;border-radius:999px;background:#ffd23f;color:#1b1500;white-space:nowrap}
+.aqban .t{flex:1 1 260px;min-width:0}
+@keyframes aqglow{0%,100%{box-shadow:0 8px 26px rgba(15,107,92,.4),0 0 0 4px rgba(255,210,63,.2)}50%{box-shadow:0 8px 26px rgba(15,107,92,.4),0 0 0 10px rgba(255,210,63,.38)}}
+@media (prefers-reduced-motion:reduce){.aqban{animation:none}}
+@media(max-width:560px){.aqban{padding:18px 16px}.aqban b{font-size:19px}.aqban em{margin-left:0;width:100%;text-align:center}}
+.aqban.off{background:#5d6a73;border-color:#aab4bb;box-shadow:none;animation:none;cursor:default}.aqban.off:hover{filter:none;transform:none}.aqban.off small{color:#dfe5e9}.aqban.off em{background:#e4e9ec;color:#3b4850}
+.aqsaved{margin:6px 0 0;font-size:13px;color:var(--muted)}.aqresume{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0;padding:14px 16px;border-radius:12px;background:#fff7d6;border:2px solid #ffd23f;color:#3b2f00}.aqresume .btn{margin:0 0 0 auto}.aqresume[hidden]{display:none}
 </style>
 <script>
 /* Fleet Policies & Procedures, Fleet Certificates, Memberships and Insurance */
@@ -8943,11 +8950,14 @@ var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
 function me(){try{var m=JSON.parse(localStorage.getItem("fm_member")||"null");return m&&m.email?m:null}catch(e){return null}}
 function isAud(){var m=me();return !!(AUDITOR_BUILD&&m&&m.admin===true)}
-var owner=null,st=null,tab=0,saveT=null,msg="";
+var owner=null,st=null,tab=0,saveT=null,msg="",resumeOff=true;
 function blank(o){var m=me()||{};return{v:1,owner:o,level:"fleetpride",d:{company:m.company||"",depot:"",date:"",person:m.name||""},status:"draft",a:{}}}
 function load(o){try{var j=JSON.parse(localStorage.getItem(KEY+o)||"null");if(j&&j.v===1&&j.a)return j}catch(e){}return blank(o)}
-function save(){try{localStorage.setItem(KEY+owner,JSON.stringify(st))}catch(e){msg="Could not save. Your browser storage may be full or blocked."}}
-function later(){clearTimeout(saveT);saveT=setTimeout(save,350)}
+function stamp(t){var e=$("aqsaved");if(e)e.textContent=t}
+function save(){clearTimeout(saveT);saveT=null;if(!st||!owner)return;try{st.savedAt=Date.now();localStorage.setItem(KEY+owner,JSON.stringify(st));stamp("All changes saved at "+new Date(st.savedAt).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})+". You can close this page and carry on later.")}catch(e){stamp("Could not save. Your browser storage may be full or blocked.")}}
+function later(){stamp("Saving\u2026");clearTimeout(saveT);saveT=setTimeout(save,300)}
+function flush(){if(saveT)save()}
+window.addEventListener("pagehide",flush);window.addEventListener("beforeunload",flush);document.addEventListener("visibilitychange",function(){if(document.hidden)flush()});
 function ans(k){return st.a[k]||(st.a[k]={t:"",ok:false,f:[],r:"",c:"",by:"",at:0})}
 function pillars(){return STD.filter(function(p){return !p.plus||st.level==="plus"})}
 function keysOf(r){return r.i.map(function(_,n){return r.c+"."+(n+1)})}
@@ -8979,13 +8989,14 @@ function subHTML(r,n){var k=r.c+"."+(n+1),a=ans(k),t=r.i[n],lk=locked(),au=isAud
  +'<div class="aqa" aria-label="Auditor section for '+k+'"><span class="aqal">Auditor</span>'+aud+'</div></div>'}
 function reqHTML(r){return'<section class="aqreq" id="aqreq-'+r.c+'"><header class="aqrh"><span class="rc">'+r.c+'</span><h3>'+esc(r.t)+'</h3><span class="aqsc" data-sc="'+r.c+'"></span></header><p class="aqaim">'+esc(r.a)+'</p>'+r.i.map(function(_,n){return subHTML(r,n)}).join("")+'</section>'}
 function view(){return $("auditview")}
-function render(){var v=view();if(!v||!st)return;var au=isAud(),ps=pillars();if(tab>=ps.length)tab=0;
+function render(){var v=view();if(!v||!st)return;var au=isAud(),ps=pillars();
+ if(!au&&!(window.fmAqOpen&&window.fmAqOpen())){v.innerHTML='<div class="wrap" style="max-width:760px;padding-top:30px;padding-bottom:56px"><a href="#members" class="more" style="margin:0 0 18px">&larr; Back to members area</a><div class="card dm">'+LOGO+'<div class="dmt">Fleetpride Standard Audit Assessment</div><p><span class="aqchip">Assessment Not Yet Ready</span></p><p class="dmn">The audit assessment has not been opened yet. Fleetpride will open it when it is ready for you to complete, and you will be able to come back to this page then.</p></div></div>';return}if(tab>=ps.length)tab=0;
  var cases=[];if(au){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(KEY)===0)cases.push(k.slice(KEY.length))}}
  var h='<div class="wrap" style="max-width:1100px;padding-top:30px;padding-bottom:56px"><a href="#members" class="more" style="margin:0 0 18px">&larr; Back to members area</a><div class="card dm" id="aqcard">'+LOGO
- +'<div class="dmt">Fleetpride Standard Audit Assessment</div><p class="dms">Answer every clause of the Standard, attach your evidence and send it for audit</p>'
+ +'<div class="dmt">Fleetpride Standard Audit Assessment</div><p><span class="aqchip g">Assessment Now Open</span></p><p class="dms">Answer every clause of the Standard, attach your evidence and send it for audit</p>'
  +'<p class="dmn"><b>How it works:</b> for each sub-clause describe how your company complies, upload supporting evidence such as checklists, policies, procedures and records, then tick to confirm. An auditor replies beside each answer with Compliant, OFI (opportunity for improvement), Minor NCR or Major NCR, and every requirement, pillar and the overall assessment receives a score.</p>'
  +(au?'<div class="aqaud"><label for="aqcase" class="aqlb">Assessment being audited</label><select id="aqcase" data-aq="case">'+(cases.length?cases.map(function(c){return'<option value="'+esc(c)+'"'+(c===owner?' selected':'')+'>'+esc(c)+'</option>'}).join(""):'<option value="">No assessments on this device yet</option>')+'</select><p class="aqsm">Assessments saved on this device, or loaded with &ldquo;Open assessment file&rdquo;. You are signed in as an auditor.</p></div>':'')
- +'<form class="tcf" novalidate onsubmit="return false"><fieldset><legend>Assessment details</legend><div class="fg">'
+ +'<div id="aqresume" class="aqresume"'+(resumeOff||!hasWork()||locked()?' hidden':'')+'><div><b>Welcome back.</b> <span id="aqrtxt"></span></div><button type="button" class="btn" data-aq="resume">Continue where you left off</button></div><p class="aqsaved" id="aqsaved" role="status" aria-live="polite">'+(st.savedAt?'Last saved '+new Date(st.savedAt).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})+'. Your answers save automatically.':'Your answers save automatically as you type.')+'</p><form class="tcf" novalidate onsubmit="return false"><fieldset><legend>Assessment details</legend><div class="fg">'
  +'<div><label for="aq-co">Company / operator name</label><input id="aq-co" data-aq="d" data-f="company" maxlength="80" value="'+esc(st.d.company)+'"'+(locked()?' disabled':'')+'></div>'
  +'<div><label for="aq-dp">Depot / operating centre</label><input id="aq-dp" data-aq="d" data-f="depot" maxlength="80" value="'+esc(st.d.depot)+'"'+(locked()?' disabled':'')+'></div>'
  +'<div><label for="aq-pe">Responsible person</label><input id="aq-pe" data-aq="d" data-f="person" maxlength="80" value="'+esc(st.d.person)+'"'+(locked()?' disabled':'')+'></div>'
@@ -8996,6 +9007,7 @@ function render(){var v=view();if(!v||!st)return;var au=isAud(),ps=pillars();if(
  +ps.map(function(p,i){return'<div class="aqpane" data-pane="'+i+'"'+(i===tab?'':' hidden')+'><h2 class="aqph">'+esc(p.p)+'</h2>'+p.r.map(reqHTML).join("")+'</div>'}).join("")+'</fieldset>'
  +'<div class="aqbar" id="aqbar"></div><p class="aqmsg" id="aqmsg" role="status" aria-live="polite"></p></form></div></div>';
  v.innerHTML=h;refresh()}
+function hasWork(){return !!st&&Object.keys(st.a).some(function(k){var a=st.a[k];return a&&(a.t||a.ok||(a.f&&a.f.length))})}
 function summary(){var ps=pillars(),keys=allKeys(),done=0,rated=0,evmiss=0,cnt={c:0,o:0,m:0,x:0};
  keys.forEach(function(k){var a=st.a[k];if(!a)return;if(a.ok)done++;if(a.r){rated++;cnt[a.r]++}});
  pillars().forEach(function(p){p.r.forEach(function(r){r.i.forEach(function(t,n){var k=r.c+"."+(n+1),a=st.a[k];if(EVRE.test(t)&&!(a&&a.f&&a.f.length))evmiss++})})});
@@ -9013,7 +9025,7 @@ function refresh(){if(!st||!view())return;var S=summary(),el=$("aqsum");if(!el)r
   if(au){rows+=(st.status==="submitted"?'<button type="button" class="btn" data-aq="complete">Mark audit complete</button>':'')+(st.status!=="draft"?'<button type="button" class="tcl2" data-aq="return">Return to member</button>':'');}
   else rows+=(st.status==="draft"?'<button type="button" class="btn" data-aq="submit">Submit for audit</button>':'<span class="aqchip '+(st.status==="audited"?"g":"b")+'">'+(st.status==="audited"?"Audit complete":"Submitted for audit")+'</span>');
   bar.innerHTML=rows}
- var m=$("aqmsg");if(m)m.textContent=msg}
+ var rt=$("aqrtxt");if(rt)rt.textContent="You have confirmed "+S.done+" of "+S.keys.length+" sub-clauses. Your answers and evidence are saved on this device, so you can leave and return at any time.";var m=$("aqmsg");if(m)m.textContent=msg}
 function say(t){msg=t;var m=$("aqmsg");if(m)m.textContent=t}
 function toTick(k){var cb=document.querySelector('input[data-aq="tick"][data-k="'+k+'"]');return cb}
 /* downloads */
@@ -9035,6 +9047,7 @@ function importFile(file){var r=new FileReader();r.onload=function(){var o;try{o
  };r.readAsText(file)}
 /* events */
 function on(e){var t=e.target,a=t.getAttribute&&t.getAttribute("data-aq");if(!a)return;var k=t.getAttribute("data-k");
+ if(k&&(a==="txt"||a==="tick"||a==="file"))st.last=k;
  if(a==="txt"){var x=ans(k);x.t=t.value;if(!x.t.trim())x.ok=false;var cb=toTick(k);if(cb){cb.disabled=!x.t.trim()||locked();cb.checked=x.ok}later();refresh()}
  else if(a==="tick"){ans(k).ok=t.checked;later();refresh()}
  else if(a==="acom"&&isAud()){var y=ans(k);y.c=t.value;y.by=(me()||{}).name||"Auditor";y.at=Date.now();later()}
@@ -9049,9 +9062,10 @@ function addFiles(k,fl){var A=ans(k),bad=0;var jobs=fl.map(function(f){if(f.size
   return putF({id:id,name:f.name,type:f.type,size:f.size,blob:f}).then(function(){A.f.push({id:id,name:f.name,type:f.type,size:f.size})},function(){say("Could not store "+f.name+". Your browser storage may be full or blocked.")})});
  Promise.all(jobs).then(function(){save();var el=$("aqfl-"+k);if(el)el.innerHTML=fileChips(k);if(bad)say(bad+" file(s) over 10 MB were not added.");else say("");refresh()})}
 function click(e){var b=e.target.closest&&e.target.closest("[data-aq]");if(!b||b.tagName==="INPUT"||b.tagName==="TEXTAREA"||b.tagName==="SELECT")return;var a=b.getAttribute("data-aq"),k=b.getAttribute("data-k");
- if(a==="tab"){tab=+b.getAttribute("data-i");[].forEach.call(document.querySelectorAll(".aqtab"),function(x,i){x.classList.toggle("on",i===tab);x.setAttribute("aria-selected",i===tab)});[].forEach.call(document.querySelectorAll(".aqpane"),function(x,i){x.hidden=i!==tab});window.scrollTo({top:(document.querySelector(".aqtabs").getBoundingClientRect().top+scrollY)-80,behavior:"smooth"})}
+ if(a==="tab"){tab=+b.getAttribute("data-i");st.tab=tab;later();[].forEach.call(document.querySelectorAll(".aqtab"),function(x,i){x.classList.toggle("on",i===tab);x.setAttribute("aria-selected",i===tab)});[].forEach.call(document.querySelectorAll(".aqpane"),function(x,i){x.hidden=i!==tab});window.scrollTo({top:(document.querySelector(".aqtabs").getBoundingClientRect().top+scrollY)-80,behavior:"smooth"})}
  else if(a==="open"){getF(b.getAttribute("data-id")).then(function(rec){if(rec)dl(rec.name,rec.blob);else say("That file is no longer stored on this device.")})}
  else if(a==="del"&&!locked()){var A=ans(k),id=b.getAttribute("data-id");A.f=A.f.filter(function(f){return f.id!==id});delF(id).catch(function(){});save();var el=$("aqfl-"+k);if(el)el.innerHTML=fileChips(k);refresh()}
+ else if(a==="resume"){var lk=st.last,pi2=tab;if(lk){pillars().forEach(function(p,i){p.r.forEach(function(r){if(keysOf(r).indexOf(lk)>=0)pi2=i})});tab=pi2;st.tab=tab;render();var g2=document.querySelector('.aqsub[data-k="'+lk+'"]');if(g2){g2.scrollIntoView({block:"center"});var ta=g2.querySelector("textarea");if(ta)ta.focus({preventScroll:true})}}resumeOff=true;var rb=$("aqresume");if(rb)rb.hidden=true}
  else if(a==="export")exportAll();
  else if(a==="submit"){var S=summary(),miss=S.keys.filter(function(x){return!(st.a[x]&&st.a[x].ok)});if(miss.length){say(miss.length+" sub-clauses are not yet confirmed. First: "+miss[0]+". Answer each one and tick the box.");var f=document.querySelector('.aqsub[data-k="'+miss[0]+'"]');if(f){var pi=0;pillars().forEach(function(p,i){p.r.forEach(function(r){if(keysOf(r).indexOf(miss[0])>=0)pi=i})});tab=pi;render();var g=document.querySelector('.aqsub[data-k="'+miss[0]+'"]');if(g)g.scrollIntoView({block:"center"})}return}
   st.status="submitted";st.submittedAt=Date.now();save();say("Submitted. Send the saved assessment file to your Fleetpride auditor, or it will be picked up once online storage is switched on.");render()}
@@ -9064,11 +9078,28 @@ function route(){var on=location.hash.slice(1)==="audit-assessment";document.bod
  var m=me();if(!m){window.fmNext="audit-assessment";location.hash="login";return}
  if(!was){was=true;window.scrollTo(0,0);if(!owner||(!isAud()&&owner!==m.email)){owner=m.email.toLowerCase();st=load(owner)}
   if(isAud()&&owner===m.email.toLowerCase()){var found=null;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(KEY)===0&&k.slice(KEY.length)!==owner){found=k.slice(KEY.length);break}}if(found){owner=found;st=load(owner)}}
-  tab=0;msg="";render()}}
+  tab=(st.tab>=0&&st.tab<pillars().length)?st.tab:0;msg="";resumeOff=false;render()}}
 document.addEventListener("input",on);document.addEventListener("change",on);document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#auditview"))click(e)});
-window.addEventListener("hashchange",route);route();
+window.addEventListener("hashchange",route);window.addEventListener("fmaq",function(){if(location.hash.slice(1)==="audit-assessment"){was=false;route()}});route();
 })();
 },0)</script>
-<script>setTimeout(function(){function add(){var v=document.getElementById("dc_aud");if(!v||v.querySelector(".aqban"))return;var a=document.createElement("a");a.className="aqban";a.href="#audit-assessment";a.innerHTML='<i aria-hidden="true">✅</i><div class="t"><b>Fleetpride Standard Audit Assessment</b><span>Answer each clause of the Standard, upload your evidence and get an auditor score.</span></div><em>Start assessment &rarr;</em>';var w=v.querySelector(".wrap")||v;w.insertBefore(a,w.firstChild)}add();window.addEventListener("hashchange",function(){setTimeout(add,50)});new MutationObserver(function(){if(!document.querySelector("#dc_aud .aqban"))add()}).observe(document.body,{childList:true,subtree:true})},0)</script>
+<script>setTimeout(function(){
+var K="fm_aq_open",API="",srv=null;
+function isOpen(){if(srv!==null)return srv;try{return localStorage.getItem(K)==="1"}catch(e){return false}}
+window.fmAqOpen=isOpen;
+function changed(){window.dispatchEvent(new Event("fmaq"));ban();adm()}
+window.fmAqSet=function(v){try{localStorage.setItem(K,v?"1":"0")}catch(e){}changed()};
+if(API){try{fetch(API+"/api/public/settings").then(function(r){return r.json()}).then(function(j){if(typeof j.assessmentOpen==="boolean"){srv=j.assessmentOpen;changed()}}).catch(function(){})}catch(e){}}
+function ban(){var v=document.getElementById("dc_aud");if(!v)return;var o=isOpen(),ex=v.querySelector(".aqban"),hero=v.querySelector(".dchd");if(!hero)return;
+ if(ex&&ex.getAttribute("data-open")===(o?"1":"0")&&ex.previousElementSibling===hero)return;if(ex)ex.remove();
+ var a=document.createElement(o?"a":"div");a.className="aqban"+(o?"":" off");a.setAttribute("data-open",o?"1":"0");if(o)a.href="#audit-assessment";else a.setAttribute("aria-disabled","true");
+ a.innerHTML='<i aria-hidden="true">'+(o?"\u2705":"\u23f3")+'</i><div class="t"><small>'+(o?"NEW \u00b7 ASSESSMENT NOW OPEN":"AUDIT ASSESSMENT")+'</small><b>Fleetpride Standard Audit Assessment</b><span>'+(o?"Answer each clause of the Standard, upload your evidence and receive an auditor score.":"The audit assessment will open here when it is ready.")+'</span></div><em>'+(o?"Assessment Now Open \u2192":"Assessment Not Yet Ready")+'</em>';
+ hero.parentNode.insertBefore(a,hero.nextSibling)}
+function adm(){var l=document.getElementById("admlist");if(!l)return;var o=isOpen(),c=document.getElementById("aqadm");
+ if(!c){c=document.createElement("div");c.className="admg";c.id="aqadm";l.parentNode.insertBefore(c,l)}
+ var h='<h2>Audit assessment</h2><div class="admr"><div><b>Audit assessment link</b><span class="d">Open lets members answer the Standard and upload evidence. Closed shows Assessment Not Yet Ready on the link, the tile and the page.</span></div><button type="button" class="sw2" role="switch" aria-checked="'+(o?"true":"false")+'" aria-label="Audit assessment open"><em>'+(o?"Assessment Now Open":"Assessment Not Yet Ready")+'</em><i></i></button></div>';
+ if(c.getAttribute("data-s")!==(o?"1":"0")){c.innerHTML=h;c.setAttribute("data-s",o?"1":"0");c.querySelector("button").addEventListener("click",function(){window.fmAqSet(!isOpen())})}}
+changed();window.addEventListener("hashchange",function(){setTimeout(function(){ban();adm()},60)});
+new MutationObserver(function(){ban();adm()}).observe(document.body,{childList:true,subtree:true})},0)</script>
 </body>
 </html>
