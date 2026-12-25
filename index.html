@@ -6230,6 +6230,14 @@ body.auditmode #auditview{display:block}
 @media(max-width:560px){.aqban{padding:18px 16px}.aqban b{font-size:19px}.aqban em{margin-left:0;width:100%;text-align:center}}
 .aqban.off{background:#5d6a73;border-color:#aab4bb;box-shadow:none;animation:none;cursor:default}.aqban.off:hover{filter:none;transform:none}.aqban.off small{color:#dfe5e9}.aqban.off em{background:#e4e9ec;color:#3b4850}
 .aqsaved{margin:6px 0 0;font-size:13px;color:var(--muted)}.aqresume{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0;padding:14px 16px;border-radius:12px;background:#fff7d6;border:2px solid #ffd23f;color:#3b2f00}.aqresume .btn{margin:0 0 0 auto}.aqresume[hidden]{display:none}
+/* audit assessment: button alignment */
+#auditview .aqup{margin:0}
+#auditview .aqtabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#auditview .aqtab{justify-content:space-between}
+#auditview .aqbar .btn,#auditview .aqbar .tcl2,#auditview .aqresume .btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;margin:0;padding:8px 20px;font:inherit;font-size:14.5px;font-weight:700;line-height:1.3;text-align:center;cursor:pointer}
+#auditview .aqresume>div{flex:1 1 0;min-width:0}#auditview .aqresume .btn{flex:none}
+@media(max-width:1000px){#auditview .aqtabs{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){#auditview .aqtabs{grid-template-columns:repeat(2,minmax(0,1fr))}#auditview .aqbar{flex-direction:column;align-items:stretch}#auditview .aqbar .aqchip{text-align:center}#auditview .aqresume>div{flex-basis:100%}#auditview .aqresume .btn{width:100%}}
 #fleetview a[href="#fleet-testcard"],#fmgrview a[href="#fleet-testcard"],a[data-f="testcard"]{display:none!important}
 .apc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;margin:0 0 18px;padding:18px 20px;border-radius:14px;background:#fff;border:2px solid #1fa58f;box-shadow:0 4px 14px rgba(15,107,92,.12)}
 .apc h2{margin:0 0 2px;font-size:18px;color:var(--head)}.apc p{margin:0;font-size:14px;color:var(--muted)}
