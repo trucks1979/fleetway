@@ -617,12 +617,12 @@ body.aboutmode #aboutview{display:block}
 #aboutview .abg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:14px 0 8px}
 #aboutview .abc{background:var(--surface);border-radius:20px;padding:22px;box-shadow:var(--sh);border-top:5px solid var(--c,#1fa58f)}
 #aboutview .abc h3{margin:0 0 6px;font-size:19px}#aboutview .abc p{margin:0;color:var(--muted)}
-#aboutview .abn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+#aboutview .abn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 8px}
 #aboutview .abn div{background:var(--surface);border-radius:20px;padding:18px 10px;text-align:center;box-shadow:var(--sh)}
 #aboutview .abn b{display:block;font-size:34px;line-height:1.1;color:var(--brand)}#aboutview .abn span{color:var(--muted);font-size:15px}
 #aboutview .abm{background:linear-gradient(120deg,#0f5a4e,#157a68);color:#fff;border-radius:24px;padding:28px 32px;margin:22px 0 8px}
 #aboutview .abm h2{color:#fff;margin:0 0 8px}#aboutview .abm p{margin:0;font-size:19px;max-width:none;color:#fff}
-@media(max-width:800px){#aboutview .abg{grid-template-columns:1fr}#aboutview .abn{grid-template-columns:repeat(2,minmax(0,1fr))}#aboutview .abm{padding:22px 18px}}
+@media(max-width:800px){#aboutview .abg{grid-template-columns:1fr}#aboutview .abn{grid-template-columns:1fr}#aboutview .abm{padding:22px 18px}}
 #feesview{display:none}
 body.feesmode>:not(.top):not(header.main):not(#feesview):not(footer):not(#auth):not(script):not(style){display:none!important}
 body.feesmode #feesview{display:block}
@@ -1719,15 +1719,13 @@ body.whymode :is(.top,header.main,#whyview,footer) .wrap{max-width:none!importan
 <p>Fleetpride is the recognition scheme for companies that run their vehicles to a higher standard, and want customers, clients and the world to know it.</p>
 <a class="btn" href="#register-interest">Start accreditation</a><a class="btn o" href="#levels-of-recognition">Explore levels</a>
 </div>
-<div class="hvid" id="hvid"><video id="hvv" preload="metadata" playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate nofullscreen" poster="fleetpride-intro-video-poster.jpg" src="fleetpride-intro-video.mp4" aria-label="Fleetpride introduction film, about four minutes"></video><button class="hplay" id="hplay" type="button" aria-label="Play the Fleetpride film"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="hcap" id="hcap">Find out about Fleetpride in about 4 minutes</span></div>
+<div class="hvid" id="hvid"><video id="hvv" preload="metadata" playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate nofullscreen" poster="fleetpride-intro-video-poster.jpg" src="fleetpride-intro-video.mp4?v=456" aria-label="Fleetpride introduction film, about four minutes"></video><button class="hplay" id="hplay" type="button" aria-label="Play the Fleetpride film"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="hcap" id="hcap">Find out about Fleetpride in about 4 minutes</span></div>
 <script>(function(){var w=document.getElementById("hvid"),v=document.getElementById("hvv"),b=document.getElementById("hplay");if(!w||!v||!b)return;v.controls=false;function go(){var p=v.play();if(p&&p.catch)p.catch(function(){})}b.addEventListener("click",go);v.addEventListener("play",function(){w.classList.add("pl")});v.addEventListener("ended",function(){w.classList.remove("pl");v.currentTime=0});v.addEventListener("contextmenu",function(e){e.preventDefault()});function stop(){if(!v.paused&&(!w.offsetParent||!w.getClientRects().length)){v.pause();v.currentTime=0;w.classList.remove("pl")}}window.addEventListener("hashchange",function(){setTimeout(stop,60)});window.addEventListener("popstate",function(){setTimeout(stop,60)});setInterval(stop,500);})();</script>
 </div></div>
 
 <div class="stats" hidden style="display:none"><div class="wrap grid">
-<div><b>23</b><span>accredited fleets</span></div>
 <div><b>All</b><span>vehicle types covered</span></div>
 <div><b>2027</b><span>Changing the face of Fleet Management</span></div>
-<div><b>94%</b><span>members report fewer incidents</span></div>
 </div></div>
 <section class="pricebn" hidden style="display:none"><div class="wrap"><div class="pbin">
 <div class="pbl"><span class="pbk">Annual membership</span><b>From &pound;50 a year</b><small>Simple, published fees. Fleet tools, training and toolkits included.</small></div>
@@ -2048,12 +2046,6 @@ if(!was){was=true;userPaused=false}
 </ul>
 <p class="wyn">Use the same questions with any scheme you are considering, and compare the answers from each scheme&rsquo;s own published information.</p>
 
-<h2 class="wyh2">Results you can see</h2>
-<div class="wyst">
-<div><b>94%</b><span>of members report fewer incidents</span></div>
-<div><b>23</b><span>fleets already accredited</span></div>
-</div>
-
 <h2 class="wyh2">Win work and save money</h2>
 <p class="wys">Be named on tenders and supplier lists that ask for accredited fleets, and attach your evidence to tenders, insurance renewals and customer audits. Members also get negotiated discounts.</p>
 <div class="wyd">
@@ -2302,7 +2294,7 @@ try{navigator.clipboard.writeText(code).then(done,fb)}catch(x){fb()}})})()</scri
 <h2>Who we are</h2>
 <p>Fleetpride was created for transport and fleet managers who work hard to do things properly and want customers, clients and the wider world to know it. We bring together a clear Standard, practical tools and training, so a well-run fleet can show its quality through a recognised mark.</p>
 <p>Recognition is independent. Every accredited fleet is assessed against the Fleetpride Standard by a qualified auditor, and keeps its recognition by staying on top of its checks, records and training.</p>
-<div class="abn"><div><b>23</b><span>accredited fleets</span></div><div><b>12+</b><span>online interactive training sessions</span></div><div><b>12</b><span>fleet management tools</span></div><div><b>All</b><span>vehicle types covered</span></div></div>
+<div class="abn"><div><b>12+</b><span>online interactive training sessions</span></div><div><b>12</b><span>fleet management tools</span></div><div><b>All</b><span>vehicle types covered</span></div></div>
 <h2>What we do</h2>
 <div class="abg">
 <div class="abc" style="--c:#1fa58f"><h3>Recognise</h3><p>We assess fleets against the Fleetpride Standard for management, vehicles, drivers and the environment, and recognise those that meet it.</p></div>
@@ -2327,7 +2319,8 @@ try{navigator.clipboard.writeText(code).then(done,fb)}catch(x){fb()}})})()</scri
 <a href="#" class="more" style="margin:0 0 20px">&larr; Back to home</a>
 <section id="lg-privacy"><h1>Privacy policy</h1>
 <p>Last updated 26 December 2026.</p>
-<p>This policy explains what personal information this website uses and why. Fleetpride is responsible for that information. For any question about it, email <a href="mailto:hello@fleetpride.co.uk">hello@fleetpride.co.uk</a>.</p>
+<p>This policy explains what personal information this website uses and why. Steve Truckle, trading as Fleetpride, is responsible for that information.</p>
+<p>You can write to us at Fleetpride, Four Acres, Wilmore Hill Lane, Hopton, ST18 0AW, or email <a href="mailto:hello@fleetpride.co.uk">hello@fleetpride.co.uk</a>.</p>
 <h2>When you contact us or fill in a form</h2>
 <p>The interest and account request forms put your details into an email in your own email app. We receive them only when you press Send. They include your name, company, contact details, fleet size and anything else you choose to add.</p>
 <p>We use them to reply to you, talk to you about joining the scheme and set up an account if you ask for one. We do this with your consent, or because you have asked us to take steps before joining. You can withdraw your consent at any time by emailing us.</p>
@@ -2339,7 +2332,7 @@ try{navigator.clipboard.writeText(code).then(done,fb)}catch(x){fb()}})})()</scri
 <ul><li>Cloudflare hosts the website and handles technical information such as your IP address to deliver pages and keep them secure.</li><li>Google Fonts supplies the lettering, so your browser sends your IP address to Google when a page loads.</li></ul>
 <p>These companies may handle information outside the UK, under their own legal safeguards. We do not sell your information or use it for advertising.</p>
 <h2>How long we keep information</h2>
-<p>We keep enquiry emails only for as long as we need them to deal with your enquiry or membership, and to meet any legal duty.</p>
+<p>We keep enquiries for 12 months. If you become a member, we keep the details we need to run your membership.</p>
 <h2>Your rights</h2>
 <p>Under UK data protection law you can ask to see, correct, delete, move or limit the use of your personal information, and you can object to how it is used. Email us and we will reply within one month. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a>.</p></section>
 <section id="lg-cookies"><h1>Cookies</h1>
@@ -9184,5 +9177,20 @@ function upd(){var c=document.getElementById("mcontent");if(!c||!c.querySelector
  var d=document.createElement("div");d.className="apc";d.setAttribute("data-sig",b[0]);d.innerHTML=b[1];var mh=c.querySelector(".mh");mh.parentNode.insertBefore(d,mh.nextSibling)}
 upd();window.addEventListener("hashchange",function(){setTimeout(upd,80)});window.addEventListener("fmaq",upd);window.addEventListener("storage",upd);
 new MutationObserver(upd).observe(document.body,{childList:true,subtree:true})},0)</script>
+<style id="kpstyle">
+/* Key points panels beside the videos: rounded card, clear heading, rounded steps */
+body .kpp,body #whyview .wyv .wykp{border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid color-mix(in srgb,#1a8f7a 26%,var(--line));box-shadow:0 8px 24px rgba(15,79,69,.10)}
+body .kpp .kpi,body #whyview .wyv .wykpi{padding:0 14px 14px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,#1a8f7a 45%,transparent) transparent}
+body .kpp h3,body #whyview .wyv .wykp h3{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:9px;margin:0 -14px 12px;padding:12px 18px;font-size:16px;letter-spacing:0;text-transform:none;color:#0f5a4e;background:color-mix(in srgb,#1a8f7a 13%,var(--surface))}
+body .kpp h3::before,body #whyview .wyv .wykp h3::before{content:"";width:10px;height:10px;border-radius:50%;background:#f5a13a;box-shadow:0 0 0 4px rgba(245,161,58,.25);margin:0 3px}
+body .kpp .kp0:not([hidden]),body #whyview .wyv .wyk0:not([hidden]){display:flex;align-items:center;gap:12px;margin:0;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,#1a8f7a 7%,var(--surface));max-width:none}
+body .kpp .kp0::before,body #whyview .wyv .wyk0::before{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:#1a8f7a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7v10l8-5z' fill='%23fff'/%3E%3C/svg%3E") center/24px no-repeat}
+body .kpp .kpl,body #whyview .wyv .wykl{gap:7px}
+body .kpp .kpl li,body #trainview .art .kpp .kpl li,body #whyview .wyv .wykl li{padding:8px 12px;border-radius:14px;background:color-mix(in srgb,#1a8f7a 6%,var(--surface))}
+body .kpp .kpl li.cur,body #trainview .art .kpp .kpl li.cur,body #whyview .wyv .wykl li.cur{background:color-mix(in srgb,#f5a13a 14%,var(--surface));box-shadow:inset 0 0 0 2px #f5a13a}
+body .kpp .kpfoot{border-radius:0!important}
+#regview .kpg .kpv video{border-radius:22px!important}#regview .kpr .rgs{border-radius:22px!important}
+@media(min-width:861px){#regview .kpr .kpp{min-height:190px}}
+</style>
 </body>
 </html>
