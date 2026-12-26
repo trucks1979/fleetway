@@ -139,7 +139,7 @@ def page(path, title, heading, desc, lead, body, parent=None):
 </main>
 <footer><div class="wrap">
 <ul>{"".join('<li><a href="%s">%s</a></li>' % n for n in NAV)}<li><a href="/how-to-join/">How to join</a></li><li><a href="/#privacy">Privacy</a></li><li><a href="/#accessibility">Accessibility</a></li></ul>
-<p>Fleetpride is a recognition scheme for UK fleet operators. Questions? Email <a href="mailto:hello@fleetpride.co.uk">hello@fleetpride.co.uk</a>.</p>
+<p>Fleetpride is a recognition scheme for UK fleet operators. Questions? Call <a href="tel:03005550142">0300 555 0142</a> (Mon to Fri, 8.30am to 5pm) or email <a href="mailto:hello@fleetpride.co.uk">hello@fleetpride.co.uk</a>.</p>
 </div></footer>
 </body>
 </html>
@@ -192,8 +192,8 @@ page("/fees/", "Fleet Recognition Scheme Fees From £50 a Year", "Fleetpride mem
      + '<p class="note">All fees are per year and exclude VAT. Your fleet size is the number of vehicles you operate under your operator licence or main fleet.</p>'
      "<h2>Other charges</h2>" + other
      + "<h2>What membership includes</h2><ul><li>Fleet Management and Driver Records tools, including the MOT, VED and insurance trackers</li>"
-     "<li>Training, toolkits and document libraries</li><li>A detailed report after your assessment</li></ul>"
-     "<h2>Common questions</h2><h3>What if my fleet size changes?</h3><p>Tell us when your fleet grows or shrinks. We will move you to the right band at your next renewal, with no amendment fee or pro rata charge.</p>"
+     "<li>Training, toolkits and document libraries</li></ul><p>The assessment is charged separately.</p>"
+     "<h2>Common questions</h2><h3>Is the assessment included?</h3><p>No. The assessment is charged separately from your annual membership, at £350, or £425 out of hours. You receive a detailed report afterwards. All fees exclude VAT.</p><h3>What if my fleet size changes?</h3><p>Tell us when your fleet grows or shrinks. We will move you to the right band at your next renewal, with no amendment fee or pro rata charge.</p>"
      "<h3>Is there a discount for more than one site?</h3><p>Operators with several sites can contact us for a combined quotation.</p>"
      "<h3>What do charities and councils pay?</h3><p>Registered charities and public authorities can email us for a personalised quote.</p>"
      + JOIN.format("/recognition-levels/", "Compare the two levels"))
@@ -287,7 +287,7 @@ page("/about/", "About the UK Fleet Recognition Scheme", "About Fleetpride",
          ("Equip", '<a href="/fleet-management-tools/">Fleet and driver record tools</a> help members keep on top of dates and checks.'),
          ("Train", "Toolkits, guides and training help drivers and managers build their knowledge.")])
      + "<h2>What we believe</h2><ul><li>Safety comes first.</li><li>Good habits are measurable.</li><li>Cleaner journeys matter.</li><li>Recognition should carry weight.</li></ul>"
-     '<h2>Get in touch</h2><p>Fleetpride is a trading name of Steve Truckle. Email <a href="mailto:hello@fleetpride.co.uk">hello@fleetpride.co.uk</a> with any question about the Standard or your first assessment.</p>'
+     '<h2>Get in touch</h2><p>Fleetpride is a trading name of Steve Truckle. Call <a href="tel:03005550142">0300 555 0142</a> or email <a href="mailto:hello@fleetpride.co.uk">hello@fleetpride.co.uk</a> with any question about the Standard or your first assessment.</p>'
      + JOIN.format("/why-fleetpride/", "Why choose Fleetpride"))
 
 (ROOT / "sitemap.xml").write_text(
