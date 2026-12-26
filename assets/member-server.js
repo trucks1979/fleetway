@@ -278,7 +278,10 @@
         if (pending() && !note && !warned) { warned = true; tell("Some changes are not saved yet. Press Log out again to leave without them."); return; }
         leaving = true; if (note) later(note);
         var go = function () { away(note ? "#login" : "#"); };
-        call("POST", "/api/logout", "{}").then(go, go);
+        call("POST", "/api/logout", "{}").then(go, function (e) {
+          if (note || e.status) { go(); return; }
+          leaving = false; tell("You are still logged in because the server could not be reached. Press Log out again.");
+        });
       });
     }
   };

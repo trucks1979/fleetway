@@ -118,7 +118,7 @@ def page(path, title, heading, desc, lead, body, parent=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="/assets/pages.css?v=1">
+<link rel="stylesheet" href="/assets/pages.css?v=2">
 <link rel="stylesheet" href="/assets/festive.css?v=2"><script src="/assets/festive.js?v=2"></script>
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
@@ -141,6 +141,7 @@ def page(path, title, heading, desc, lead, body, parent=None):
 <ul>{"".join('<li><a href="%s">%s</a></li>' % n for n in NAV)}<li><a href="/how-to-join/">How to join</a></li><li><a href="/#privacy">Privacy</a></li><li><a href="/#accessibility">Accessibility</a></li></ul>
 <p>Fleetpride is a recognition scheme for UK fleet operators. Questions? Call <a href="tel:03005550142">0300 555 0142</a> (Mon to Fri, 8.30am to 5pm) or email <a href="mailto:hello@fleetpride.co.uk">hello@fleetpride.co.uk</a>.</p>
 </div></footer>
+<script src="/assets/site-login.js?v=1"></script>
 </body>
 </html>
 """
