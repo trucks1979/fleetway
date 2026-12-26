@@ -20,6 +20,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://fleetpride.co.uk/#organization", "name": "Fleetpride", "url": "https://fleetpride.co.uk/", "logo": "https://fleetpride.co.uk/icon-512.png", "email": "hello@fleetpride.co.uk", "telephone": "+44 300 555 0142", "areaServed": "GB", "description": "Recognition scheme and published standard for UK fleet operators."}, {"@type": "WebSite", "@id": "https://fleetpride.co.uk/#website", "url": "https://fleetpride.co.uk/", "name": "Fleetpride", "inLanguage": "en-GB", "publisher": {"@id": "https://fleetpride.co.uk/#organization"}}]}</script>
 <!-- /seo -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%231a8070%22/%3E%3Cstop offset=%221%22 stop-color=%22%2334b39f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M18 33l9 9 19-20%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<script src="assets/member-session.js"></script>
 <script>(function(){try{if(localStorage.getItem("fm_seed_mp1"))return;localStorage.setItem("fm_seed_mp1","1");
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function off(n){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return iso(d)}
@@ -2349,7 +2350,7 @@ try{navigator.clipboard.writeText(code).then(done,fb)}catch(x){fb()}})})()</scri
 <h2>Your rights</h2>
 <p>Under UK data protection law you can ask to see, correct, delete, move or limit the use of your personal information, and you can object to how it is used. Email us and we will reply within one month. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a>.</p></section>
 <section id="lg-cookies"><h1>Cookies</h1>
-<p>This website does not set advertising or tracking cookies. It uses your browser's own storage to keep you logged in, remember your settings, save the records you add to the fleet tools and note which pages you have viewed. That information stays on your device. You can remove it at any time by clearing this site's data in your browser settings.</p></section>
+<p>This website does not set advertising or tracking cookies. It uses your browser's own storage to keep you logged in (for 30 minutes without activity, or 7 days if you choose to stay signed in), remember your settings, save the records you add to the fleet tools and note which pages you have viewed. That information stays on your device. You can remove it at any time with "Delete my records from this device" in the members area, or by clearing this site's data in your browser settings.</p></section>
 <section id="lg-accessibility"><h1>Accessibility</h1>
 <p>We want everyone to be able to use this website. It works on phones, tablets and computers, and you can enlarge the text in your browser. It has not yet had a formal accessibility audit.</p>
 <p>If you find something hard to use, or need information in another format, email <a href="mailto:hello@fleetpride.co.uk">hello@fleetpride.co.uk</a> or call 0300 555 0142 (Mon&ndash;Fri 8.30am&ndash;5pm).</p></section>
@@ -2531,7 +2532,7 @@ if(location.hash.slice(1)===a.dataset.in)window.scrollTo(0,0);else location.hash
 <h2>Welcome back</h2><p style="color:var(--muted);margin:4px 0 0">Log in to manage your accreditation.</p>
 <label for="le">Email or username</label><input id="le" type="text" autocomplete="username"><div class="err" data-for="le"></div>
 <label for="lp">Password</label><div class="pw"><input id="lp" type="password" autocomplete="current-password"><button type="button" data-eye="lp">Show</button></div><div class="err" data-for="lp"></div>
-<label class="ck"><input type="checkbox"> Keep me signed in</label>
+<label class="ck"><input type="checkbox" id="lkeep"> <span>Keep me signed in for 7 days. Leave this off on a shared computer.</span></label>
 <div class="wcsk lgsk"><button type="button" class="wcst" id="lgdemo">Click here to try the demo now!</button><svg viewBox="0 0 96 78" aria-hidden="true" focusable="false"><path d="M8 10C30 2 66 8 76 54" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M10 14C34 7 64 13 73 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><path d="M75 62L61 45M75 62L90 47" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <button class="btn" type="submit">Log in</button><div id="lo"></div>
 <p class="note"><a href="#" id="fp" style="text-decoration:underline">Forgot your password?</a></p>
@@ -3978,8 +3979,9 @@ hb[0].parentNode.appendChild(box)}
 [].forEach.call(hb,function(b){if(b.parentNode===(box&&box.parentNode)&&b.closest("#hm")===null)b.style.display=on?"none":""});
 if(box)box.style.display=on?"flex":"none";
 var tl=document.querySelector('.top nav a[href="#login"],.top nav a[href="#members"]');if(tl){tl.textContent=on?"Members area":"Member login";tl.setAttribute("href",on?"#members":"#login");tl.style.display=on?"none":""}}
-window.fmLogin=function(m){delete m.admin;m.at=Date.now();acTouch(m);mem=m;setM(m);hdr();location.hash=window.fmNext||"members";window.fmNext=null};
-function logout(){mem=null;setM(null);hdr();location.hash=""}
+window.fmLogin=function(m){delete m.admin;m.at=Date.now();var kp=$("lkeep");if(window.fmSession)window.fmSession.start(!!(kp&&kp.checked));acTouch(m);mem=m;setM(m);hdr();location.hash=window.fmNext||"members";window.fmNext=null};
+function logout(){mem=null;setM(null);if(window.fmSession)window.fmSession.end();window.fmNext=null;hdr();location.hash=""}
+window.fmLogout=logout;
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".lo2"))logout()});
 var BK="fm_bookings",cy=null,cm=0,sel="",bkMsg="";
 var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -4139,7 +4141,7 @@ h+='<div class="card mc chcard" id="mtrf"></div>';
 h+=caCard()+'<div class="card mc chcard" id="mcac"></div>';
 h+='<h2 class="mdvh">DVSA Reports</h2><div class="mdvg"><div class="card mc chcard" id="mdv0"></div><div class="card mc chcard" id="mdv1"></div><div class="card mc chcard" id="mdv2"></div></div>';
 h+='<div class="mgrid">'+(m.admin?'':'<div class="card mc"><h2>Your member discounts</h2><p class="ofdm">THESE ARE DUMMY PROMO OFFERS ONLY</p>'+[["RAC","10% off fleet breakdown cover"],["Aviva","5% off commercial insurance"],["Pure Gym","10% off gym membership"],["Harvester","15% member discount"]].map(function(d){return'<div class="mitem"><b>'+d[0]+'</b><span>'+d[1]+'</span></div>'}).join("")+'<p style="margin:12px 0 0"><a href="#member-offers" style="color:var(--brand);font-weight:700">See all member benefits →</a></p></div>');
-h+=(m.admin?'':'<div class="card mc"><h2>Your account</h2><dl class="mkv"><dt>Name</dt><dd>'+esc(nameOf(m))+'</dd>'+(m.company?'<dt>Company</dt><dd>'+esc(m.company)+'</dd>':"")+'<dt>Role</dt><dd>'+esc(window.fmRoleOf(m.email))+'</dd><dt>Email</dt><dd>'+esc(m.email)+'</dd></dl><button type="button" class="btn o lo2" style="cursor:pointer;font:inherit;font-weight:700">Log out</button><p class="note" style="text-align:left">Demo account: nothing is sent or stored on a server.</p></div>')+'</div>';
+h+=(m.admin?'':'<div class="card mc"><h2>Your account</h2><dl class="mkv"><dt>Name</dt><dd>'+esc(nameOf(m))+'</dd>'+(m.company?'<dt>Company</dt><dd>'+esc(m.company)+'</dd>':"")+'<dt>Role</dt><dd>'+esc(window.fmRoleOf(m.email))+'</dd><dt>Email</dt><dd>'+esc(m.email)+'</dd></dl><button type="button" class="btn o lo2" style="cursor:pointer;font:inherit;font-weight:700">Log out</button><p class="note" style="text-align:left">Demo account: your records are saved in this browser, not on a server, and are not password protected. Please don\'t enter real drivers\' details.</p><button type="button" class="btn o" data-fmclear="" style="margin-top:14px;cursor:pointer;font:inherit;font-weight:700">Delete my records from this device</button></div>')+'</div>';
 if(m.admin)h+='<div class="card mc" style="margin-top:18px"><h2>Admin: First Assessment bookings</h2><div id="bkwrap">'+bkInner()+'</div></div>';
 $("mcontent").innerHTML=h;
 if(window.fmChart&&$("mmot"))window.fmChart($("mmot"),"MOT results at a glance",rd("fm_mot").map(function(x){return{r:x.r,n:days(x.d)}}),30,["Valid","Due soon","Expired"]);

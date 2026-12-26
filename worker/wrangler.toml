@@ -3,4 +3,4 @@ main = "mot-proxy.js"
 compatibility_date = "2025-01-01"
 
 [vars]
-ALLOWED_ORIGIN = "*"
+ALLOWED_ORIGIN = "https://fleetpride.co.uk,https://www.fleetpride.co.uk,https://admin.fleetpride.co.uk"
