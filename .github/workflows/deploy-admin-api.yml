@@ -2,7 +2,7 @@ name: Deploy admin API
 on:
   push:
     branches: [main]
-    paths: ["backend/**"]
+    paths: ["backend/**", ".github/workflows/deploy-admin-api.yml"]
 permissions:
   contents: write
 jobs:
@@ -20,16 +20,18 @@ jobs:
           SETUP_TOKEN: ${{ secrets.SETUP_TOKEN }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
         run: |
+          # --config matters: without it wrangler finds the website's wrangler.jsonc in the folder above and deploys that instead.
           set +e
           R=../deploy-report.txt; : > $R
-          npx wrangler@3 r2 bucket create fleetpride-evidence > /tmp/r2.txt 2>&1; c=$?
+          npx wrangler@3 --config wrangler.toml r2 bucket create fleetpride-evidence > /tmp/r2.txt 2>&1; c=$?
           grep -qi "already exists" /tmp/r2.txt && c=0
           echo "r2 bucket: exit $c" >> $R; [ $c -ne 0 ] && grep -v -i -E "wrangler|warn|update|---|^$" /tmp/r2.txt | head -c 400 >> $R
-          npx wrangler@3 d1 execute fleetpride --remote --file=schema.sql > /tmp/s.txt 2>&1; echo "schema: exit $?" >> $R
-          npx wrangler@3 deploy > /tmp/d.txt 2>&1; echo "deploy: exit $?" >> $R
+          npx wrangler@3 --config wrangler.toml d1 execute fleetpride --remote --file=schema.sql > /tmp/s.txt 2>&1; echo "schema: exit $?" >> $R
+          npx wrangler@3 --config wrangler.toml deploy > /tmp/d.txt 2>&1; echo "deploy: exit $?" >> $R
           grep -i -E "error|custom domain|api.fleetpride|Deployed|Uploaded" /tmp/d.txt | grep -v -i token | head -c 800 >> $R
-          if [ -n "$SETUP_TOKEN" ]; then printf %s "$SETUP_TOKEN" | npx wrangler@3 secret put SETUP_TOKEN > /dev/null 2>&1; echo "SETUP_TOKEN secret set: exit $?" >> $R; else echo "SETUP_TOKEN repo secret missing" >> $R; fi
-          if [ -n "$RESEND_API_KEY" ]; then printf %s "$RESEND_API_KEY" | npx wrangler@3 secret put RESEND_API_KEY > /dev/null 2>&1; echo "RESEND_API_KEY secret set: exit $?" >> $R; else echo "RESEND_API_KEY not provided (invite links will be shown instead of emailed)" >> $R; fi
+          if [ -n "$SETUP_TOKEN" ]; then printf %s "$SETUP_TOKEN" | npx wrangler@3 --config wrangler.toml secret put SETUP_TOKEN > /dev/null 2>&1; echo "SETUP_TOKEN secret set: exit $?" >> $R; else echo "SETUP_TOKEN repo secret missing" >> $R; fi
+          if [ -n "$RESEND_API_KEY" ]; then printf %s "$RESEND_API_KEY" | npx wrangler@3 --config wrangler.toml secret put RESEND_API_KEY > /dev/null 2>&1; echo "RESEND_API_KEY secret set: exit $?" >> $R; else echo "RESEND_API_KEY not provided (invite links will be shown instead of emailed)" >> $R; fi
+          npx wrangler@3 --config wrangler.toml secret delete SETUP_TOKEN --name fleetway > /tmp/x.txt 2>&1 < /dev/null; echo "remove stray secret from website worker: exit $?" >> $R; tail -c 300 /tmp/x.txt >> $R
           sleep 20
           echo "live check: $(curl -s -m 20 -o /dev/null -w '%{http_code}' https://api.fleetpride.co.uk/api/public/settings)" >> $R
       - name: Commit report
