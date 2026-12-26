@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="A fleet manager and a Fleetpride adviser shaking hands in front of a lorry">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8f2"/><stop offset="1" stop-color="#fff3dc"/></linearGradient></defs>
+<rect width="400" height="240" fill="url(#s)"/>
+<circle cx="345" cy="42" r="20" fill="#ffd277"/>
+<g fill="#fff"><rect x="24" y="30" width="62" height="14" rx="7"/><rect x="40" y="20" width="32" height="18" rx="9"/><rect x="262" y="22" width="46" height="11" rx="5.500"/></g>
+<path d="M0 178Q70 140 150 170T400 160V240H0Z" fill="#9ed9b4"/>
+<rect y="196" width="400" height="44" fill="#5b6b78"/><path d="M0 220H400" stroke="#fff" stroke-width="4" stroke-dasharray="26 18" opacity=".7"/>
+<!-- lorry -->
+<rect x="66" y="62" width="196" height="118" rx="8" fill="#fff"/><rect x="66" y="126" width="196" height="16" fill="#ffb43a"/>
+<path d="M268 92H312Q320 92 324 99L342 134Q344 138 344 143V180H268Z" fill="#1fa58f"/><path d="M284 104H309L323 134H284Z" fill="#d5f1f7"/>
+<rect x="62" y="178" width="284" height="10" rx="4" fill="#2b3a45"/><rect x="334" y="160" width="10" height="9" rx="3" fill="#ffd277"/>
+<g fill="#24303a"><circle cx="92" cy="194" r="16"/><circle cx="128" cy="194" r="16"/><circle cx="312" cy="194" r="16"/></g><g fill="#cfd8de"><circle cx="92" cy="194" r="6"/><circle cx="128" cy="194" r="6"/><circle cx="312" cy="194" r="6"/></g>
+<!-- fleet manager, left -->
+<path d="M80 240V152Q80 118 114 116H138Q168 118 168 152V240Z" fill="#2f5f8f"/>
+<path d="M90 240V140Q92 119 112 116L126 138L140 116Q157 119 158 140V240Z" fill="#ffc61a"/>
+<path d="M112 116L126 138L140 116Z" fill="#fff"/>
+<path d="M104 118V240M148 118V240M90 196H158" stroke="#eef3f5" stroke-width="8"/>
+<rect x="116" y="94" width="20" height="28" rx="9" fill="#c98a5e"/>
+<circle cx="127" cy="78" r="25" fill="#dd9f72"/><circle cx="103" cy="81" r="5" fill="#dd9f72"/>
+<path d="M101 77Q97 48 126 47Q154 47 153 70Q138 71 126 62Q116 70 109 70Q107 77 101 77Z" fill="#4a2f22"/>
+<circle cx="132" cy="77" r="2.600" fill="#2b2b2b"/><circle cx="145" cy="77" r="2.600" fill="#2b2b2b"/><path d="M130 88Q138 96 146 87" fill="none" stroke="#7a3f22" stroke-width="2.600" stroke-linecap="round"/>
+<!-- adviser, right -->
+<path d="M232 240V152Q232 118 262 116H288Q320 118 320 152V240Z" fill="#14564c"/>
+<path d="M260 116L274 150L288 116Z" fill="#fff"/><path d="M260 116L274 152L262 168L250 120ZM288 116L274 152L286 168L300 120Z" fill="#0f463e"/>
+<path d="M243 84Q236 44 274 45Q312 45 307 86Q312 112 302 122H288V80H262V100Q246 104 243 84Z" fill="#2a1a16"/>
+<rect x="264" y="94" width="20" height="27" rx="9" fill="#7a4a30"/>
+<circle cx="273" cy="78" r="24" fill="#946041"/>
+<path d="M248 78Q246 50 274 50Q301 50 299 82Q288 78 280 62Q268 76 248 78Z" fill="#2a1a16"/>
+<circle cx="256" cy="80" r="2.600" fill="#1d1513"/><circle cx="269" cy="80" r="2.600" fill="#1d1513"/><path d="M257 90Q264 97 272 90" fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/>
+<circle cx="297" cy="138" r="8" fill="#ffb43a"/><path d="M293 138L296 141L301 135" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- arms -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M246 142L240 184L222 179" stroke="#0f463e" stroke-width="23"/>
+<path d="M153 142L158 185L176 180" stroke="#264f79" stroke-width="23"/>
+</g>
+<path d="M208 167L216 165L219 189L210 189Z" fill="#fff"/><path d="M181 168L189 167L191 189L183 191Z" fill="#fff"/>
+<!-- clasped hands -->
+<g transform="translate(200 178) scale(1.25) translate(-200 -178)">
+<path d="M212 168Q202 163 194 168L186 176Q184 184 191 188L206 190Q212 190 213 187Z" fill="#946041"/>
+<path d="M187 169Q196 163 203 168L213 175Q216 179 212 181L203 178Q208 184 203 187Q197 191 189 188Z" fill="#dd9f72"/>
+<path d="M196 170.500L204 176M194 176L202 180" fill="none" stroke="#b97a50" stroke-width="1.300" stroke-linecap="round"/>
+</g>
+</svg>
