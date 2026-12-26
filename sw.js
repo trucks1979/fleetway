@@ -1,5 +1,5 @@
 /* Fleetpride service worker: lets the site install as an app and open offline. */
-const VERSION = 'fleetpride-v3';
+const VERSION = 'fleetpride-v4';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

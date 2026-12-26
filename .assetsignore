@@ -1,0 +1,15 @@
+# Kept in the repository but never published on the website.
+.assetsignore
+.gitignore
+.github
+.git
+.wrangler
+node_modules
+README.md
+wrangler.jsonc
+wrangler.toml
+deploy-report.txt
+backend
+worker
+scripts
+mot/fleet.txt
