@@ -1726,8 +1726,9 @@ body.whymode :is(.top,header.main,#whyview,footer) .wrap{max-width:none!importan
 <section id="levels" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Two levels of recognition</h2>
 <p class="lead">A simple, straightforward reward for running your fleet well: Our qualified and experienced auditors will assess your fleet and the fleet management system and you will be awarded one of our reward levels. You will also be provided with a detailed assessment report giving you clear guidance and support (if applicable) on how to progress to our Fleetpride Plus recognition level.</p>
-<div class="tabs" role="tablist">
+<div class="tabs" role="tablist" aria-label="Compare the levels">
 <button role="tab" aria-selected="true" data-t="0">Fleetpride</button>
+<span class="lvcmp" aria-hidden="true"><b>Compare <i>the levels</i></b><svg viewBox="0 0 170 34" focusable="false"><path d="M5 25C38 5 112 1 156 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 28C44 9 110 6 152 21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/><path d="M163 24L144 30M163 24L149 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <button role="tab" aria-selected="false" data-t="1">Fleetpride Plus</button></div>
 <div class="tier"><div><h3 id="tt" style="margin:0;font-size:24px"></h3><p id="td" style="color:var(--muted);margin:6px 0 0"></p><ul id="tl"></ul></div>
 <div class="badge" id="tb"></div></div>
@@ -9331,6 +9332,16 @@ body[class*="mode"] header.main .hstd{display:none!important}
 @media(max-width:700px){header.main .hstd{display:none!important}header.main .trydemo{flex:0 1 252px;min-width:0}header.main .rtrain{justify-content:flex-end}}
 @media(min-width:981px){body:not([class*="mode"]) header.main .hstd svg{width:clamp(170px,calc((100vw - 586px)*.4315),219.4px)}body:not([class*="mode"]) header.main .trydemo svg{width:clamp(224px,calc((100vw - 586px)*.5685),289px)}}
 @media(min-width:701px) and (max-width:980px){header.main .logo{flex:none}header.main .logo small{white-space:nowrap}body:not([class*="mode"]) header.main .hstd svg{width:clamp(185px,calc((100vw - 272px)*.4315),219.4px)}body:not([class*="mode"]) header.main .trydemo svg{width:clamp(243px,calc((100vw - 272px)*.5685),289px)}}
+</style>
+<style id="lvcmpcss">
+/* Handwritten note and arrow between the two level buttons, as on the log-in page */
+#levels .tabs{align-items:flex-end}
+#levels .lvcmp{display:flex;flex-direction:column;align-items:center;flex:none;width:176px;color:#b8620a;pointer-events:none;margin:0 2px 2px}
+#levels .lvcmp b{font:700 28px/1 "Caveat","Segoe Print","Bradley Hand","Comic Sans MS",cursive;transform:rotate(-3deg);white-space:nowrap}
+#levels .lvcmp i{font-style:normal}
+#levels .lvcmp svg{display:block;width:100%;height:auto;margin-top:-1px}
+@media(max-width:480px){#levels .tabs{flex-wrap:nowrap;gap:6px}#levels .tabs button{flex:none;padding:7px 13px;white-space:nowrap}#levels .lvcmp{flex:1 1 60px;width:auto;min-width:0;max-width:130px;margin:0 0 4px}#levels .lvcmp b{font-size:22px;line-height:.9;text-align:center}#levels .lvcmp i{display:block}#levels .lvcmp svg{margin-top:3px}}
+@media(max-width:345px){#levels .tabs button{padding:7px 9px}#levels .lvcmp b{font-size:19px}}
 </style>
 </body>
 </html>
