@@ -2,8 +2,15 @@ r2 bucket: exit 0
 schema: exit 0
 deploy: exit 0
   Please update to the latest version to prevent critical errors.
-Uploaded fleetway (1.91 sec)
-Deployed fleetway triggers (0.17 sec)
+Uploaded fleetpride-admin-api (1.22 sec)
+Deployed fleetpride-admin-api triggers (0.23 sec)
 SETUP_TOKEN secret set: exit 0
 RESEND_API_KEY not provided (invite links will be shown instead of emailed)
+remove stray secret from website worker: exit 1
+' not found. Please use a different name and try again. [code: 10056]
+  
+  If you think this is a bug, please open an issue at: [4mhttps://github.com/cloudflare/workers-sdk/issues/new/choose[0m
+
+
+🪵  Logs were written to "/home/runner/.config/.wrangler/logs/wrangler-2026-12-26_10-18-13_934.log"
 live check: 200
