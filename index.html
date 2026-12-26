@@ -2600,6 +2600,7 @@ if(!(a&&b))return;
 var sus=false;try{JSON.parse(localStorage.getItem("fm_accounts")||"[]").forEach(function(z){if(z&&z.email===e1.toLowerCase()&&z.suspended)sus=true})}catch(x){}
 if(sus&&!isU){err("lp","This account has been suspended. Please contact your administrator.");return}
 var DM={"fleet@northwayhaulage.example":["001d8ed5dca11bdb2be6dd8d6c2892c60866e0bd8e021775379e486cb551000b","Sarah Mitchell","Northway Haulage Ltd"],"transport@pennineparcels.example":["0f807b5020d75718bd13af6ceb1b2538b9e8400253634b4e4a63808eda16bf22","David Okafor","Pennine Parcels Ltd"],"ops@cityscapeconstruction.example":["70406e2f02c308d0f8aa7509ddde9fe27b1fd9ccbc9fa16692b4372adcaef801","Priya Shah","Cityscape Construction Ltd"]},dm=DM[e1.toLowerCase()];
+if(dm&&window.fmServer){err("lp","You are logged in to your own account. Log out first, then try the sample account.");return}
 if(!isU&&!dm){var sb=FL.querySelector('button[type="submit"]'),sk=document.getElementById("lkeep"),kp=!!(sk&&sk.checked);sb.disabled=true;sb.textContent="Logging in\u2026";
 window.fmServerLogin(e1,p,kp).then(function(){if(window.fmSession)window.fmSession.start(kp);document.getElementById("lp").value="";location.replace(location.pathname+location.search+"#"+(window.fmNext||"members"));location.reload()},function(x){sb.disabled=false;sb.textContent="Log in";err("lp",x.message)});return}
 function bad(){err("lp","Incorrect username or password")}
@@ -3972,7 +3973,7 @@ function days(s){var t=new Date();t.setHours(0,0,0,0);return Math.round((new Dat
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function when(n){return n<0?"expired "+Math.abs(n)+" day"+(Math.abs(n)===1?"":"s")+" ago":n===0?"due today":n+" day"+(n===1?"":"s")+" left"}
 var wheel=document.querySelector("header.main .btn.wh svg");
-function hdr(){var m=getMem(),on=!!m,hb=document.querySelectorAll("header.main .btn.wh"),box=$("hm");
+function hdr(){var m=getMem(),on=!!m,hb=document.querySelectorAll("header.main .btn.wh:not(.trydemo)"),box=$("hm");
 if(!box&&hb.length){box=document.createElement("span");box.id="hm";box.style.cssText="display:none;gap:10px;align-items:center";
 box.innerHTML='<a class="btn wh" href="#members">'+(wheel?wheel.outerHTML:"")+'Members area</a><button type="button" class="btn o lo2" style="cursor:pointer;font:inherit;font-weight:700;padding:10px 20px">Log out</button>';
 hb[0].parentNode.appendChild(box)}
@@ -4813,7 +4814,7 @@ body.dcmode>footer{margin-top:auto}
 @media(max-width:700px){.wrap:not(.wrap .wrap):not(#_a):not(#_b){padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important}}
 #demobn .dbi{max-width:none;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
 @media(max-width:700px){#demobn .dbi{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
-body:is(.membermode,.fleetmode,.fmgrmode,.drvhomemode,.drivermode,.tmmode,.tsmode,.trainmode,.offmode,.mkmode,.dcmode,.nwnmode,.acmode,.admmode) header.main #hm a.btn.wh[href="#members"]{display:none!important}
+body:is(.membermode,.fleetmode,.fmgrmode,.drvhomemode,.drivermode,.tmmode,.tsmode,.trainmode,.offmode,.mkmode,.dcmode,.nwnmode,.acmode,.admmode) header.main :is(#hm a.btn.wh[href="#members"],.trydemo){display:none!important}
 header.main{position:relative}
 /* phone contrast fixes: darker accent text, darker badge fills, brighter text on dark banners */
 @media(max-width:760px){
@@ -6967,7 +6968,8 @@ setInterval(function(){if(!v.offsetParent&&!v.paused){v.pause();v.currentTime=0}
 var K="fm_hidden",was=false;
 var F=[
 {g:"Header and top bar",i:[
-["login","Log in button","The yellow Log in button in the header of the home page.",['header.main a.btn.wh[href="#login"]']],
+["login","Log in button","The yellow Log in button in the header of the home page.",['header.main a.btn.wh[href="#login"]:not(.trydemo)']],
+["trydemo","Try the sample account button","The yellow TRY THE SAMPLE ACCOUNT button in the header.",['header.main .trydemo']],
 ["signup","Join now button","The yellow Join now button in the header of the home page.",['header.main a.btn.wh[href="#signup"]']],
 ["toplogin","Member login link","The Member login link in the top bar.",['.top nav a[href="#login"]','.top nav a[href="#members"]']],
 ["tophelp","Help and Contact links","The Help and Contact links in the top bar.",['.top nav a[href^="mailto:"]']],
