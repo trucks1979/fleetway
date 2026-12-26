@@ -1,5 +1,5 @@
 /* Fleetpride service worker: lets the site install as an app and open offline. */
-const VERSION = 'fleetpride-v4';
+const VERSION = 'fleetpride-v5';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -19,14 +19,19 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;                 // fonts etc. go straight to the network
-  if (req.headers.has('range') || /\.(mp4|webm|pdf)$/i.test(url.pathname)) return; // never cache video or PDFs
+  if (req.headers.has('range') || /\.(mp4|webm|pdf|docx)$/i.test(url.pathname)) return; // never cache video or documents
 
   // Pages: network first so updates arrive, cached copy when offline.
   if (req.mode === 'navigate') {
+    const home = url.pathname === '/' || url.pathname === '/index.html';
     e.respondWith(
       fetch(req)
-        .then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put('index.html', copy)); return res; })
-        .catch(() => caches.match('index.html').then((r) => r || caches.match('./')))
+        .then((res) => {
+          // Only the home page is the offline copy; other pages are kept under their own address.
+          if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(home ? 'index.html' : req, copy)); }
+          return res;
+        })
+        .catch(() => (home ? Promise.resolve() : caches.match(req)).then((r) => r || caches.match('index.html')).then((r) => r || caches.match('./')))
     );
     return;
   }

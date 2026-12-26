@@ -11,3 +11,6 @@ Serve over HTTPS (or localhost) for installing to work. Change `VERSION` in `sw.
 ## Hosting on Cloudflare Pages
 `_headers` sets security headers (HSTS, CSP, frame blocking). Cloudflare Pages reads it automatically; GitHub Pages ignores it.
 Connect this repo in Cloudflare (Workers & Pages > Create > Pages > Connect to Git), build command blank, output directory `/`.
+
+## Pages for search engines
+Search engines treat `#` addresses as one page, so the main topics also have their own pages (`/fees/`, `/fleet-standard/` and so on). `python3 scripts/build_pages.py` rebuilds them and `sitemap.xml`. Run it after changing the Standard or the fees in `index.html`; other wording is in the script. Keep `index.html` under 2 MB by linking to files in `assets/` instead of embedding them.
