@@ -1,6 +1,8 @@
 import { ADMIN_HTML, ADMIN_JS, ADMIN_CSS, SETPW_HTML, SETPW_JS } from "./ui.js";
 
-const SESSION_DAYS = 14, INVITE_DAYS = 7, PBKDF2_ITER = 100000, MAX_FILE = 10 * 1024 * 1024;
+/* Sessions: "k" tokens last 7 days (Keep me signed in). "s" tokens end after IDLE without use, or HARD in total. */
+const KEEP_MS = 7 * 86400000, IDLE_MS = 35 * 60000, STAFF_IDLE_MS = 2 * 3600000, HARD_MS = 12 * 3600000;
+const INVITE_DAYS = 7, PBKDF2_ITER = 100000, MAX_FILE = 10 * 1024 * 1024;
 const EXT = /\.(pdf|docx?|xlsx?|csv|txt|png|jpe?g|zip)$/i;
 const enc = new TextEncoder();
 const now = () => Date.now();
@@ -19,15 +21,16 @@ class HttpError extends Error { constructor(status, msg) { super(msg); this.stat
 const bad = (m, s = 400) => { throw new HttpError(s, m); };
 
 function allowed(env) { return (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean); }
+const staffPath = (req) => /^\/api\/(admin|setup)(\/|$)/.test(new URL(req.url).pathname);
 function headers(req, env, extra = {}) {
   const h = new Headers({
     "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer",
     "Strict-Transport-Security": "max-age=31536000; includeSubDomains", ...extra,
   });
   const o = req.headers.get("Origin");
-  if (o && allowed(env).includes(o)) {
+  if (o && allowed(env).includes(o) && !staffPath(req)) {
     h.set("Access-Control-Allow-Origin", o); h.set("Access-Control-Allow-Credentials", "true"); h.append("Vary", "Origin");
-    h.set("Access-Control-Allow-Headers", "Content-Type,X-FP,X-Filename"); h.set("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
+    h.set("Access-Control-Allow-Headers", "Content-Type,X-FP,X-Filename,X-File-Id"); h.set("Access-Control-Max-Age", "7200"); h.set("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
   }
   return h;
 }
@@ -42,16 +45,22 @@ async function log(env, req, actor, action, target = "", detail = "") {
 }
 
 function cookie(name, req) { const c = req.headers.get("Cookie") || ""; const m = c.split(/;\s*/).find((x) => x.startsWith(name + "=")); return m ? m.slice(name.length + 1) : ""; }
-const sessCookie = (v, days) => `fp_session=${v}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${days * 86400}`;
+const sessCookie = (v, maxAge) => `fp_session=${v}; HttpOnly; Secure; SameSite=Lax; Path=/${maxAge === undefined ? "" : `; Max-Age=${maxAge}`}`;
 
 async function auth(req, env) {
   const t = cookie("fp_session", req); if (!t) return null;
-  const r = await env.DB.prepare("SELECT u.id,u.email,u.name,u.company,u.role,u.active,s.expires FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?").bind(await sha(t)).first();
+  const r = await env.DB.prepare("SELECT u.id,u.email,u.name,u.company,u.role,u.active,s.expires,s.created_at started,s.token_hash FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?").bind(await sha(t)).first();
   if (!r || r.expires < now() || !r.active) return null;
+  if (t[0] === "s") {
+    const until = Math.min(now() + (r.role === "member" ? IDLE_MS : STAFF_IDLE_MS), r.started + HARD_MS);
+    if (until - r.expires > 60000) await env.DB.prepare("UPDATE sessions SET expires=? WHERE token_hash=?").bind(until, r.token_hash).run();
+  }
   return r;
 }
 function needStaff(u, roles) { if (!u) bad("Sign in required", 401); if (!roles.includes(u.role)) bad("Not allowed", 403); }
 function csrf(req, env) {
+  const from = req.headers.get("Origin");
+  if (from && staffPath(req) && from !== new URL(req.url).origin) bad("Not allowed from this address", 403);
   if (req.method === "GET" || req.method === "HEAD" || req.method === "OPTIONS") return;
   if (req.headers.get("X-FP") !== "1") bad("Missing request header", 403);
   const o = req.headers.get("Origin");
@@ -61,15 +70,17 @@ async function body(req, max = 600000) {
   const t = await req.text(); if (t.length > max) bad("Request too large", 413);
   try { return JSON.parse(t || "{}"); } catch { bad("Invalid JSON"); }
 }
+const decode = (s) => { try { return decodeURIComponent(s || ""); } catch { bad("Bad file name"); } };
 const emailOk = (e) => typeof e === "string" && e.length <= 120 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 const pwOk = (p) => typeof p === "string" && p.length >= 12 && p.length <= 200;
+const cleanText = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u0008\u000b-\u001f]/g, "").slice(0, n); /* keeps line breaks */
 const clean = (s, n = 100) => String(s == null ? "" : s).replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n);
 const pub = (u) => ({ id: u.id, email: u.email, name: u.name, company: u.company, role: u.role, active: !!u.active, createdAt: u.created_at, lastLogin: u.last_login });
 
-async function throttle(env, key) {
+async function throttle(env, key, max = 8) {
   const since = now() - 15 * 60000;
   const r = await env.DB.prepare("SELECT COUNT(*) c FROM login_attempts WHERE key=? AND ts>?").bind(key, since).first();
-  if (r.c >= 8) bad("Too many attempts. Try again in 15 minutes.", 429);
+  if (r.c >= max) bad("Too many attempts. Try again in 15 minutes.", 429);
 }
 const fail = (env, key) => env.DB.prepare("INSERT INTO login_attempts(key,ts) VALUES(?,?)").bind(key, now()).run();
 
@@ -105,19 +116,21 @@ H["POST /api/setup"] = async ({ req, env }) => {
 H["POST /api/login"] = async ({ req, env }) => {
   const b = await body(req, 2000);
   const email = clean(b.email, 120).toLowerCase(), key = email + "|" + ip(req);
-  await throttle(env, key); await throttle(env, "ip|" + ip(req));
+  await throttle(env, key); await throttle(env, "ip|" + ip(req), 20); await throttle(env, "email|" + email, 30);
   const u = await env.DB.prepare("SELECT * FROM users WHERE email=?").bind(email).first();
   let ok = false;
   if (u && u.pw_hash && u.active && typeof b.password === "string") ok = same(await hashPw(b.password, u.pw_salt), u.pw_hash);
   else await hashPw(String(b.password || ""), rnd(16)); /* keep timing similar */
-  if (!ok) { await fail(env, key); await fail(env, "ip|" + ip(req)); await log(env, req, email, "login.failed"); bad("Email or password not recognised", 401); }
-  const tok = rnd(32);
-  await env.DB.prepare("INSERT INTO sessions(token_hash,user_id,expires,created_at,ip) VALUES(?,?,?,?,?)").bind(await sha(tok), u.id, now() + SESSION_DAYS * 86400000, now(), ip(req)).run();
+  if (!ok) { await fail(env, key); await fail(env, "ip|" + ip(req)); await fail(env, "email|" + email); await log(env, req, email, "login.failed"); bad("Email or password not recognised", 401); }
+  const o = req.headers.get("Origin");
+  if (u.role !== "member" && o && o !== new URL(req.url).origin) bad(`Staff accounts sign in at ${new URL(req.url).origin}/admin`, 403);
+  const keep = b.keep === true && u.role === "member", tok = (keep ? "k" : "s") + rnd(32);
+  await env.DB.prepare("INSERT INTO sessions(token_hash,user_id,expires,created_at,ip) VALUES(?,?,?,?,?)").bind(await sha(tok), u.id, now() + (keep ? KEEP_MS : u.role === "member" ? IDLE_MS : STAFF_IDLE_MS), now(), ip(req)).run();
   await env.DB.prepare("UPDATE users SET last_login=? WHERE id=?").bind(now(), u.id).run();
   await env.DB.prepare("DELETE FROM sessions WHERE expires<?").bind(now()).run();
   await env.DB.prepare("DELETE FROM login_attempts WHERE ts<?").bind(now() - 86400000).run();
   await log(env, req, email, "login.ok");
-  return { user: pub(u), _cookie: sessCookie(tok, SESSION_DAYS) };
+  return { user: pub(u), _cookie: sessCookie(tok, keep ? KEEP_MS / 1000 : undefined) };
 };
 
 H["POST /api/logout"] = async ({ req, env }) => {
@@ -148,6 +161,7 @@ H["POST /api/password"] = async ({ req, env, user }) => {
   if (!same(await hashPw(String(b.current || ""), u.pw_salt), u.pw_hash)) bad("Current password is wrong", 403);
   const salt = rnd(16);
   await env.DB.prepare("UPDATE users SET pw_hash=?,pw_salt=? WHERE id=?").bind(await hashPw(b.password, salt), salt, user.id).run();
+  await env.DB.prepare("DELETE FROM sessions WHERE user_id=? AND token_hash<>?").bind(user.id, user.token_hash).run();
   await log(env, req, user.email, "password.changed");
   return { ok: true };
 };
@@ -204,8 +218,10 @@ H["DELETE /api/admin/users/:id"] = async ({ req, env, user, p }) => {
   needStaff(user, ["admin"]);
   const id = +p.id; if (id === user.id) bad("You cannot delete your own account");
   const u = await env.DB.prepare("SELECT * FROM users WHERE id=?").bind(id).first(); if (!u) bad("No such user", 404);
-  const fl = await env.DB.prepare("SELECT id FROM files WHERE user_id=?").bind(id).all();
-  for (const f of fl.results) await env.EVIDENCE.delete(`${id}/${f.id}`);
+  for (const prefix of [`${id}/`, `m/${id}/`]) {
+    let page;
+    do { page = await env.EVIDENCE.list({ prefix }); if (page.objects.length) await env.EVIDENCE.delete(page.objects.map((x) => x.key)); } while (page.truncated);
+  }
   await env.DB.prepare("DELETE FROM users WHERE id=?").bind(id).run();
   await log(env, req, user.email, "user.deleted", u.email);
   return { ok: true };
@@ -237,7 +253,7 @@ function cleanAnswers(a) {
   for (const k of Object.keys(a).slice(0, 200)) {
     if (!/^[A-Z]{1,2}\d{1,2}\.\d{1,2}$/.test(k)) continue;
     const x = a[k] || {};
-    out[k] = { t: clean(x.t, 4000).slice(0, 4000), ok: !!x.ok };
+    out[k] = { t: cleanText(x.t, 4000), ok: !!x.ok };
   }
   return out;
 }
@@ -250,7 +266,7 @@ async function loadAssessment(env, uid) {
   for (const k of Object.keys(ans)) out[k] = { ...ans[k], f: [], r: "", c: "", by: "", at: 0 };
   for (const f of fl.results) { (out[f.clause] = out[f.clause] || { t: "", ok: false, f: [], r: "", c: "", by: "", at: 0 }).f.push({ id: f.id, name: f.name, type: f.type, size: f.size }); }
   for (const r of rv.results) { const o = (out[r.clause] = out[r.clause] || { t: "", ok: false, f: [], r: "", c: "", by: "", at: 0 }); o.r = r.rating || ""; o.c = r.comment; o.by = r.reviewer || ""; o.at = r.ts; }
-  return { v: 1, level: a ? a.level : "fleetpride", d: a ? JSON.parse(a.details) : {}, status: a ? a.status : "draft", submittedAt: a && a.submitted_at, auditedAt: a && a.audited_at, a: out };
+  return { v: 1, level: a ? a.level : "fleetpride", d: a ? JSON.parse(a.details) : {}, status: a ? a.status : "draft", savedAt: a ? a.updated_at : null, submittedAt: a && a.submitted_at, auditedAt: a && a.audited_at, a: out };
 }
 H["GET /api/assessment"] = async ({ env, user }) => { needStaff(user, ["member", "admin", "auditor"]); return await loadAssessment(env, user.id); };
 H["PUT /api/assessment"] = async ({ req, env, user }) => {
@@ -270,7 +286,7 @@ H["POST /api/assessment/submit"] = async ({ req, env, user }) => {
   if (!a) bad("Save your answers first");
   if (a.status !== "draft") bad("Already submitted", 409);
   const ans = JSON.parse(a.answers), n = Object.values(ans).filter((x) => x.ok && x.t.trim()).length;
-  if (n < 100) bad(`Only ${n} sub-clauses are confirmed. Answer and tick every one first.`);
+  if (n < (a.level === "plus" ? 164 : 140)) bad(`Only ${n} sub-clauses are confirmed. Answer and tick every one first.`);
   await env.DB.prepare("UPDATE assessments SET status='submitted',submitted_at=?,updated_at=? WHERE user_id=?").bind(now(), now(), user.id).run();
   await log(env, req, user.email, "assessment.submitted", user.email);
   return { ok: true };
@@ -280,13 +296,14 @@ H["PUT /api/files/:clause"] = async ({ req, env, user, p }) => {
   if (!/^[A-Z]{1,2}\d{1,2}\.\d{1,2}$/.test(p.clause)) bad("Bad clause");
   const a = await env.DB.prepare("SELECT status FROM assessments WHERE user_id=?").bind(user.id).first();
   if (a && a.status !== "draft") bad("Assessment is locked", 409);
-  const name = clean(decodeURIComponent(req.headers.get("X-Filename") || ""), 120).replace(/[\\/]/g, "_");
+  const name = clean(decode(req.headers.get("X-Filename")), 120).replace(/[\\/]/g, "_");
   if (!name || !EXT.test(name)) bad("That file type is not allowed");
   const len = +req.headers.get("Content-Length") || 0; if (len > MAX_FILE) bad("File is over 10 MB", 413);
   const cnt = await env.DB.prepare("SELECT COUNT(*) c FROM files WHERE user_id=?").bind(user.id).first();
   if (cnt.c >= 300) bad("File limit reached", 409);
   const buf = await req.arrayBuffer(); if (buf.byteLength > MAX_FILE || !buf.byteLength) bad("File is empty or over 10 MB", 413);
-  const id = rnd(12), type = clean(req.headers.get("Content-Type") || "application/octet-stream", 80);
+  const want = req.headers.get("X-File-Id") || "", id = /^f[a-z0-9]{10,30}$/.test(want) ? want : rnd(12), type = clean(req.headers.get("Content-Type") || "application/octet-stream", 80);
+  if (await env.DB.prepare("SELECT 1 FROM files WHERE id=?").bind(id).first()) bad("That file is already stored", 409);
   await env.EVIDENCE.put(`${user.id}/${id}`, buf, { httpMetadata: { contentType: type } });
   await env.DB.prepare("INSERT INTO files(id,user_id,clause,name,type,size,ts) VALUES(?,?,?,?,?,?,?)").bind(id, user.id, p.clause, name, type, buf.byteLength, now()).run();
   return { file: { id, name, type, size: buf.byteLength } };
@@ -329,7 +346,7 @@ H["PUT /api/admin/assessments/:uid/review"] = async ({ req, env, user, p }) => {
   const a = await env.DB.prepare("SELECT status FROM assessments WHERE user_id=?").bind(uid).first();
   if (!a || a.status === "draft") bad("The member has not submitted this assessment", 409);
   await env.DB.prepare("INSERT INTO reviews(user_id,clause,rating,comment,reviewer,ts) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id,clause) DO UPDATE SET rating=excluded.rating,comment=excluded.comment,reviewer=excluded.reviewer,ts=excluded.ts")
-    .bind(uid, b.clause, rating, clean(b.comment, 2000), user.name, now()).run();
+    .bind(uid, b.clause, rating, cleanText(b.comment, 2000), user.name, now()).run();
   await log(env, req, user.email, "review.saved", `${uid}:${b.clause}`, rating || "");
   return { ok: true };
 };
@@ -351,13 +368,98 @@ H["POST /api/admin/assessments/:uid/return"] = async ({ req, env, user, p }) => 
   return { ok: true };
 };
 
+/* ---------- member records ----------
+   Each fleet or driver page keeps its list under one name (such as fm_pmi). The value is the page's own text,
+   stored in parts because a database row has a size limit. Everything is filtered by the signed-in member's id. */
+const PART = 400000, REC_MAX = 4000000, REC_TOTAL = 12000000, REC_KEYS = 250;
+const recKey = (k) => { if (!/^fm_[A-Za-z0-9_.@+-]{1,130}$/.test(k)) bad("Bad record name"); return k; };
+H["GET /api/member/state"] = async ({ env, user }) => {
+  needStaff(user, ["member"]);
+  const [meta, parts] = await env.DB.batch([
+    env.DB.prepare("SELECT name,rev FROM member_records WHERE user_id=?").bind(user.id),
+    env.DB.prepare("SELECT name,value FROM member_record_parts WHERE user_id=? ORDER BY name,part").bind(user.id),
+  ]);
+  const records = {};
+  for (const m of meta.results) records[m.name] = [m.rev, null];
+  for (const x of parts.results) if (records[x.name]) records[x.name][1] = (records[x.name][1] || "") + x.value;
+  return { user: pub(user), records, assessment: await loadAssessment(env, user.id), assessmentOpen: await assessmentOpen(env) };
+};
+H["PUT /api/member/records/:name"] = async ({ req, env, user, p }) => {
+  needStaff(user, ["member"]);
+  const name = recKey(p.name), b = await body(req, REC_MAX * 2), base = Number.isInteger(b.rev) ? b.rev : 0;
+  if (b.value !== null && typeof b.value !== "string") bad("Bad value");
+  const value = b.value, size = value === null ? 0 : value.length;
+  if (size > REC_MAX) bad("This list is too large to save", 413);
+  const use = await env.DB.prepare("SELECT COUNT(*) n,COALESCE(SUM(size),0) s FROM member_records WHERE user_id=? AND name<>?").bind(user.id, name).first();
+  if (use.n >= REC_KEYS || use.s + size > REC_TOTAL) bad("Your record storage is full", 413);
+  /* The write only happens if nobody else has saved this list since it was read. */
+  const tok = rnd(8), mine = "EXISTS(SELECT 1 FROM member_records WHERE user_id=?1 AND name=?2 AND tok=?3)";
+  const q = [
+    env.DB.prepare("INSERT INTO member_records(user_id,name,rev,size,tok,ts) SELECT ?1,?2,?4+1,?5,?3,?6 WHERE ?4=0 OR EXISTS(SELECT 1 FROM member_records WHERE user_id=?1 AND name=?2) ON CONFLICT(user_id,name) DO UPDATE SET rev=rev+1,size=excluded.size,tok=excluded.tok,ts=excluded.ts WHERE rev=?4").bind(user.id, name, tok, base, size, now()),
+    env.DB.prepare("DELETE FROM member_record_parts WHERE user_id=?1 AND name=?2 AND " + mine).bind(user.id, name, tok),
+  ];
+  for (let i = 0; value !== null && i * PART < Math.max(size, 1); i++)
+    q.push(env.DB.prepare("INSERT INTO member_record_parts(user_id,name,part,value) SELECT ?1,?2,?4,?5 WHERE " + mine).bind(user.id, name, tok, i, value.slice(i * PART, (i + 1) * PART)));
+  const done = await env.DB.batch(q);
+  if (!done[0].meta.changes) bad("These records were changed in another tab or on another device", 409);
+  return { rev: base + 1 };
+};
+
+/* ---------- member files ----------
+   The file goes to private storage first, then its details are recorded, which is what makes it appear. */
+const MFILE_MAX = 64 * 1024 * 1024, MFILE_TOTAL = 500 * 1024 * 1024, MFILE_COUNT = 1000;
+const fileRef = (user, p) => {
+  if (!/^fm_[a-z0-9_]{1,30}$/.test(p.store) || !/^[A-Za-z0-9_.:-]{1,100}$/.test(p.id || "x")) bad("Bad file name");
+  return `m/${user.id}/${p.store}/${p.id}`;
+};
+async function fileRoom(env, user, p, size) {
+  const u = await env.DB.prepare("SELECT COUNT(*) n,COALESCE(SUM(size),0) s FROM member_files WHERE user_id=? AND NOT(store=? AND id=?)").bind(user.id, p.store, p.id).first();
+  if (u.n >= MFILE_COUNT || u.s + size > MFILE_TOTAL) bad("Your file storage is full", 413);
+}
+H["PUT /api/member/files/:store/:id/data"] = async ({ req, env, user, p }) => {
+  needStaff(user, ["member"]);
+  const key = fileRef(user, p), len = +req.headers.get("Content-Length");
+  if (!(len > 0)) bad("File is empty", 411);
+  if (len > MFILE_MAX) bad("File is too large", 413);
+  await fileRoom(env, user, p, len);
+  await env.EVIDENCE.put(key, req.body, { httpMetadata: { contentType: "application/octet-stream" } });
+  return { ok: true };
+};
+H["PUT /api/member/files/:store/:id"] = async ({ req, env, user, p }) => {
+  needStaff(user, ["member"]);
+  const key = fileRef(user, p), meta = await req.text();
+  if (meta.length > 400000) bad("File details are too large", 413);
+  try { JSON.parse(meta); } catch { bad("Invalid JSON"); }
+  const o = await env.EVIDENCE.head(key);
+  await fileRoom(env, user, p, o ? o.size : 0);
+  await env.DB.prepare("INSERT INTO member_files(user_id,store,id,meta,size,ts) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id,store,id) DO UPDATE SET meta=excluded.meta,size=excluded.size,ts=excluded.ts").bind(user.id, p.store, p.id, meta, o ? o.size : 0, now()).run();
+  return { ok: true };
+};
+H["GET /api/member/files/:store"] = async ({ env, user, p }) => {
+  needStaff(user, ["member"]); fileRef(user, { store: p.store, id: "x" });
+  const r = await env.DB.prepare("SELECT id,meta FROM member_files WHERE user_id=? AND store=? ORDER BY id").bind(user.id, p.store).all();
+  return { files: r.results.map((f) => ({ id: f.id, meta: JSON.parse(f.meta) })) };
+};
+H["GET /api/member/files/:store/:id/data"] = async ({ req, env, user, p }) => {
+  needStaff(user, ["member"]);
+  const o = await env.EVIDENCE.get(fileRef(user, p)); if (!o) bad("Not found", 404);
+  return new Response(o.body, { headers: headers(req, env, { "Content-Type": "application/octet-stream", "Content-Disposition": "attachment", "Content-Security-Policy": "sandbox" }) });
+};
+H["DELETE /api/member/files/:store/:id"] = async ({ env, user, p }) => {
+  needStaff(user, ["member"]);
+  const key = fileRef(user, p);
+  await env.DB.prepare("DELETE FROM member_files WHERE user_id=? AND store=? AND id=?").bind(user.id, p.store, p.id).run();
+  await env.EVIDENCE.delete(key);
+  return { ok: true };
+};
+
 /* ---------- router ---------- */
 function match(method, path) {
   for (const key of Object.keys(H)) {
     const [m, pat] = key.split(" "); if (m !== method) continue;
     const a = pat.split("/"), b = path.split("/"); if (a.length !== b.length) continue;
     const p = {}; let ok = true;
-    for (let i = 0; i < a.length; i++) { if (a[i][0] === ":") p[a[i].slice(1)] = decodeURIComponent(b[i]); else if (a[i] !== b[i]) { ok = false; break; } }
+    for (let i = 0; i < a.length; i++) { if (a[i][0] === ":") p[a[i].slice(1)] = decode(b[i]); else if (a[i] !== b[i]) { ok = false; break; } }
     if (ok) return [H[key], p];
   }
   return null;

@@ -26,6 +26,10 @@ Then add a custom domain `api.fleetpride.co.uk` to the Worker (same site as flee
 ## Cloudflare token needs
 Workers Scripts Edit, D1 Edit, Workers R2 Storage Edit, Zone DNS Edit (for the custom domain). Save it as the repo secret `CLOUDFLARE_API_TOKEN`, plus `CLOUDFLARE_ACCOUNT_ID`.
 
-## Connecting the public site
-In `index.html` set `API=""` (in the audit assessment settings script) to `https://api.fleetpride.co.uk` and add that host to `connect-src` in `_headers`. The site then reads the Open / Closed state from the server.
-The members site still stores logins and assessments in the browser until its login and assessment pages are switched to these API calls.
+## How the public site uses it
+`assets/member-server.js` sends log-ins to `https://api.fleetpride.co.uk` and, for a member with a server account, answers the pages' `localStorage` and IndexedDB calls from the server, so records follow the member and nothing stays on the device. The demo account never contacts the server.
+
+- Records: one named list per page (`member_records`, `member_record_parts`). A save is refused if the list was changed elsewhere since it was read.
+- Files: `member_files` for the details, private R2 storage for the file. Limits are 64 MB a file, 500 MB and 1,000 files a member.
+- Sessions: 35 minutes without use, 12 hours at most, or 7 days with "Keep me signed in". Staff sign in only at `/admin`, and the staff API refuses requests from the public site.
+- New API addresses must be added to `connect-src` in `_headers`; new site addresses to `ALLOWED_ORIGINS`.

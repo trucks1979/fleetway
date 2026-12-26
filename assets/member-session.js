@@ -25,7 +25,8 @@
   }
 
   /* An old or missing session is dropped before the page starts. */
-  if (signedIn() && expired()) { write(MEMBER, null); write(SESSION, null); }
+  if (window.fmServer) { if (expired()) write(SESSION, { seen: Date.now(), keep: false }); }
+  else if (signedIn() && expired()) { write(MEMBER, null); write(SESSION, null); }
 
   /* Fleet tools and driver records open only after signing in. */
   function guard() {
@@ -43,7 +44,9 @@
     end: function () { write(SESSION, null); }
   };
 
+  var beat = Date.now();
   function touch() {
+    if (window.fmServer && Date.now() - beat > 300000) { beat = Date.now(); window.fmServer.touch(); }
     if (Date.now() - written < 15000 || !signedIn()) return;
     if (expired()) { check(); return; }
     var s = read(SESSION); written = Date.now(); s.seen = written; write(SESSION, s);
@@ -51,6 +54,7 @@
   function check() {
     if (!signedIn() || !expired()) return;
     var back = page();
+    if (window.fmServer) { window.fmServer.logout("You were logged out because this page was not used for a while."); return; }
     if (window.fmLogout) window.fmLogout(); else write(MEMBER, null);
     window.fmNext = back || null;
     location.hash = "login";
@@ -60,7 +64,12 @@
   document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
   setInterval(check, 30000);
   /* Logging out in one tab logs out the others. */
-  window.addEventListener("storage", function (e) { if ((e.key === MEMBER || e.key === null) && !signedIn() && window.fmLogout) window.fmLogout(); });
+  window.addEventListener("storage", function (e) { 
+    if (window.fmServer) { if (e.key === "fm_server" && !e.newValue) window.fmServer.ended(); return; }
+    if ((e.key === MEMBER || e.key === null) && !signedIn() && window.fmLogout) window.fmLogout();
+  });
+  /* A message left by the page before it reloaded. */
+  try { var left = sessionStorage.getItem("fm_login_note"); if (left) { sessionStorage.removeItem("fm_login_note"); message(left); if (page() !== "login" && !signedIn()) history.replaceState(null, "", location.pathname + location.search + "#login"); } } catch (e) {}
 
   /* "Delete my records from this device": press twice to confirm. */
   function clearDevice() {
@@ -88,7 +97,7 @@
     note.style.cssText = "margin:0;padding:26px 16px 10px;background:#fff4d6;color:#4a3300;border-bottom:1px solid #e6c670;font-size:15px;line-height:1.45;text-align:center;max-width:none";
     header.insertAdjacentElement("afterend", note);
     function sync() {
-      var on = signedIn() && /^(fleet-|drivers(-|$)|audit-assessment|training-matrix)/.test(page());
+      var on = !window.fmServer && signedIn() && /^(fleet-|drivers(-|$)|audit-assessment|training-matrix)/.test(page());
       note.hidden = !on;
       /* Each members page hides everything it does not know about, so this has to win. */
       if (on) note.style.setProperty("display", "block", "important"); else note.style.removeProperty("display");
