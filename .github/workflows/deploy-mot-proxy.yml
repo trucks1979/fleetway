@@ -40,6 +40,34 @@ jobs:
           if [ -z "$CF" ]; then echo "::warning::Add the CLOUDFLARE_API_TOKEN repository secret, then run this workflow again."; fi
           echo "ok=$ok" >> "$GITHUB_OUTPUT"
 
+      - name: Try the keys with the DVSA before switching the site to them
+        if: steps.chk.outputs.ok == 'true'
+        env:
+          MOT_CLIENT_ID: ${{ secrets.MOT_CLIENT_ID }}
+          MOT_CLIENT_SECRET: ${{ secrets.MOT_CLIENT_SECRET }}
+          MOT_TOKEN_URL: ${{ secrets.MOT_TOKEN_URL }}
+          MOT_API_KEY: ${{ secrets.MOT_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, sys, urllib.error, urllib.request
+          sys.path.insert(0, "scripts")
+          import fetch_mot
+          # Short one-way fingerprints, salted with the run number, so a change of key can be confirmed without showing it.
+          for n in ("MOT_CLIENT_SECRET", "MOT_API_KEY"):
+              print(n, hashlib.sha256((os.environ["GITHUB_RUN_ID"] + os.environ[n]).encode()).hexdigest()[:8])
+          try:
+              token = fetch_mot.get_token()
+          except urllib.error.HTTPError as e:
+              sys.exit(f"The DVSA did not accept the client ID and secret ({e.code}). The site keeps its current keys.")
+          req = urllib.request.Request("https://history.mot.api.gov.uk/v1/trade/vehicles/registration/AB12CDE",
+              headers={"Authorization": "Bearer " + token, "X-API-Key": os.environ["MOT_API_KEY"], "Accept": "application/json"})
+          try:
+              print("lookup", urllib.request.urlopen(req, timeout=30).status)
+          except urllib.error.HTTPError as e:
+              if e.code != 404:
+                  sys.exit(f"The DVSA did not accept the API key ({e.code}). The site keeps its current keys.")
+          PY
+
       - name: Deploy the Worker
         if: steps.chk.outputs.ok == 'true'
         id: deploy
