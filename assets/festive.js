@@ -21,7 +21,7 @@
 
   function finish() {
     if (live()) return;
-    root.classList.remove('festive', 'festive-still');
+    root.classList.remove('festive');
     added.forEach(function (el) { el.remove(); });
     added = [];
   }
@@ -46,20 +46,8 @@
       if (heading) {
         var words = Date.now() < NEW_YEAR ? 'Merry Christmas' : 'Happy New Year';
         var bar = add(heading.parentNode, '<div class="xmas xmas-greet"><span>' + words +
-          ' from everyone at Fleetpride</span><button type="button"></button></div>');
+          ' from everyone at Fleetpride</span></div>');
         heading.parentNode.insertBefore(bar, heading);
-        var btn = bar.querySelector('button'), still = false;
-        try { still = localStorage.getItem('fp_festive_still') === '1'; } catch (e) {}
-        var show = function () {
-          root.classList.toggle('festive-still', still);
-          btn.textContent = still ? 'Start the snow' : 'Stop the snow';
-        };
-        btn.addEventListener('click', function () {
-          still = !still;
-          try { localStorage.setItem('fp_festive_still', still ? '1' : '0'); } catch (e) {}
-          show();
-        });
-        show();
       }
     }
     // Pages left open past the end date go back to normal too.
