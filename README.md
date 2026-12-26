@@ -14,3 +14,6 @@ Connect this repo in Cloudflare (Workers & Pages > Create > Pages > Connect to G
 
 ## Pages for search engines
 Search engines treat `#` addresses as one page, so the main topics also have their own pages (`/fees/`, `/fleet-standard/` and so on). `python3 scripts/build_pages.py` rebuilds them and `sitemap.xml`. Run it after changing the Standard or the fees in `index.html`; other wording is in the script. Keep `index.html` under 2 MB by linking to files in `assets/` instead of embedding them.
+
+## Christmas theme
+`assets/festive.css` and `assets/festive.js` add a Christmas look from 26 December 2026 to 8 January 2027, then switch themselves off. Change the dates at the top of `festive.js` to run it again.
