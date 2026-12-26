@@ -9248,5 +9248,21 @@ footer #pwat:not([hidden]){flex:0 0 100%}
 #lvview .lvst li{padding:14px 16px 14px 60px;text-align:left}#lvview .lvst li::before{left:16px;top:50%;transform:translateY(-50%)}
 #lvview .lvst li:not(:last-child)::after{left:50%;top:100%;margin:4px 0 0 -12px;transform:rotate(90deg)}}
 </style>
+<style id="vidsize">
+/* Every video except the home page one shows at 75% of its earlier width; phones keep full width so they stay easy to watch */
+@media(min-width:861px){
+body #trainview .kpg{grid-template-columns:calc((100% - 18px)*.456) minmax(0,1fr)}
+body #benview .art .kpg{grid-template-columns:calc((100% - 18px)*.4615) minmax(0,1fr)}
+body #benview .art .kpg:has(#xvid){grid-template-columns:min(480px,calc((100% - 18px)*.4615)) minmax(0,1fr)}
+body #regview .kpg{grid-template-columns:calc((100% - 18px)*.424) minmax(0,1fr)}
+body #whyview .wyv .wyg{grid-template-columns:min(720px,calc((100% - 18px)*.456)) minmax(0,1fr)}
+}
+@media(min-width:601px) and (max-width:860px){body .kpg,body #whyview .wyv .wyg{max-width:75%;margin-left:auto;margin-right:auto}body #benview .art .kpg{max-width:75%;margin-left:auto;margin-right:auto}body #benview .art .kpg:has(#xvid){max-width:480px}}
+@media(min-width:1001px){body #fpsview .fptop{grid-template-columns:minmax(0,1fr) calc((50% - 46px)*.75 + 38px)}}
+@media(min-width:601px) and (max-width:1000px){body #fpsview .fpv .vw{width:75%;margin:0 auto}}
+@media(min-width:900px){body #welcome .wcvid video{height:min(24vh,217px)!important}}
+@media(min-width:601px) and (max-width:899px){body #welcome .wcvid video{width:75%;height:auto!important;margin:0 auto}}
+@media(min-width:601px){body #regview .rgpp:not(.on){width:60px;height:60px;margin:-30px 0 0 -30px}}
+</style>
 </body>
 </html>
