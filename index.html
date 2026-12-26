@@ -1715,10 +1715,10 @@ body.whymode :is(.top,header.main,#whyview,footer) .wrap{max-width:none!importan
 <link rel="stylesheet" href="assets/festive.css?v=1"><script src="assets/festive.js?v=1"></script>
 </head>
 <body>
-<div class="top"><div class="wrap"><span>📞 0300 555 0142 · Mon–Fri 8.30am–5pm</span><nav><a href="mailto:hello@fleetpride.co.uk">Help</a><a href="mailto:hello@fleetpride.co.uk">Contact</a><a href="#login">Member login</a></nav></div></div>
+<div class="top"><div class="wrap"><span>📞 0300 555 0142 · Mon–Fri 8.30am–5pm</span><nav aria-label="Help and information"><a href="#about-us">About us</a><a href="mailto:hello@fleetpride.co.uk">Help</a><a href="mailto:hello@fleetpride.co.uk">Contact</a><a href="#login">Member login</a></nav></div></div>
 <header class="main"><div class="wrap">
 <a class="logo" href="#"><i>✓</i><span>Fleetpride<small>Excellence Scheme</small></span></a><a class="nwhd" href="#members" aria-label="Northway Haulage members area"><svg viewBox="0 0 64 64" role="img" aria-label="Northway Haulage logo"><rect width="64" height="64" rx="15" fill="#0a1d3d"/><rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="#f5a13a" stroke-width="2.5"/><path d="M17 43V20l30 23V20" fill="none" stroke="#f5a13a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52h8M28 52h8M42 52h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span class="nwhw"><b>NORTHWAY</b><span>HAULAGE</span></span></a>
-<nav class="links"><a href="#fleet-manager" id="nfl" hidden>Fleet Management</a><a href="#drivers" id="ndr" hidden>Driver Records</a><a href="#admin" id="nad" hidden>Admin</a><a href="#about-us">About us</a></nav>
+<nav class="links"><a href="#fleet-manager" id="nfl" hidden>Fleet Management</a><a href="#drivers" id="ndr" hidden>Driver Records</a><a href="#admin" id="nad" hidden>Admin</a></nav>
 <span style="display:flex;gap:10px;align-items:center"><a class="btn wh" href="#login"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1500"/><circle cx="16" cy="16" r="12.6" fill="none" stroke="#5b4a1f" stroke-width="1"/><circle cx="16" cy="16" r="10" fill="#ffe7b8"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#1b1500" stroke-width="1"/><g fill="#1b1500"><circle cx="22.2" cy="16" r="1.4"/><circle cx="20.4" cy="20.4" r="1.4"/><circle cx="16" cy="22.2" r="1.4"/><circle cx="11.6" cy="20.4" r="1.4"/><circle cx="9.8" cy="16" r="1.4"/><circle cx="11.6" cy="11.6" r="1.4"/><circle cx="16" cy="9.8" r="1.4"/><circle cx="20.4" cy="11.6" r="1.4"/><circle cx="16" cy="16" r="3.3"/></g><circle cx="16" cy="16" r="1.2" fill="#ffe7b8"/></svg>Log in</a><a class="btn wh" href="#signup"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1b1500"/><circle cx="16" cy="16" r="12.6" fill="none" stroke="#5b4a1f" stroke-width="1"/><circle cx="16" cy="16" r="10" fill="#ffe7b8"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#1b1500" stroke-width="1"/><g fill="#1b1500"><circle cx="22.2" cy="16" r="1.4"/><circle cx="20.4" cy="20.4" r="1.4"/><circle cx="16" cy="22.2" r="1.4"/><circle cx="11.6" cy="20.4" r="1.4"/><circle cx="9.8" cy="16" r="1.4"/><circle cx="11.6" cy="11.6" r="1.4"/><circle cx="16" cy="9.8" r="1.4"/><circle cx="20.4" cy="11.6" r="1.4"/><circle cx="16" cy="16" r="3.3"/></g><circle cx="16" cy="16" r="1.2" fill="#ffe7b8"/></svg>Join now</a></span></div></header>
 <div id="demobn" role="region" aria-label="Demo account"><div class="dbi">
 <a class="dbl" href="#welcome" aria-label="Open the welcome page"><svg viewBox="0 0 64 64" role="img" aria-label="Northway Haulage logo"><rect width="64" height="64" rx="15" fill="#0a1d3d"/><rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="#f5a13a" stroke-width="2.5"/><path d="M17 43V20l30 23V20" fill="none" stroke="#f5a13a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52h8M28 52h8M42 52h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><div class="dbw"><b>NORTHWAY</b><span>HAULAGE</span></div></a>
@@ -6972,10 +6972,10 @@ var F=[
 ["login","Log in button","The yellow Log in button in the header of the home page.",['header.main a.btn.wh[href="#login"]']],
 ["signup","Join now button","The yellow Join now button in the header of the home page.",['header.main a.btn.wh[href="#signup"]']],
 ["toplogin","Member login link","The Member login link in the top bar.",['.top nav a[href="#login"]','.top nav a[href="#members"]']],
-["tophelp","Help and Contact links","The Help and Contact links in the top bar.",['.top nav a:not([href="#login"]):not([href="#members"])']],
+["tophelp","Help and Contact links","The Help and Contact links in the top bar.",['.top nav a[href^="mailto:"]']],
 ["navwhy","Why Fleetpride button","The Why Fleetpride button in the home page banner.",['.hbtn a[href="#why-join"]']],
 ["navstd","Fleetpride Standard button","The View The New Fleetpride Standard Here button in the home page banner.",['.hbtn a[href="#fleetpride-standard"]']],
-["navabout","About us menu link","The About us link in the main menu.",['header.main nav.links a[href="#about-us"]']]]},
+["navabout","About us link","The About us link in the top bar.",['.top nav a[href="#about-us"]']]]},
 {g:"Home page",i:[
 ["demo","Demo account banner","The Try the demo banner with the demo login details.",['#demobn']],
 ["intro","Introduction video","The Fleetpride introduction video near the top of the home page.",['#hvid']],
@@ -9219,6 +9219,9 @@ window.addEventListener("hashchange",soon);window.addEventListener("load",soon);
 if(window.MutationObserver)new MutationObserver(up).observe(document.body,{attributes:true,attributeFilter:["class"]});soon()})();
 </script>
 <style>
+/* Main menu holds signed-in links only, so take no space when it is empty */
+header.main nav.links:not(:has(a:not([hidden]))){display:none!important}
+.top nav a:first-child{margin-left:0}
 /* Home banner buttons */
 .hero .hbtn{display:flex;flex-wrap:wrap;gap:8px}.hero .hbtn .btn{margin:0!important;padding:11px 13px;font-size:15px;text-align:center}
 @media(max-width:600px){.hero .hbtn{display:grid;grid-template-columns:1fr 1fr}.hero .hbtn .btn{padding:11px 10px;font-size:15px}.hero .hbtn .btn:first-child,.hero .hbtn .btn:last-child{grid-column:1/-1}}
